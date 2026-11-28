@@ -3,7 +3,7 @@
     {
       "id": "instagram",
       "name": "Instagram",
-      "url": "https://instagram.com/maxupshur",
+      "url": "https://www.instagram.com/maxupshur",
       "category": "social",
       "description": {
         "en": "My photos",
@@ -45,7 +45,7 @@
     {
       "id": "vk",
       "name": "VK",
-      "url": "https://vk.com/maxgog",
+      "url": "https://vk.ru/maxupshur",
       "category": "social",
       "description": {
         "en": "My VK profile and community updates.",
@@ -87,7 +87,7 @@
     {
       "id": "tiktok",
       "name": "TikTok",
-      "url": "https://vt.tiktok.com/maxupshur",
+      "url": "https://vt.tiktok.com/@maxupshur",
       "category": "video",
       "description": {
         "en": "Short-form videos",
@@ -101,7 +101,7 @@
     {
       "id": "youtube",
       "name": "YouTube",
-      "url": "https://youtube.com/@%D0%BC%D0%B0%D0%BA%D1%81_%D0%B0%D0%BF%D1%88%D0%B5%D1%80",
+      "url": "https://youtube.com/maxupshur",
       "category": "video",
       "description": {
         "en": "Videos & Shorts",
