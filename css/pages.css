@@ -1,0 +1,69 @@
+/* Page-specific composition. Shared patterns live in components.css. */
+[data-page="home"] .page-content { padding-top: 32px; }
+[data-page="home"] .hero-section { margin-bottom: 0; }
+[data-page="home"] .section-block:first-of-type { margin-top: 40px; }
+[data-page="artworks"] .page-intro { max-width: 760px; }
+[data-page="apps"] .page-intro,
+[data-page="games"] .page-intro { max-width: 800px; }
+[data-page="apps"] .catalog-grid,
+[data-page="games"] .catalog-grid { align-items: stretch; }
+[data-page="about"] .section-block { margin-top: 40px; }
+[data-page="app-details"] .page-content,
+[data-page="game-details"] .page-content { max-width: 1240px; }
+
+
+/* Microsoft Store (Windows 10, 2015) inspired application details */
+[data-page="app-details"] .page-content { max-width: 1320px; }
+[data-page="app-details"] .detail-root { display: grid; gap: 4px; }
+[data-page="app-details"] .detail-back { margin: 0 0 12px; }
+.app-store-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 330px);
+  gap: 28px; align-items: center; padding: 32px;
+  background: var(--uwp-panel); border: 1px solid var(--uwp-border);
+}
+.app-store-identity { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 26px; align-items: start; }
+.app-store-hero .detail-icon { width: 144px; height: 144px; }
+.app-store-heading .eyebrow { margin: 0 0 8px; color: var(--uwp-accent); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+.app-store-heading .detail-title { margin: 0 0 4px; font-size: clamp(32px, 4vw, 46px); font-weight: 300; line-height: 1.12; }
+.app-store-publisher { margin: 0 0 14px; color: var(--uwp-text-muted); font-size: 12px; }
+.app-store-publisher strong { color: var(--uwp-text); font-weight: 600; }
+.app-store-heading .detail-summary { max-width: 700px; margin: 0 0 16px; line-height: 1.6; }
+.app-store-platforms { display: flex; flex-wrap: wrap; gap: 5px; }
+.app-store-actions { display: grid; align-content: center; gap: 8px; }
+.store-button {
+  display: flex; min-height: 58px; box-sizing: border-box; align-items: center; gap: 12px;
+  padding: 8px 12px; border: 1px solid var(--uwp-accent); text-decoration: none;
+  transition: background var(--uwp-motion-fast), border-color var(--uwp-motion-fast);
+}
+.store-button-primary { background: var(--uwp-accent); color: #fff; }
+.store-button-primary:hover { background: var(--uwp-accent-hover, #006cc1); border-color: var(--uwp-accent-hover, #006cc1); }
+.store-button-mark { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; }
+.store-button-mark svg { display: block; width: 26px; height: 26px; }
+.store-button-mark-ios svg, .store-button-mark-macos svg { width: 25px; height: 25px; }
+.store-button-mark-rustore svg { width: 25px; height: 25px; }
+.store-button > span:nth-child(2) { display: grid; gap: 2px; min-width: 0; }
+.store-button small { font-size: 9px; letter-spacing: .08em; opacity: .8; }
+.store-button strong { font-size: 14px; font-weight: 600; }
+.store-button-arrow { margin-left: auto; font-size: 15px; }
+.app-store-secondary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.app-store-unavailable { color: var(--uwp-text-muted); font-size: 12px; }
+.app-store-section { min-width: 0; padding: 26px 30px; background: var(--uwp-panel); border: 1px solid var(--uwp-border); }
+.app-store-section-heading { margin-bottom: 16px; }
+.app-store-section-heading .eyebrow { margin: 0 0 5px; color: var(--uwp-accent); font-size: 10px; font-weight: 600; letter-spacing: .09em; }
+.app-store-section h2 { margin: 0; font-size: 25px; font-weight: 300; }
+.app-features-section { margin-top: 4px; }
+.app-feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; padding: 0; margin: 0; list-style: none; }
+.app-feature-list li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 0; border-top: 1px solid var(--uwp-border); font-size: 13px; line-height: 1.55; }
+.app-feature-check { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; background: var(--uwp-accent); color: #fff; font-size: 12px; }
+.app-store-body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 4px; margin-top: 4px; }
+.app-description p { max-width: 850px; margin: 0 0 14px; color: var(--uwp-text-secondary); font-size: 14px; line-height: 1.75; }
+.app-description p:last-child { margin-bottom: 0; }
+.app-facts h2 { margin: 0 0 18px; font-size: 20px; font-weight: 300; }
+.app-facts dl { display: grid; gap: 14px; margin: 0; }
+.app-facts dl > div { padding-bottom: 12px; border-bottom: 1px solid var(--uwp-border); }
+.app-facts dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.app-facts dt { color: var(--uwp-text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.app-facts dd { margin: 4px 0 0; color: var(--uwp-text); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.app-screenshots { margin-top: 4px; }
+.app-screenshot { margin: 0; min-width: 0; overflow: hidden; border: 1px solid var(--uwp-border); background: var(--uwp-surface); }
+.app-screenshot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }

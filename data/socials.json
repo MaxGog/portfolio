@@ -1,0 +1,158 @@
+{
+  "items": [
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://instagram.com/maxupshur",
+      "category": "social",
+      "description": {
+        "en": "My photos",
+        "ru": "Мои фотографии"
+      },
+      "short": "IG",
+      "order": 30,
+      "icon": "instagram",
+      "color": "#E4405F"
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "url": "https://bsky.app/profile/maxupshur.bsky.social",
+      "category": "social",
+      "description": {
+        "en": "Short updates and conversations",
+        "ru": "Короткие обновления и общение"
+      },
+      "short": "B",
+      "order": 40,
+      "icon": "bluesky",
+      "color": "#0285FF"
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "url": "https://x.com/maxupshur",
+      "category": "social",
+      "description": {
+        "en": "Posts, updates and conversations",
+        "ru": "Публикации, новости и общение"
+      },
+      "short": "X",
+      "order": 50,
+      "icon": "x",
+      "color": "#000000"
+    },
+    {
+      "id": "vk",
+      "name": "VK",
+      "url": "https://vk.com/maxgog",
+      "category": "social",
+      "description": {
+        "en": "My VK profile and community updates.",
+        "ru": "Моё сообщество в ВКонтакте"
+      },
+      "short": "VK",
+      "order": 60,
+      "icon": "vk",
+      "color": "#0077FF"
+    },
+    {
+      "id": "tumblr",
+      "name": "Tumblr",
+      "url": "https://maxupshur.tumblr.com",
+      "category": "social",
+      "description": {
+        "en": "Art posts, reblogs",
+        "ru": "Публикации артов, репосты"
+      },
+      "short": "T",
+      "order": 70,
+      "icon": "tumblr",
+      "color": "#36465D"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "url": "https://t.me/maxupshurlive",
+      "category": "community",
+      "description": {
+        "en": "Channel updates and announcements",
+        "ru": "Новости, анонсы и публикации в канале"
+      },
+      "short": "TG",
+      "order": 80,
+      "icon": "telegram",
+      "color": "#26A5E4"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "url": "https://vt.tiktok.com/maxupshur",
+      "category": "video",
+      "description": {
+        "en": "Short-form videos",
+        "ru": "Короткие видео"
+      },
+      "short": "TT",
+      "order": 90,
+      "icon": "tiktok",
+      "color": "#000000"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://youtube.com/@%D0%BC%D0%B0%D0%BA%D1%81_%D0%B0%D0%BF%D1%88%D0%B5%D1%80",
+      "category": "video",
+      "description": {
+        "en": "Videos & Shorts",
+        "ru": "Видео и Shorts"
+      },
+      "short": "YT",
+      "order": 100,
+      "icon": "youtube",
+      "color": "#FF0033"
+    },
+    {
+      "id": "artstation",
+      "name": "ArtStation",
+      "url": "https://maxgog.artstation.com",
+      "category": "art",
+      "description": {
+        "en": "Selected artwork and portfolio pieces",
+        "ru": "Избранные художественные работы и проекты"
+      },
+      "short": "A",
+      "order": 110,
+      "icon": "artstation",
+      "color": "#13AFF0"
+    },
+    {
+      "id": "furaffinity",
+      "name": "Fur Affinity",
+      "url": "https://www.furaffinity.net/user/larrymaxs/",
+      "category": "art",
+      "description": {
+        "en": "Furry artwork",
+        "ru": "Фурри арты"
+      },
+      "short": "FA",
+      "order": 120,
+      "icon": "furaffinity",
+      "color": "#36566F"
+    },
+    {
+      "id": "deviantart",
+      "name": "DeviantArt",
+      "url": "https://www.deviantart.com/maxupshur",
+      "category": "art",
+      "description": {
+        "en": "Illustrations, character artwork and experiments",
+        "ru": "Иллюстрации и арты персонажей"
+      },
+      "short": "dA",
+      "order": 130,
+      "icon": "deviantart",
+      "color": "#05CC47"
+    }
+  ]
+}

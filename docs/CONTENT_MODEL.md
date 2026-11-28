@@ -1,0 +1,196 @@
+# Content Model
+
+This document defines the planned JSON content contract. Keep catalogue data separate from presentation.
+
+## 1. General rules
+
+- IDs are stable, unique, lowercase slugs.
+- Use valid JSON (double quotes, no comments, no trailing commas).
+- Use relative asset paths, not machine-specific filesystem paths.
+- Do not put HTML markup inside descriptions.
+- Keep descriptions concise; detail pages can show longer localized text. Application records may also include localized `features` (an array of localized strings) and `category` metadata. `storeOrder` controls the order of store/download buttons on the application detail page.
+- A missing optional link should be omitted or set to an empty string consistently.
+
+## 2. Applications: `data/apps.json`
+
+Suggested shape:
+
+```json
+{
+  "items": [
+    {
+      "id": "characterbook",
+      "name": {
+        "en": "CharacterBook",
+        "ru": "CharacterBook"
+      },
+      "summary": {
+        "en": "A tool for organizing original characters.",
+        "ru": "Приложение для организации информации об оригинальных персонажах."
+      },
+      "description": {
+        "en": "Longer project description.",
+        "ru": "Подробное описание проекта."
+      },
+      "icon": "assets/images/apps/characterbook/icon.webp",
+      "screenshots": [
+        "assets/images/apps/characterbook/screen-01.webp"
+      ],
+      "features": [
+        {
+          "en": "Folders, tags and fast search",
+          "ru": "Папки, теги и быстрый поиск"
+        }
+      ],
+      "category": {
+        "en": "Character management",
+        "ru": "Менеджер персонажей"
+      },
+      "availabilityNote": {
+        "en": "Distribution information when no store link exists.",
+        "ru": "Информация о распространении, если ссылки на магазин нет."
+      },
+      "storeOrder": ["android", "rustore", "windows", "macos", "ios"],
+      "platforms": ["iOS", "Android"],
+      "technologies": ["Flutter", "Dart"],
+      "status": "in-development",
+      "links": {
+        "source": "https://github.com/OWNER/REPOSITORY",
+        "ios": "",
+        "android": "",
+        "rustore": "",
+        "windows": "",
+        "macos": "",
+        "website": ""
+      },
+      "featured": true,
+      "order": 10
+    }
+  ]
+}
+```
+
+Allowed initial status values: `in-development`, `released`, `archived`, `prototype`.
+
+## 3. Games: `data/games.json`
+
+Suggested shape:
+
+```json
+{
+  "items": [
+    {
+      "id": "example-game",
+      "name": {
+        "en": "Example Game",
+        "ru": "Example Game"
+      },
+      "summary": {
+        "en": "A short game description.",
+        "ru": "Краткое описание игры."
+      },
+      "description": {
+        "en": "Longer game description.",
+        "ru": "Подробное описание игры."
+      },
+      "cover": "assets/images/games/example-game/cover.webp",
+      "screenshots": [],
+      "genre": ["Adventure"],
+      "platforms": ["Windows"],
+      "engine": "Godot",
+      "status": "in-development",
+      "links": {
+        "source": "",
+        "download": "",
+        "store": "",
+        "website": ""
+      },
+      "featured": false,
+      "order": 10
+    }
+  ]
+}
+```
+
+## 4. Socials: `data/socials.json`
+
+Suggested shape:
+
+```json
+{
+  "items": [
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "url": "https://t.me/USERNAME",
+      "category": "community",
+      "short": "TG",
+      "description": {
+        "en": "Updates and community posts.",
+        "ru": "Новости и публикации."
+      },
+      "icon": "assets/icons/telegram.svg",
+      "order": 10
+    }
+  ]
+}
+```
+
+Supported categories rendered by the current social directory are `social`, `community`, `video` and `art`. `short` is an optional compact text mark displayed in the social card when a platform logo asset is not available. Do not invent account URLs. Populate only confirmed destinations. The home page sorts entries by `order` and localizes `description` using the active locale.
+
+The Artworks page has a curated set of featured gallery cards in `pages/artworks.html`. Keep those cards synchronized with the corresponding ArtStation, Fur Affinity and DeviantArt destinations in `data/socials.json`.
+
+
+## 5. Home live tiles: `data/live-tiles.json`
+
+The home page's animated photo tiles are configured by a simple image-path list:
+
+```json
+{
+  "images": [
+    "assets/photos/photo-01.png",
+    "assets/photos/photo-02.png"
+  ]
+}
+```
+
+Paths are relative to the repository root. Add or remove entries in this array to change the pool of images used by the tiles. The browser shuffles the available paths on page load and fills the eight tile faces, reusing images only when the list contains fewer than eight unique paths. Keep filenames and letter casing identical to the actual files.
+
+## 6. Localization: `data/localization/en.json` and `ru.json`
+
+Use stable keys:
+
+```json
+{
+  "navigation": {
+    "home": "Home",
+    "artworks": "Artworks",
+    "apps": "Applications",
+    "games": "Games",
+    "about": "About"
+  },
+  "common": {
+    "viewProject": "View project",
+    "sourceCode": "Source code",
+    "notFound": "Project not found"
+  }
+}
+```
+
+The Russian file must have the same key structure with Russian values.
+
+## 7. Validation expectations
+
+A future validation script or browser-side validation should check:
+
+- unique IDs;
+- required fields;
+- allowed status values;
+- valid URL format for external links;
+- existence of referenced local images;
+- both `en` and `ru` values for localized fields;
+- valid JSON syntax.
+
+## 8. Content ownership
+
+Only publish material that Max owns or has permission to use. Third-party logos, screenshots, artwork and fonts must follow their respective licenses and platform rules.

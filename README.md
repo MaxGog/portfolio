@@ -1,0 +1,112 @@
+# Max Upshur — Personal Portfolio
+
+A bilingual personal portfolio and creative hub for Max Upshur. The site brings together artwork, software projects, games and social links in a responsive interface inspired by Windows 10 UWP / Modern UI (2015–2016).
+
+**Live site:** https://maxgog.github.io/portfolio/  
+**Repository:** https://github.com/MaxGog/portfolio  
+**Status:** actively maintained static website
+
+## What the site contains
+
+| Section | Page | What it does |
+|---|---|---|
+| Home | `index.html` | Introduction, featured sections, rotating photo tiles and social links |
+| Artworks | `pages/artworks.html` | Links to external art galleries |
+| Applications | `pages/apps.html` | Application catalogue loaded from JSON |
+| Application details | `pages/app-details.html?id=characterbook` | Reusable application detail template |
+| Games | `pages/games.html` | Game catalogue loaded from JSON |
+| Game details | `pages/game-details.html?id=deburg-mary-story` | Reusable game detail template |
+| Not found | `404.html` | GitHub Pages 404 page using the shared site shell |
+
+The About content is part of the home page; there is no separate `about.html` route. Artwork stays on its original platforms — this site links to those galleries rather than mirroring them.
+
+## Technology
+
+- HTML5, CSS3 and vanilla JavaScript (ES modules).
+- Static multi-page architecture; no framework, build step, package manager or backend.
+- JSON-driven application, game, social and live-tile content.
+- Shared HTML fragments for the header, Navigation View and footer.
+- English and Russian localization.
+- GitHub Pages project-site hosting.
+
+## Repository structure
+
+```text
+/
+├── index.html
+├── 404.html
+├── components/              # Shared header, navigation and footer fragments
+├── pages/                   # Artworks, catalogues and reusable detail pages
+├── assets/
+│   ├── icons/
+│   ├── images/
+│   └── photos/
+├── css/
+│   ├── variables.css        # Design tokens
+│   ├── base.css             # Reset, typography and accessibility defaults
+│   ├── layout.css           # App shell and page layout
+│   ├── components.css       # Shared UI components
+│   ├── pages.css            # Page-specific composition
+│   ├── responsive.css       # Responsive and reduced-motion rules
+│   └── uwp.css              # UWP control refinements
+├── js/
+│   ├── app.js               # Bootstrap and initialization order
+│   ├── components.js        # Shared fragments and rendering helpers
+│   ├── navigation.js        # Navigation View behavior
+│   ├── localization.js      # EN/RU language handling
+│   ├── command-bar.js       # Contextual CommandBar
+│   ├── pivot.js             # Pivot filters
+│   ├── catalog.js           # Catalogues, social links and detail pages
+│   └── live-tiles.js        # Random photo tiles
+├── data/
+│   ├── apps.json
+│   ├── games.json
+│   ├── socials.json
+│   ├── live-tiles.json
+│   └── localization/
+├── docs/                    # Architecture, design, content and setup guides
+├── .github/ISSUE_TEMPLATE/
+├── .nojekyll
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── CONTRIBUTING.md
+└── LICENSE
+```
+
+## Run locally
+
+The site fetches JSON and shared HTML fragments, so it must be served over HTTP. Do not open `index.html` directly with `file://`.
+
+```bash
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000/>.
+
+## Updating the site
+
+- **Applications:** edit `data/apps.json`; put icons and screenshots under `assets/images/apps/<project-id>/`.
+- **Games:** edit `data/games.json`; put covers and screenshots under `assets/images/games/<project-id>/`.
+- **Social links:** edit `data/socials.json`.
+- **Home photo tiles:** edit the image paths in `data/live-tiles.json`; the site selects images randomly.
+- **Translations:** update `data/localization/en.json` and `data/localization/ru.json` together.
+- **Shared layout:** edit `components/header.html`, `components/navigation.html` or `components/footer.html` once. Do not duplicate these fragments in individual pages.
+- **Styles and behavior:** keep shared rules in the existing CSS and JS modules rather than introducing page-level copies.
+
+See [`docs/CONTENT_MODEL.md`](docs/CONTENT_MODEL.md) for the JSON contracts and [`docs/DEVELOPMENT_GUIDE.md`](docs/DEVELOPMENT_GUIDE.md) for the maintenance workflow.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Content model](docs/CONTENT_MODEL.md)
+- [Development guide](docs/DEVELOPMENT_GUIDE.md)
+- [Asset guide](docs/ASSET_GUIDE.md)
+- [GitHub repository and Pages setup](docs/GITHUB_SETUP.md)
+- [AI project context](docs/AI_CONTEXT.md)
+- [Contributing](CONTRIBUTING.md)
+
+## License and content rights
+
+The repository currently contains a GNU GPL v3 license file. Review its scope before making the repository public: a license for source code does not automatically mean that artwork, character designs, screenshots, photographs, logos or other third-party assets are intended to be freely reused. Make the intended licensing of code and creative assets explicit.

@@ -1,0 +1,93 @@
+/*
+ * UWP interaction patterns.
+ * Kept as a dedicated layer for NavigationView, CommandBar and Pivot.
+ * Visual foundations and page components are defined in the other CSS modules.
+ */
+
+/* Classic Windows 10 hamburger button lives in the app title row. */
+.topbar .navigation-toggle { display: grid; }
+
+/* CommandBar */
+.command-bar {
+  display: flex; box-sizing: border-box; align-items: center; flex-wrap: nowrap; gap: 8px;
+  height: var(--uwp-commandbar-height); min-height: var(--uwp-commandbar-height);
+  max-height: var(--uwp-commandbar-height); padding: 0 20px;
+  overflow-x: auto; overflow-y: hidden;
+  background: var(--uwp-surface); border-bottom: 1px solid var(--uwp-border);
+  color: var(--uwp-text); scrollbar-width: thin;
+}
+.command-group { display: flex; align-items: stretch; height: 100%; min-height: 0; gap: 2px; }
+.command-spacer { flex: 1 1 auto; }
+.command-button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; flex: 0 0 auto; min-width: 42px;
+  height: 100%; min-height: 0; max-height: 100%; gap: 8px; padding: 0 12px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  background: transparent; color: var(--uwp-text-secondary);
+  font: inherit; font-size: 13px; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background var(--uwp-motion-fast), color var(--uwp-motion-fast), border-color var(--uwp-motion-fast);
+}
+.command-button:hover { background: var(--uwp-nav-hover); color: var(--uwp-text); }
+.command-button:active, .command-button.is-activated {
+  background: var(--uwp-nav-selected); border-bottom-color: var(--uwp-accent);
+}
+.command-button:focus-visible { outline: 2px solid var(--uwp-accent); outline-offset: -3px; }
+.command-icon { display: inline-grid; min-width: 18px; place-items: center; font-size: 17px; line-height: 1; }
+.command-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.command-brand-icon { font-size: 12px; font-weight: 700; }
+.command-separator { flex: 0 0 1px; width: 1px; height: 22px; margin: auto 4px; background: var(--uwp-border); }
+.command-bar .command-search-field {
+  display: flex; box-sizing: border-box; flex: 0 1 320px; align-self: center;
+  width: min(320px, 32vw); height: 36px; min-height: 36px; max-height: 36px;
+  margin: 0 6px; padding: 0 10px; overflow: hidden;
+}
+.command-bar .command-search-field input {
+  box-sizing: border-box; display: block; width: 100%; height: 32px;
+  min-height: 0; max-height: 32px; margin: 0; padding: 0;
+  line-height: 32px;
+}
+.catalog-toolbar-secondary { display: none !important; }
+
+/* Pivot Control — text tabs with a short accent indicator. */
+.pivot-control {
+  display: flex; box-sizing: border-box; align-items: stretch; gap: 28px;
+  height: var(--uwp-pivot-height); min-height: var(--uwp-pivot-height);
+  margin: 0 0 22px; overflow-x: auto; overflow-y: hidden;
+  border-bottom: 1px solid var(--uwp-border);
+  scrollbar-width: thin; overscroll-behavior-x: contain;
+}
+.pivot-control .pivot-tab {
+  position: relative; display: inline-flex; flex: 0 0 auto; align-items: center;
+  height: 100%; min-height: 0; padding: 0 2px; border: 0; background: transparent;
+  color: var(--uwp-text-muted); font: inherit; font-size: 15px; cursor: pointer;
+  transition: color var(--uwp-motion-fast);
+}
+.pivot-control .pivot-tab:hover { color: var(--uwp-text); }
+.pivot-control .pivot-tab:focus-visible { outline: 2px solid var(--uwp-accent); outline-offset: -3px; }
+.pivot-control .pivot-tab[aria-selected="true"] { color: var(--uwp-text); font-weight: 600; }
+.pivot-control .pivot-tab[aria-selected="true"]::after {
+  position: absolute; right: 0; bottom: 0; left: 0;
+  height: 3px; background: var(--uwp-accent); content: "";
+}
+
+/* Optional list presentation controlled by the CommandBar. */
+[data-catalog][data-view="list"] { display: grid; grid-template-columns: 1fr; gap: 0; }
+[data-catalog][data-view="list"] .project-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 16px; min-height: 88px;
+  border-width: 0 0 1px; background: transparent;
+}
+[data-catalog][data-view="list"] .project-card:hover { background: var(--uwp-panel-hover); }
+[data-catalog][data-view="list"] .project-card-top { display: contents; }
+[data-catalog][data-view="list"] .project-icon { grid-column: 1; grid-row: 1 / span 3; }
+[data-catalog][data-view="list"] .project-card-top > div:last-child { grid-column: 2; }
+[data-catalog][data-view="list"] .project-card-summary { grid-column: 2; margin: -10px 0 0; }
+[data-catalog][data-view="list"] .project-meta { grid-column: 2; }
+[data-catalog][data-view="list"] .project-card-action { grid-column: 3; grid-row: 1 / span 3; }
+
+@media (max-width: 820px) {
+  .command-bar { height: var(--uwp-commandbar-height); min-height: var(--uwp-commandbar-height); padding: 0 8px; }
+  .command-button { height: 100%; min-height: 0; padding: 0 9px; }
+  .pivot-control { height: var(--uwp-pivot-height); min-height: var(--uwp-pivot-height); }
+  .command-bar .command-search-field { flex-basis: 220px; width: min(220px, 42vw); height: 36px; min-height: 36px; max-height: 36px; margin: 0 2px; }
+  }

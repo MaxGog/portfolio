@@ -1,0 +1,107 @@
+/*
+ * Max Upshur — UWP 2015 design tokens
+ * Reference: Windows 10 desktop UWP / Modern UI, 2015–2016.
+ */
+:root {
+  color-scheme: dark;
+  --uwp-accent: #0078d7;
+  --uwp-accent-hover: #1683d8;
+  --uwp-accent-pressed: #005a9e;
+  --uwp-green: #107c10;
+  --uwp-red: #e81123;
+
+  --uwp-window: #1b1b1b;
+  --uwp-titlebar: #0078d7;
+  --uwp-nav: #202020;
+  --uwp-nav-hover: #2a2a2a;
+  --uwp-nav-selected: #333333;
+  --uwp-workspace: #1b1b1b;
+  --uwp-surface: #252525;
+  --uwp-panel: #2d2d2d;
+  --uwp-panel-alt: #383838;
+  --uwp-panel-hover: #3a3a3a;
+  --uwp-input: #252525;
+  --uwp-border: #414141;
+  --uwp-border-strong: #666666;
+  --uwp-text: #f2f2f2;
+  --uwp-text-secondary: #d0d0d0;
+  --uwp-text-muted: #a6a6a6;
+  --uwp-text-disabled: #737373;
+  --uwp-selection: rgba(0, 120, 215, .28);
+
+  --uwp-nav-expanded: 320px;
+  --uwp-nav-compact: 48px;
+  --uwp-nav-item-height: 44px;
+  --uwp-titlebar-height: 40px;
+  --uwp-commandbar-height: 48px;
+  --uwp-pivot-height: var(--uwp-commandbar-height);
+  --uwp-content-max: 1320px;
+
+  --uwp-space-1: 4px;
+  --uwp-space-2: 8px;
+  --uwp-space-3: 12px;
+  --uwp-space-4: 16px;
+  --uwp-space-5: 24px;
+  --uwp-space-6: 32px;
+  --uwp-space-7: 48px;
+  --uwp-space-8: 64px;
+
+  --uwp-motion-fast: 120ms ease-out;
+  --uwp-motion-normal: 180ms cubic-bezier(.1, .9, .2, 1);
+  --uwp-font: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Compatibility aliases used by existing modules. */
+  --color-bg: var(--uwp-workspace);
+  --color-bg-elevated: var(--uwp-panel);
+  --color-sidebar: var(--uwp-nav);
+  --color-surface: var(--uwp-surface);
+  --color-surface-raised: var(--uwp-panel);
+  --color-surface-hover: var(--uwp-panel-hover);
+  --color-accent: var(--uwp-accent);
+  --color-accent-hover: var(--uwp-accent-hover);
+  --color-accent-deep: var(--uwp-accent-pressed);
+  --color-cyan: #00bcf2;
+  --color-text: var(--uwp-text);
+  --color-text-muted: var(--uwp-text-muted);
+  --color-text-subtle: var(--uwp-text-disabled);
+  --color-border: var(--uwp-border);
+  --font-family: var(--uwp-font);
+  --sidebar-width: var(--uwp-nav-expanded);
+  --content-width: var(--uwp-content-max);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --shadow-panel: none;
+  --transition-fast: var(--uwp-motion-fast);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --uwp-window: #f2f2f2;
+  --uwp-nav: #f2f2f2;
+  --uwp-nav-hover: #e5e5e5;
+  --uwp-nav-selected: #dcecf8;
+  --uwp-workspace: #ffffff;
+  --uwp-surface: #f5f5f5;
+  --uwp-panel: #f5f5f5;
+  --uwp-panel-alt: #ebebeb;
+  --uwp-panel-hover: #e5e5e5;
+  --uwp-input: #ffffff;
+  --uwp-border: #d6d6d6;
+  --uwp-border-strong: #a6a6a6;
+  --uwp-text: #1a1a1a;
+  --uwp-text-secondary: #333333;
+  --uwp-text-muted: #666666;
+  --uwp-text-disabled: #929292;
+  --uwp-selection: rgba(0, 120, 215, .16);
+  --color-bg: var(--uwp-workspace);
+  --color-bg-elevated: var(--uwp-panel);
+  --color-sidebar: var(--uwp-nav);
+  --color-surface: var(--uwp-surface);
+  --color-surface-raised: var(--uwp-panel-alt);
+  --color-surface-hover: var(--uwp-panel-hover);
+  --color-text: var(--uwp-text);
+  --color-text-muted: var(--uwp-text-muted);
+  --color-text-subtle: var(--uwp-text-disabled);
+  --color-border: var(--uwp-border);
+}

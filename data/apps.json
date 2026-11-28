@@ -1,0 +1,216 @@
+{
+  "items": [
+    {
+      "id": "characterbook",
+      "name": {
+        "en": "CharacterBook",
+        "ru": "CharacterBook"
+      },
+      "summary": {
+        "en": "Create, organise and export characters for tabletop RPGs and creative projects.",
+        "ru": "Создавайте, систематизируйте и экспортируйте персонажей для настольных RPG и творческих проектов."
+      },
+      "description": {
+        "en": "CharacterBook is a cross-platform character manager for writers, role-players and tabletop RPG players. Build detailed character profiles with ready-made D&D 5e and universal templates, or create your own templates. Organise characters, races and notes with folders and tags, find entries with search, share your work, and export printable PDF sheets or editable DOCX documents. Back up and restore your library locally or through Google Drive. The app is available on Android, Windows and macOS (beta); web and iOS versions are in development.",
+        "ru": "CharacterBook — кроссплатформенный менеджер персонажей для писателей, ролевиков и игроков в настольные RPG. Создавайте подробные карточки с помощью готовых шаблонов D&D 5e и универсальных форм или конструируйте собственные. Организуйте персонажей, расы и заметки с помощью папок и тегов, находите записи через поиск, делитесь материалами и экспортируйте листы в PDF или редактируемые документы DOCX. Создавайте резервные копии и восстанавливайте библиотеку локально или через Google Drive. Приложение доступно на Android, Windows и macOS (бета); версии для Web и iOS находятся в разработке."
+      },
+      "features": [
+        {
+          "en": "Flexible templates for D&D 5e, universal characters and custom forms",
+          "ru": "Гибкие шаблоны для D&D 5e, универсальных персонажей и собственных форм"
+        },
+        {
+          "en": "Folders, tags and search to keep character libraries organised",
+          "ru": "Папки, теги и поиск для организации библиотеки персонажей"
+        },
+        {
+          "en": "Export printable character sheets to PDF and editable documents to DOCX",
+          "ru": "Экспорт листов персонажей в PDF и редактируемые документы DOCX"
+        },
+        {
+          "en": "Local backups and synchronisation through Google Drive",
+          "ru": "Локальные резервные копии и синхронизация через Google Drive"
+        },
+        {
+          "en": "Free to use, with no advertising",
+          "ru": "Бесплатное использование без рекламы"
+        }
+      ],
+      "icon": "assets/images/apps/characterbook/icon.png",
+      "screenshots": [
+        "assets/images/apps/characterbook/screen-01.png",
+        "assets/images/apps/characterbook/screen-02.png",
+        "assets/images/apps/characterbook/screen-03.png",
+        "assets/images/apps/characterbook/screen-04.png",
+        "assets/images/apps/characterbook/screen-05.png"
+      ],
+      "platforms": [
+        "Android",
+        "Windows",
+        "macOS"
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Hive",
+        "Provider",
+        "flutter_bloc"
+      ],
+      "status": "released",
+      "links": {
+        "source": "https://github.com/MaxGog/characterbook",
+        "android": "https://play.google.com/store/apps/details?id=ru.maxgog.listcharacters",
+        "rustore": "https://www.rustore.ru/catalog/app/ru.maxgog.listcharacters",
+        "windows": "https://apps.microsoft.com/detail/9nkv4dbqjw0s",
+        "macos": "https://github.com/MaxGog/characterbook/releases"
+      },
+      "featured": true,
+      "order": 10,
+      "storeOrder": [
+        "android",
+        "rustore",
+        "windows",
+        "macos"
+      ],
+      "category": {
+        "en": "Character management",
+        "ru": "Менеджер персонажей"
+      }
+    },
+    {
+      "id": "pagebook",
+      "name": {
+        "en": "PageBook",
+        "ru": "PageBook"
+      },
+      "summary": {
+        "en": "A native Android workspace for notes, tasks, calendar events and reference materials.",
+        "ru": "Нативное Android-пространство для заметок, задач, календарных событий и справочных материалов."
+      },
+      "description": {
+        "en": "PageBook is a native Android organiser designed to bring notes, tasks and calendar planning together. Write rich-text notes, attach photos and files, turn notes into tasks, plan events, and organise everything with reusable colour tags. A note can have separate adaptations for Telegram, VK, Instagram, X and Mastodon, each with its own text and attachments. The interface adapts to phones, tablets and Chromebooks and follows Material 3 Expressive. The Android app is published on Google Play and remains under active development.",
+        "ru": "PageBook — нативный Android-органайзер, объединяющий заметки, задачи и календарное планирование. Создавайте заметки с форматированием, прикрепляйте фотографии и файлы, превращайте заметки в задачи, планируйте события и систематизируйте материалы с помощью цветных тегов. Для одной заметки можно создавать отдельные версии публикации для Telegram, VK, Instagram, X и Mastodon — со своим текстом и вложениями. Интерфейс адаптируется к телефонам, планшетам и Chromebook и использует Material 3 Expressive. Приложение опубликовано в Google Play и продолжает активно развиваться."
+      },
+      "features": [
+        {
+          "en": "Rich-text notes with photos, camera captures and file attachments",
+          "ru": "Заметки с форматированием, фотографиями, снимками с камеры и файлами"
+        },
+        {
+          "en": "Create tasks from notes, add reminders and keep plans in the calendar",
+          "ru": "Создание задач из заметок, напоминания и календарное планирование"
+        },
+        {
+          "en": "Prepare separate versions of a note for Telegram, VK, Instagram, X and Mastodon",
+          "ru": "Отдельные версии заметок для Telegram, VK, Instagram, X и Mastodon"
+        },
+        {
+          "en": "Colour tags, emoji picker, filters and adaptive note layouts",
+          "ru": "Цветные теги, выбор эмодзи, фильтры и адаптивные макеты заметок"
+        },
+        {
+          "en": "Light and dark themes, Russian and English interface",
+          "ru": "Светлая и тёмная темы, русский и английский интерфейс"
+        }
+      ],
+      "icon": "assets/images/apps/pagebook/icon.png",
+      "screenshots": [
+        "assets/images/apps/pagebook/screen-01.png",
+        "assets/images/apps/pagebook/screen-02.png",
+        "assets/images/apps/pagebook/screen-03.png",
+        "assets/images/apps/pagebook/screen-04.png"
+      ],
+      "platforms": [
+        "Android"
+      ],
+      "technologies": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Room",
+        "Hilt",
+        "Coroutines",
+        "ML Kit"
+      ],
+      "status": "in-development",
+      "links": {
+        "source": "https://github.com/MaxGog/pagebook-android",
+        "android": "https://play.google.com/store/apps/details?id=ru.maxgog.pageru"
+      },
+      "featured": true,
+      "order": 20,
+      "storeOrder": [
+        "android"
+      ],
+      "category": {
+        "en": "Productivity",
+        "ru": "Продуктивность"
+      }
+    },
+    {
+      "id": "seekfs",
+      "name": {
+        "en": "SeekFS",
+        "ru": "SeekFS"
+      },
+      "summary": {
+        "en": "A multithreaded command-line utility for searching and analysing large file collections.",
+        "ru": "Многопоточная консольная утилита для поиска и анализа больших коллекций файлов."
+      },
+      "description": {
+        "en": "SeekFS is a command-line utility written in modern C++ for advanced file-system search. It can search filenames and file contents with regular expressions, detect duplicate files using a two-stage size and MD5 check, and filter results by file type, size and case sensitivity. Parallel processing, progress reporting and streaming reads are designed to make large scans more efficient. The project uses a modular architecture built around file searching, hash calculation and formatted terminal output.",
+        "ru": "SeekFS — консольная утилита на современном C++ для расширенного поиска по файловой системе. Она умеет искать файлы по именам и содержимому с помощью регулярных выражений, обнаруживать дубликаты через двухэтапную проверку размера и MD5-хеша, а также фильтровать результаты по типу и размеру файлов и учитывать регистр. Многопоточная обработка, отображение прогресса и потоковое чтение помогают эффективнее выполнять большие поисковые операции. Архитектура разделена на модули поиска файлов, вычисления хешей и форматированного вывода в терминале."
+      },
+      "features": [
+        {
+          "en": "Search files by name or by text inside their contents using regular expressions",
+          "ru": "Поиск файлов по имени и по тексту внутри содержимого с помощью регулярных выражений"
+        },
+        {
+          "en": "Find duplicate files with a two-stage size and MD5 check",
+          "ru": "Поиск дубликатов с двухэтапной проверкой размера и MD5"
+        },
+        {
+          "en": "Run scans in parallel and track progress in the terminal",
+          "ru": "Параллельное сканирование и отслеживание прогресса в терминале"
+        },
+        {
+          "en": "Filter results by file type, size and case sensitivity",
+          "ru": "Фильтрация результатов по типу, размеру файлов и регистру"
+        },
+        {
+          "en": "Use a modular C++17/20 architecture with CMake",
+          "ru": "Модульная архитектура на C++17/20 с использованием CMake"
+        }
+      ],
+      "icon": "assets/images/apps/seekfs/icon.png",
+      "screenshots": [],
+      "platforms": [
+        "macOS"
+      ],
+      "technologies": [
+        "C++17/20",
+        "CMake",
+        "cxxopts",
+        "STL",
+        "std::filesystem",
+        "std::async"
+      ],
+      "links": {
+        "source": "https://github.com/MaxGog/seekfs"
+      },
+      "status": "released",
+      "featured": false,
+      "order": 30,
+      "storeOrder": [],
+      "category": {
+        "en": "File system utility",
+        "ru": "Утилита файловой системы"
+      },
+      "availabilityNote": {
+        "en": "SeekFS is distributed as an open-source command-line project. Visit GitHub for the source code and build instructions.",
+        "ru": "SeekFS распространяется как проект с открытым исходным кодом и консольная утилита. Исходный код и инструкции по сборке доступны на GitHub."
+      }
+    }
+  ]
+}

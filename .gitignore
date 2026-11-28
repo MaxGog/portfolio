@@ -1,0 +1,23 @@
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temporary files
+.tmp/
+.temp/
+.cache/
+
+# Dependencies/build output (not expected in the initial static site)
+node_modules/
+dist/
+build/
