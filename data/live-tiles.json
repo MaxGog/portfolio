@@ -1,10 +1,10 @@
 {
   "images": [
-    "assets/photos/photo-01.png",
-    "assets/photos/photo-02.png",
-    "assets/photos/photo-03.png",
-    "assets/photos/photo-04.png",
-    "assets/photos/photo-05.png"
+    "assets/photos/photo-01.webp",
+    "assets/photos/photo-02.webp",
+    "assets/photos/photo-03.webp",
+    "assets/photos/photo-04.webp",
+    "assets/photos/photo-05.webp"
   ]
 ,
   "interval": 6500

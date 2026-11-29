@@ -1,16 +1,11 @@
 import { escapeHTML, localized, assetUrl } from "./components.js";
-
-async function loadJSON(url) {
-  const response = await fetch(url, { cache: "no-store" });
-  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-  return response.json();
-}
+import { fetchJSON } from "./data.js";
 
 function currentLanguage() {
   return document.documentElement.lang === "ru" ? "ru" : "en";
 }
 
-function renderArtworkTile(item, root, language) {
+export function renderArtworkTile(item, root, language) {
   const title = localized(item.title, language, "");
   const description = localized(item.description, language, "");
   const image = item.image ? assetUrl(root, item.image) : "";
@@ -102,14 +97,14 @@ export async function initArtworkPage(root, { signal } = {}) {
 
   try {
     if (grid) {
-      artworkData = await loadJSON(`${root}data/artworks.json`);
+      artworkData = await fetchJSON(`${root}data/artworks.json`, { signal });
       if (signal?.aborted) return;
       renderTiles();
       const interval = Math.max(2500, Number(artworkData.rotationInterval) || 6500);
       if (visibleItems.length > 6) rotationTimer = window.setInterval(rotateOneTile, interval);
     }
     if (commissionContent) {
-      commissionData = await loadJSON(`${root}data/commissions.json`);
+      commissionData = await fetchJSON(`${root}data/commissions.json`, { signal });
       if (signal?.aborted) return;
       renderCommissions(commissionData, root, currentLanguage());
     }

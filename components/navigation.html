@@ -1,28 +1,28 @@
-<aside class="sidebar navigation-view" id="site-sidebar" aria-label="Main navigation" data-navigation-view>
+<aside class="sidebar navigation-view" id="site-sidebar" aria-label="Main navigation" data-i18n-aria-label="navigation.mainNavigation" data-navigation-view>
       <div class="navigation-pane-content">
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <a class="nav-link" href="{{root}}index.html" data-nav="home" title="Home">
+        <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="navigation.primaryNavigation">
+          <a class="nav-link" href="{{root}}index.html" data-nav="home" title="Home" data-i18n-title="navigation.home">
             <span class="nav-icon"><img src="{{root}}assets/icons/home.svg" alt=""></span><span class="nav-text" data-i18n="navigation.home">Home</span>
           </a>
-          <a class="nav-link" href="{{root}}pages/artworks.html" data-nav="artworks" title="Artworks">
+          <a class="nav-link" href="{{root}}pages/artworks.html" data-nav="artworks" title="Artworks" data-i18n-title="navigation.artworks">
             <span class="nav-icon"><img src="{{root}}assets/icons/album.svg" alt=""></span><span class="nav-text" data-i18n="navigation.artworks">Artworks</span>
           </a>
-          <a class="nav-link" href="{{root}}pages/apps.html" data-nav="apps" title="Applications">
+          <a class="nav-link" href="{{root}}pages/apps.html" data-nav="apps" title="Applications" data-i18n-title="navigation.apps">
             <span class="nav-icon"><img src="{{root}}assets/icons/apps.svg" alt=""></span><span class="nav-text" data-i18n="navigation.apps">Applications</span>
           </a>
-          <a class="nav-link" href="{{root}}pages/games.html" data-nav="games" title="Games">
+          <a class="nav-link" href="{{root}}pages/games.html" data-nav="games" title="Games" data-i18n-title="navigation.games">
             <span class="nav-icon"><img src="{{root}}assets/icons/games.svg" alt=""></span><span class="nav-text" data-i18n="navigation.games">Games</span>
           </a>
         </nav>
       </div>
 
       <div class="navigation-pane-footer">
-        <a class="nav-link nav-link-muted" href="{{root}}index.html#socials" title="Social networks">
+        <a class="nav-link nav-link-muted" href="{{root}}index.html#socials" title="Social networks" data-i18n-title="navigation.socials">
           <span class="nav-icon"><img src="{{root}}assets/icons/socials.svg" alt=""></span><span class="nav-text" data-i18n="navigation.socials">Social networks</span>
         </a>
         <div class="sidebar-language">
           <span class="language-caption nav-text" data-i18n="common.language">Language</span>
-          <div class="language-switch" role="group" aria-label="Language">
+          <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="navigation.languageSelection">
             <button type="button" data-language="en" aria-pressed="true">EN</button>
             <button type="button" data-language="ru" aria-pressed="false">RU</button>
           </div>
@@ -31,4 +31,4 @@
       </div>
     </aside>
 
-    <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-nav-close></button>
+    <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-i18n-aria-label="navigation.closePane" data-nav-close></button>

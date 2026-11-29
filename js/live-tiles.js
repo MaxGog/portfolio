@@ -1,4 +1,5 @@
 import { assetUrl } from "./components.js";
+import { fetchJSON } from "./data.js";
 import { createLiveTile } from "./live-tile.js";
 
 function shuffle(items) {
@@ -11,14 +12,13 @@ function shuffle(items) {
 }
 
 /** Loads the home-page tile data and renders each tile with the reusable LiveTile component. */
-export async function initLiveTiles(root = "./") {
+export async function initLiveTiles(root = "./", { signal } = {}) {
   const grid = document.querySelector("[data-live-tiles]");
   if (!grid) return;
 
   try {
-    const response = await fetch(`${root}data/live-tiles.json`, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-    const data = await response.json();
+    const data = await fetchJSON(`${root}data/live-tiles.json`, { signal });
+    if (signal?.aborted) return;
     const images = [...new Set((data.images || []).filter(
       (path) => typeof path === "string" && path.trim()
     ))].map((path) => assetUrl(root, path));
@@ -33,10 +33,12 @@ export async function initLiveTiles(root = "./") {
       alt: "Artwork from Max Upshur's gallery",
       size,
       interval: data.interval || 6500,
-      root: ""
+      root: "",
+      signal
     }));
     grid.replaceChildren(...tiles);
   } catch (error) {
+    if (signal?.aborted) return;
     console.error("Unable to load live tile images:", error);
   }
 }

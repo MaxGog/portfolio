@@ -29,9 +29,12 @@ export function initNavigation() {
   const isMobile = () => MOBILE_QUERY.matches;
   const setButtonState = (expanded) => {
     toggle.setAttribute("aria-expanded", String(expanded));
+    const labels = document.documentElement.lang === "ru"
+      ? { open: "Открыть панель навигации", close: "Закрыть панель навигации", expand: "Развернуть панель навигации", collapse: "Свернуть панель навигации" }
+      : { open: "Open navigation pane", close: "Close navigation pane", expand: "Expand navigation pane", collapse: "Collapse navigation pane" };
     toggle.setAttribute("aria-label", isMobile()
-      ? (expanded ? "Close navigation pane" : "Open navigation pane")
-      : (compact ? "Expand navigation pane" : "Collapse navigation pane"));
+      ? (expanded ? labels.close : labels.open)
+      : (compact ? labels.expand : labels.collapse));
     toggle.title = toggle.getAttribute("aria-label");
   };
 
@@ -83,6 +86,9 @@ export function initNavigation() {
   });
 
   updateNavigation();
+  document.addEventListener("languagechange", () => setButtonState(isMobile()
+    ? body.classList.contains("nav-open")
+    : !compact));
 
   if (MOBILE_QUERY.addEventListener) MOBILE_QUERY.addEventListener("change", applyMode);
   else MOBILE_QUERY.addListener(applyMode);

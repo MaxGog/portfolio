@@ -55,7 +55,7 @@ A light palette is available by setting `data-theme="light"` on the root `<html>
 ### CommandBar
 - Page-specific actions are rendered by `js/command-bar.js`.
 - Catalogue pages provide search, grid/list switching and refresh.
-- The existing search input is moved into the CommandBar; filtering remains owned by `js/catalog.js`.
+- The existing search input is moved into the CommandBar; filtering remains owned by `js/content-renderer.js`.
 
 ### Pivot
 - Applications and Games filter by project status.

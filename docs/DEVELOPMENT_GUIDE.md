@@ -98,7 +98,9 @@ The `{{root}}` token in shared fragments is replaced with the page's `data-root`
 Shared fragments are fetched at runtime, so run the site through a local HTTP server; opening pages directly with `file://` will not work.
 
 
-## Reusable LiveTile component
+## Reusable UI components and LiveTile
+
+`js/ui-components.js` exports reusable markup helpers (`renderMetaChips()`, `renderProjectFallbackIcon()` and `renderScreenshotGallery()`). `js/data.js` exports `fetchJSON(url, { signal })` for consistent, abortable JSON requests.
 
 `js/live-tile.js` exports `createLiveTile(options)`, a reusable Windows 10-inspired image tile. It returns an accessible button that integrates with the shared full-screen image viewer (`js/image-viewer.js`). The component can be mounted in any page or component container:
 
@@ -110,7 +112,8 @@ const tile = createLiveTile({
   alt: "Two illustrations from the gallery",
   size: "square", // "large", "wide" or "square"
   interval: 6500,  // milliseconds between flips
-  root: "./"
+  root: "./",
+  signal: pageController.signal // optional: clean up when the page unmounts
 });
 
 document.querySelector("#my-tile-container").append(tile);
@@ -124,8 +127,11 @@ Options:
 - `interval`: flip interval in milliseconds (minimum 2500).
 - `root`: relative asset root for repository subpaths (use `../` from nested pages).
 - `className`: optional extra CSS class.
+- `signal`: optional `AbortSignal` that clears timers and document-level listeners when the owning page is unmounted.
 
 The component pauses while hovered or focused, stops its timer when the document is hidden, and respects `prefers-reduced-motion`. The shared viewer detects the active tile face, so clicking a tile opens the image currently being displayed.
+
+Pass the current page `AbortSignal` to `createLiveTile()` when creating tiles inside a page lifecycle. This ensures timers and document-level listeners are removed when navigating away.
 
 The home page uses `js/live-tiles.js` to load image paths from `data/live-tiles.json` and create four instances of this component. Add or remove image paths there; paths are relative to the repository root, for example `assets/photos/photo-01.png`. An optional `interval` value in the JSON controls the home-page flip interval.
 

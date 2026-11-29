@@ -28,14 +28,23 @@ export async function initLocalization(root) {
 
   function applyTranslations() {
     document.documentElement.lang = language;
+    const title = getValue(dictionary, document.documentElement.dataset.titleKey || "");
+    if (typeof title === "string") document.title = title;
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const value = getValue(dictionary, element.dataset.i18n);
-      if (typeof value === "string") element.textContent = value;
+      if (typeof value === "string") {
+        // Update only the element's own text node so nested icons/arrows survive.
+        const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+        if (textNode) textNode.nodeValue = value;
+        else element.insertBefore(document.createTextNode(value), element.firstChild);
+      }
     });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
-      const value = getValue(dictionary, element.dataset.i18nPlaceholder);
-      if (typeof value === "string") element.setAttribute("placeholder", value);
-    });
+    for (const [attribute, selector] of [["placeholder", "data-i18n-placeholder"], ["aria-label", "data-i18n-aria-label"], ["title", "data-i18n-title"]]) {
+      document.querySelectorAll(`[${selector}]`).forEach((element) => {
+        const value = getValue(dictionary, element.getAttribute(selector));
+        if (typeof value === "string") element.setAttribute(attribute, value);
+      });
+    }
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
