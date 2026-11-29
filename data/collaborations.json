@@ -1,0 +1,607 @@
+{
+  "items": [
+    {
+      "id": "andro",
+      "name": "Andro",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝 Топ 5 фактах о 💀 скаллхедах!",
+          "date": "2026-09-30",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbSnYUDC"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/lFQd568Rrt4"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239307"
+            }
+          ]
+        },
+        {
+          "title": "Пародия на Phasmophobia",
+          "date": "2026-10-04",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbHPQUur"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DeD0lCctlyc"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239308"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fxxxng",
+      "name": "fxxxng",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🕺Музыка и 🐾фурри-сообщество",
+          "date": "2026-04-15",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSHGQCKsm"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/BKtoAFTH7Nk"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DXI7neHNjvI"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239178"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kirbyfluff",
+      "name": "KIRBYFLUFF",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🐾Фурри в 💻IT | 🐕: kirbyfluff",
+          "date": "2025-12-23",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://tiktok.com/@maxupshur/video/7594898928080899348"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/hr0LiHo1omI"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DTdZ-tujbXd"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.com/clip-209012487_456239132"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "levorgix",
+      "name": "LEVORGIX",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🐾Фурсона — это терапия?",
+          "date": "2026-02-10",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSm821Awh"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/H0dGuve7QmE"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DUlsbMIjVSX"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239148"
+            }
+          ]
+        },
+        {
+          "title": "🐾Фурри в 🚑медицине",
+          "date": "2026-03-14",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSuaLEHEw"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/IgNEsy1BdVM"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DV4JvTNDS7T"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239160"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "little-sharky",
+      "name": "Little Sharky",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Пародия на Phasmophobia",
+          "date": "2026-10-04",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbHPQUur"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DeD0lCctlyc"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239308"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "makoto",
+      "name": "Makoto",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🐼🐾 Топ 5 фактов о пандах в фурри сообществе",
+          "date": "2026-10-19",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSgkjTKFU"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/NTM8Cvdm7Ks"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DergoB9NyRg"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239324"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metaunlime",
+      "name": "MetaUnlime",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🦈🎮 Популярные скины фурри акул в VRChat!",
+          "date": "2026-10-07",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbb2TDQG"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/dbIRbjXDUf4"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DeMwTAFhwqq"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239309"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "michellerain",
+      "name": "michellerain",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝Топ 5 фактов о 🐺волках в 🐾фурри сообществе!",
+          "date": "2026-06-04",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSQe75QXK"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/mh0Gw5yZoEk"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DZLWoYzN-dp"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239219"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paranoia",
+      "name": "Paranoia",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🦈Тревожность у тревожника",
+          "date": "2026-04-19",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSHwR5sbG"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/P0xerHaXLeQ"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DXSErQ8Nzjj"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239180"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pazun-fox",
+      "name": "Pazun Fox",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "В чём переносить 🐾фурсьюты?",
+          "date": "2026-06-22",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSCJFjwr4"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/kZrJwULQr08"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239237"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rufus-raccoon",
+      "name": "Rufus Raccoon",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝Топ-5 фактов о 🦝енотах в 🐾фурри-сообществе! Совместно с Rufus Raccoon🦝",
+          "date": "2026-01-29",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSaQKtCcL/"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/BdaGC8MfjSQ"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DUIH3vvDUh9/"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239145"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tiny",
+      "name": "Tiny",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝Топ 5 фактов о 🦉совах в 🐾фурри сообществе!",
+          "date": "2026-06-12",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://tiktok.com/@maxupshur/video/7650497492018007317"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/fJC2xImSt0M"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.com/clip-209012487_456239226"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vianee",
+      "name": "Vianee",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝 Топ-5 фактов о 🐾 гиенах в фурри сообществе",
+          "date": "2026-10-27",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSgVEmFYK"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/2--_rpZfEOk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voldi",
+      "name": "Voldi",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🕺Музыка и 🐾фурри-сообщество",
+          "date": "2026-04-15",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSHGQCKsm"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/BKtoAFTH7Nk"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DXI7neHNjvI"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239178"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zix",
+      "name": "Zix",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Пародия на Phasmophobia",
+          "date": "2026-10-04",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbHPQUur"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DeD0lCctlyc"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239308"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "дёня",
+      "name": "Дёня",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Топ 5 фактов о 🐀крысах в 🐾фурри сообществе",
+          "date": "2026-05-14",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSxenQda2"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/OF1HIuT7uLE"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DYUhgemN9dH"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.com/clip-209012487_456239197"
+            }
+          ]
+        },
+        {
+          "title": "💻Программы для стримеров",
+          "date": "2026-08-02",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://tiktok.com/@maxupshur/video/7669416006086855956"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/f925my7rdyA"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.com/clip-209012487_456239275"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "евгений-стратий",
+      "name": "Евгений Стратий",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Файл и метаданные",
+          "date": "2026-03-28",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "http://vt.tiktok.com/ZSHeysWRP"
+            },
+            {
+              "platform": "YouTube",
+              "url": "http://youtube.com/shorts/02DVve-xTnc"
+            },
+            {
+              "platform": "Instagram",
+              "url": "http://instagram.com/reel/DWcHNH-th1I"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239167"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

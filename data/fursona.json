@@ -1,0 +1,36 @@
+{
+  "name": {
+    "ru": "Макс Апшер",
+    "en": "Max Upshur"
+  },
+  "subtitle": {
+    "ru": "Моя фурсона",
+    "en": "My fursona"
+  },
+  "referenceImage": "assets/artworks/myreference.webp",
+  "portraitImage": "assets/icons/fursona-kotocup.webp",
+  "description": {
+    "ru": "Моя фурсона — антропоморфная пушистая акула. В образе сочетаются узнаваемые черты акулы и мягкий голубой мех. Это мой основной персонаж и образ, в котором я появляюсь в фурсьюте.",
+    "en": "My fursona is an anthropomorphic fluffy shark. The design combines recognizable shark features with soft blue fur. This is my main character and the persona I bring to life in my fursuit."
+  },
+  "referenceAlt": {
+    "ru": "Референс-лист моей фурсоны — синей антропоморфной акулы",
+    "en": "Character reference sheet of my blue anthropomorphic shark fursona"
+  },
+  "photosTitle": {
+    "ru": "Фурсьют вживую",
+    "en": "The fursuit in real life"
+  },
+  "photosLead": {
+    "ru": "Несколько моментов и фотографий с моим фурсьютом.",
+    "en": "A few moments and photos featuring my fursuit."
+  },
+  "referenceTitle": {
+    "ru": "Референс персонажа",
+    "en": "Character reference"
+  },
+  "descriptionTitle": {
+    "ru": "О персонаже",
+    "en": "About the character"
+  }
+}

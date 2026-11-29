@@ -11,7 +11,10 @@ A bilingual personal portfolio and creative hub for Max Upshur. The site brings 
 | Section | Page | What it does |
 |---|---|---|
 | Home | `index.html` | Introduction, featured sections, rotating photo tiles and social links |
-| Artworks | `pages/artworks.html` | Links to external art galleries |
+| Artworks | `pages/artworks.html` | Links to external art galleries and artwork commissions |
+| Fursona | `pages/fursona.html` | Character reference, description and fursuit Live Tiles |
+| Orders | `pages/orders.html` | Art commissions, website and cross-platform app development |
+| Collaborations | `pages/collaborations.html` | Collaborator directory with links to shared videos |
 | Applications | `pages/apps.html` | Application catalogue loaded from JSON |
 | Application details | `pages/app-details.html?id=characterbook` | Reusable application detail template |
 | Games | `pages/games.html` | Game catalogue loaded from JSON |
@@ -98,7 +101,10 @@ Open <http://localhost:8000/>.
 - **Applications:** edit `data/apps.json`; put icons and screenshots under `assets/images/apps/<project-id>/`.
 - **Games:** edit `data/games.json`; put covers and screenshots under `assets/images/games/<project-id>/`.
 - **Social links:** edit `data/socials.json`.
-- **Home photo tiles:** edit the image paths in `data/live-tiles.json`; the site selects images randomly.
+- **Home and fursona photo tiles:** edit the image paths in `data/live-tiles.json`; the same photo pool is used on both pages.
+- **Fursona:** edit `data/fursona.json` for the character name, description, portrait and reference-sheet image.
+- **Orders:** edit `data/commissions.json` for art commission details and the `softwareServices` array for website and mobile-app services.
+- **Collaborations:** edit `data/collaborations.json`; each person can have an `avatar` path and one or more collaboration entries with platform links.
 - **Translations:** update `data/localization/en.json` and `data/localization/ru.json` together.
 - **Shared layout:** edit `components/header.html`, `components/navigation.html` or `components/footer.html` once. Do not duplicate these fragments in individual pages.
 - **Reusable UI:** use `js/ui-components.js` for shared visual fragments and `js/live-tile.js` for the interactive LiveTile. Keep page orchestration in `js/content-renderer.js` and artwork-specific rendering in `js/artworks.js`.

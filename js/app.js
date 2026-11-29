@@ -7,6 +7,7 @@ import { initPivotControls } from "./pivot.js";
 import { initLiveTiles } from "./live-tiles.js";
 import { initImageViewer } from "./image-viewer.js";
 import { initArtworkPage } from "./artworks.js";
+import { initFursonaPage, initCollaborationsPage, initOrdersPage } from "./extra-pages.js";
 import { createRouter } from "./router.js";
 
 const root = new URL(document.documentElement.dataset.root || "./", location.href).pathname.replace(/\/?$/, "/");
@@ -30,7 +31,10 @@ async function renderPage(route) {
   await Promise.all([
     initLiveTiles(root, { signal }),
     initContentPages(root, languageState, { signal }),
-    initArtworkPage(root, { signal })
+    initArtworkPage(root, { signal }),
+    initFursonaPage(root, { signal }),
+    initCollaborationsPage(root, { signal }),
+    initOrdersPage(root, { signal })
   ]);
 }
 

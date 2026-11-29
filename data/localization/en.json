@@ -8,7 +8,10 @@
     "mainNavigation": "Main navigation",
     "primaryNavigation": "Primary navigation",
     "languageSelection": "Language selection",
-    "closePane": "Close navigation pane"
+    "closePane": "Close navigation pane",
+    "fursona": "My fursona",
+    "orders": "Orders",
+    "collaborations": "Collaborations"
   },
   "common": {
     "skip": "Skip to content",
@@ -116,6 +119,36 @@
     "apps": "Apps by Max Upsher",
     "games": "Games by Max Upsher",
     "appDetails": "Application details — Max Upsher",
-    "gameDetails": "Game details — Max Upsher"
+    "gameDetails": "Game details — Max Upsher",
+    "fursona": "My fursona — Max Upsher",
+    "orders": "Orders — Max Upsher",
+    "collaborations": "Collaborations — Max Upsher"
+  },
+  "fursona": {
+    "kicker": "MY CHARACTER",
+    "title": "My fursona",
+    "lead": "Meet the character behind my fursuit.",
+    "characterName": "MAX UPSHER",
+    "referenceKicker": "CHARACTER DESIGN",
+    "referenceTitle": "Character reference",
+    "photosKicker": "IN REAL LIFE",
+    "photosTitle": "The fursuit in real life",
+    "photosLead": "A few moments and photos featuring my fursuit."
+  },
+  "orders": {
+    "kicker": "WORK WITH ME",
+    "title": "Orders",
+    "lead": "Art commissions, website development and cross-platform mobile applications.",
+    "artKicker": "ILLUSTRATION",
+    "artTitle": "Art commissions",
+    "devKicker": "SOFTWARE DEVELOPMENT",
+    "devTitle": "Websites & mobile apps",
+    "devLead": "Alongside illustration work, I can build a website or a cross-platform mobile application for your project."
+  },
+  "collaborations": {
+    "kicker": "CREATING TOGETHER",
+    "title": "Collaborations",
+    "lead": "Creators and friends I have worked with on videos and other projects.",
+    "search": "Search collaborators…"
   }
 }

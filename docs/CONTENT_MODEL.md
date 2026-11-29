@@ -226,3 +226,53 @@ Ten starter slots are included. Replace their titles and image paths, optionally
 All commission text, service prices, optional extras, links and the cover image are stored in this file. `coverImage` is an optional path relative to the repository root. Add the commission banner image to `assets/images/` and set this field to its path. Service `title` and `priceNote` support both `en` and `ru` values. Each service can have its own `url` and `extras` array.
 
 Keep prices synchronized with the corresponding Hipolink service pages. The commission page does not calculate totals: it displays the published starting/base prices and links to the live order form.
+
+
+## 11. Fursona: `data/fursona.json`
+
+Stores the character page copy and image references. Text values use `en` and `ru` keys.
+
+```json
+{
+  "name": { "en": "Max Upsher", "ru": "Макс Апшер" },
+  "subtitle": { "en": "My fursona", "ru": "Моя фурсона" },
+  "referenceImage": "assets/artworks/artwork-07.webp",
+  "portraitImage": "assets/icons/fursona-kotocup.webp",
+  "description": { "en": "Character description.", "ru": "Описание персонажа." },
+  "referenceAlt": { "en": "Character reference sheet", "ru": "Референс персонажа" }
+}
+```
+
+The fursuit photo gallery reuses `data/live-tiles.json`, so the homepage and fursona page always share the same photo collection.
+
+## 12. Orders and software services: `data/commissions.json`
+
+The existing `services`, `notes`, `coverImage` and `hipolinkUrl` fields continue to drive the artwork commission section. The same file also contains `softwareServices`, an array of custom website and cross-platform mobile-app offers. Each software service supports localized `title`, `description` and `features`, plus an optional `contactUrl`.
+
+## 13. Collaborations: `data/collaborations.json`
+
+Each unique collaborator is represented once. The `avatar` field is an optional path relative to the repository root; when it is empty, the page displays initials. A collaborator can have multiple collaboration entries.
+
+```json
+{
+  "items": [
+    {
+      "id": "creator-name",
+      "name": "Creator Name",
+      "avatar": "assets/images/collaborators/creator-name.webp",
+      "type": { "en": "Collaborative video", "ru": "Совместное видео" },
+      "collaborations": [
+        {
+          "title": "Video title",
+          "date": "2026-01-01",
+          "links": [
+            { "platform": "YouTube", "url": "https://youtube.com/..." }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Only add profile photos and links that you own or have permission to publish. The initial list was imported from the collaboration column and platform URLs in the supplied video spreadsheet; avatars were not present in that workbook.

@@ -5,6 +5,9 @@ const ROUTES = new Map([
   ["/pages/artworks.html", { page: "artworks", file: "pages/artworks.html", titleKey: "pageTitles.artworks" }],
   ["/pages/apps.html", { page: "apps", file: "pages/apps.html", titleKey: "pageTitles.apps" }],
   ["/pages/games.html", { page: "games", file: "pages/games.html", titleKey: "pageTitles.games" }],
+  ["/pages/fursona.html", { page: "fursona", file: "pages/fursona.html", titleKey: "pageTitles.fursona" }],
+  ["/pages/orders.html", { page: "orders", file: "pages/orders.html", titleKey: "pageTitles.orders" }],
+  ["/pages/collaborations.html", { page: "collaborations", file: "pages/collaborations.html", titleKey: "pageTitles.collaborations" }],
   ["/pages/app-details.html", { page: "app-details", file: "pages/app-details.html", titleKey: "pageTitles.appDetails" }],
   ["/pages/game-details.html", { page: "game-details", file: "pages/game-details.html", titleKey: "pageTitles.gameDetails" }]
 ]);
