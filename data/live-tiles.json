@@ -6,4 +6,6 @@
     "assets/photos/photo-04.png",
     "assets/photos/photo-05.png"
   ]
+,
+  "interval": 6500
 }

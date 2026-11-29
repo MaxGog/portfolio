@@ -1,4 +1,5 @@
 import { assetUrl } from "./components.js";
+import { createLiveTile } from "./live-tile.js";
 
 function shuffle(items) {
   const result = items.slice();
@@ -9,8 +10,9 @@ function shuffle(items) {
   return result;
 }
 
+/** Loads the home-page tile data and renders each tile with the reusable LiveTile component. */
 export async function initLiveTiles(root = "./") {
-  const grid = document.querySelector(".live-tile-grid");
+  const grid = document.querySelector("[data-live-tiles]");
   if (!grid) return;
 
   try {
@@ -19,32 +21,21 @@ export async function initLiveTiles(root = "./") {
     const data = await response.json();
     const images = [...new Set((data.images || []).filter(
       (path) => typeof path === "string" && path.trim()
-    ))];
-
+    ))].map((path) => assetUrl(root, path));
     if (!images.length) throw new Error("No live tile images configured");
 
-    // Eight slots: two images for each of the four animated tiles.
-    // Reuse images only when the JSON list contains fewer than eight entries.
-    let pool = [];
-    while (pool.length < 8) pool.push(...shuffle(images));
-    const selected = pool.slice(0, 8);
+    const sizes = ["square", "square", "square", "square", "square", "square"];
+    const pool = [];
+    while (pool.length < sizes.length * 2) pool.push(...shuffle(images));
 
-    grid.querySelectorAll(".about-live-tile").forEach((tile, index) => {
-      const imageContainer = tile.querySelector(".live-tile-image");
-      if (!imageContainer) return;
-
-      const faceImages = selected.slice(index * 2, index * 2 + 2);
-      imageContainer.replaceChildren(...faceImages.map((path, faceIndex) => {
-        const face = document.createElement("div");
-        face.className = faceIndex === 0 ? "live-tile-face" : "live-tile-face live-tile-face-back";
-        const image = document.createElement("img");
-        image.src = assetUrl(root, path);
-        image.alt = "";
-        image.loading = "lazy";
-        face.append(image);
-        return face;
-      }));
-    });
+    const tiles = sizes.map((size, index) => createLiveTile({
+      images: pool.slice(index * 2, index * 2 + 2),
+      alt: "Artwork from Max Upshur's gallery",
+      size,
+      interval: data.interval || 6500,
+      root: ""
+    }));
+    grid.replaceChildren(...tiles);
   } catch (error) {
     console.error("Unable to load live tile images:", error);
   }

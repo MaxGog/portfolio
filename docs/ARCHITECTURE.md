@@ -44,7 +44,7 @@ The root page uses `data-root="./"`; pages in `pages/` and `404.html` use the ap
 | Page | Responsibility |
 |---|---|
 | `index.html` | Introduction, featured sections, live photo tiles and social links |
-| `pages/artworks.html` | External artwork destinations |
+| `pages/artworks.html` | Platform links, JSON-driven live artwork tiles and commission services |
 | `pages/apps.html` | Application catalogue from `data/apps.json` |
 | `pages/app-details.html` | Reusable application detail template selected by query ID |
 | `pages/games.html` | Game catalogue from `data/games.json` |
@@ -78,6 +78,7 @@ About content is currently integrated into `index.html`; there is no separate Ab
 | `command-bar.js` | Renders and handles contextual page commands |
 | `pivot.js` | Renders Pivot tabs and applies catalogue/gallery filters |
 | `catalog.js` | Loads catalogues, social links and detail-page content |
+| `image-viewer.js` | Detects screenshot orientation and provides the accessible full-screen image viewer |
 | `live-tiles.js` | Loads image paths from `data/live-tiles.json` and randomizes tile faces |
 
 Keep modules focused. Do not introduce a framework, dependency-injection layer or build system for this static site without a concrete need.
@@ -166,3 +167,8 @@ The `.nojekyll` marker tells GitHub Pages not to run Jekyll processing over the 
 - Automated scraping from social platforms.
 - Client-side framework or mandatory bundler.
 - Analytics until privacy and consent requirements are decided.
+
+
+## Screenshot image viewer
+
+App and game detail galleries render each screenshot as a button. `image-viewer.js` uses event delegation so it also works for content inserted after page load. It opens the original image in a native `<dialog>`, supports Escape and an explicit close control, and classifies screenshot aspect ratios after image loading to adapt the gallery grid.

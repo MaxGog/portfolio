@@ -28,7 +28,17 @@ assets/
 ├── icons/
 │   ├── favicon.webp
 │   ├── icon.png
-│   └── fursona-kotocup.png
+│   ├── fursona-kotocup.png
+│   ├── home.svg
+│   ├── album.svg
+│   ├── apps.svg
+│   ├── games.svg
+│   ├── socials.svg
+│   ├── search.svg
+│   ├── card.svg
+│   ├── code.svg
+│   ├── line_horizontal.svg
+│   └── arrow_up.svg
 └── photos/
     └── photo-01.png
 ```
@@ -51,7 +61,12 @@ assets/
 - Use your own blue fluffy shark fursona as the main visual signature.
 - Keep the artwork readable against the site's dark UWP surfaces; avoid baking UI text into images.
 - Prefer WebP for raster images. Keep SVG for simple original vector marks; the current favicon is `assets/icons/favicon.webp`.
+- Interface SVGs belong in `assets/icons/`. Use the supplied files (`home.svg`, `album.svg`, `apps.svg`, `games.svg`, `socials.svg`, `search.svg`, `card.svg`, `code.svg`, `line_horizontal.svg`, `arrow_up.svg`) through image references rather than redrawing their paths inline. Preserve their filenames and relative paths.
+- Screenshot galleries preserve each image's native aspect ratio. Landscape screenshots (ratio 1.25:1 or wider) receive a wider grid span; portrait and near-square screenshots use a regular column. No manual crop or thumbnail variant is required.
+- Screenshot thumbnails are keyboard-accessible buttons. Activating one opens the original image in the full-screen viewer; Escape or the close button dismisses it.
 - Use a consistent crop and focal point for artwork thumbnails.
+- In the dark UWP interface, external SVG image icons (including `search.svg` and the Navigation View toggle) are rendered white with CSS `filter: brightness(0) invert(1)`. CommandBar arrows are inline SVGs and use `stroke: currentColor`; keep the CommandBar foreground color white. No per-file SVG edits are required.
+
 - Do not use platform logos or other third-party artwork unless their usage is permitted. Text initials are acceptable temporary fallbacks.
 - Use descriptive alt text for meaningful images; use empty alt text for purely decorative backgrounds.
 
@@ -71,7 +86,7 @@ Use three selected artwork thumbnails as editorial previews, each linking to the
 
 ### Applications (`pages/apps.html`)
 
-Each project needs one square icon. Add screenshots only when a detail page exists and the images show the actual application.
+Each project needs one square icon. Add screenshots only when a detail page exists and the images show the actual application. Screenshots are listed in the project's `screenshots` array in `data/apps.json` or `data/games.json`; the detail page renders an aspect-ratio-aware gallery with a full-screen viewer.
 
 ### Games (`pages/games.html`)
 

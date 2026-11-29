@@ -77,3 +77,10 @@ Prefer flat color blocks, clear alignment, compact controls, thin separators and
 ### Navigation View refinement — Windows 10 (2015)
 
 The application title and hamburger button live in the full-width app header. The Navigation Pane contains navigation destinations and footer utilities only. On desktop it supports an expanded pane and a 48px compact icon rail; on narrow screens it opens as a modal side pane below the app header. The pane uses flat surfaces, 48px menu rows, a narrow accent selection bar, and no card-like branding block.
+
+
+## Image galleries
+
+App and game screenshots retain their intrinsic proportions in a responsive CSS grid. Landscape images receive a wider span while portrait and square images use a standard cell. Selecting a thumbnail opens a full-screen, darkened native dialog with a contained image; the viewer can be closed with Escape or its close control.
+
+Interface icons are sourced from the SVG files in `assets/icons/` and referenced as image assets so their supplied artwork remains consistent across NavigationView, CommandBar and home feature tiles.

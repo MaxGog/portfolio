@@ -98,9 +98,36 @@ The `{{root}}` token in shared fragments is replaced with the page's `data-root`
 Shared fragments are fetched at runtime, so run the site through a local HTTP server; opening pages directly with `file://` will not work.
 
 
-## Live photo tiles
+## Reusable LiveTile component
 
-Edit `data/live-tiles.json` to add or remove image paths used by the home page's animated photo tiles. Paths are relative to the repository root, for example `assets/photos/photo-01.png`. Keep the referenced files inside the repository and verify their exact case.
+`js/live-tile.js` exports `createLiveTile(options)`, a reusable Windows 10-inspired image tile. It returns an accessible button that integrates with the shared full-screen image viewer (`js/image-viewer.js`). The component can be mounted in any page or component container:
+
+```js
+import { createLiveTile } from "./live-tile.js";
+
+const tile = createLiveTile({
+  images: ["assets/photos/photo-01.png", "assets/photos/photo-02.png"],
+  alt: "Two illustrations from the gallery",
+  size: "square", // "large", "wide" or "square"
+  interval: 6500,  // milliseconds between flips
+  root: "./"
+});
+
+document.querySelector("#my-tile-container").append(tile);
+```
+
+Options:
+
+- `images`: one or two image paths or URLs. Two images rotate between the tile faces.
+- `alt`: accessible name and full-screen viewer caption.
+- `size`: layout class (`large`, `wide`, `square`); the parent grid defines the corresponding spans.
+- `interval`: flip interval in milliseconds (minimum 2500).
+- `root`: relative asset root for repository subpaths (use `../` from nested pages).
+- `className`: optional extra CSS class.
+
+The component pauses while hovered or focused, stops its timer when the document is hidden, and respects `prefers-reduced-motion`. The shared viewer detects the active tile face, so clicking a tile opens the image currently being displayed.
+
+The home page uses `js/live-tiles.js` to load image paths from `data/live-tiles.json` and create four instances of this component. Add or remove image paths there; paths are relative to the repository root, for example `assets/photos/photo-01.png`. An optional `interval` value in the JSON controls the home-page flip interval.
 
 ## Lightweight pre-commit checks
 

@@ -33,7 +33,7 @@
 }
 .command-button:focus-visible { outline: 2px solid var(--uwp-accent); outline-offset: -3px; }
 .command-icon { display: inline-grid; min-width: 18px; place-items: center; font-size: 17px; line-height: 1; }
-.command-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.command-icon svg, .command-icon img { width: 20px; height: 20px; object-fit: contain; }
 .command-brand-icon { font-size: 12px; font-weight: 700; }
 .command-separator { flex: 0 0 1px; width: 1px; height: 22px; margin: auto 4px; background: var(--uwp-border); }
 .command-bar .command-search-field {
@@ -91,3 +91,33 @@
   .pivot-control { height: var(--uwp-pivot-height); min-height: var(--uwp-pivot-height); }
   .command-bar .command-search-field { flex-basis: 220px; width: min(220px, 42vw); height: 36px; min-height: 36px; max-height: 36px; margin: 0 2px; }
   }
+
+/* White interface icons for the dark UWP title bar and CommandBar. */
+.topbar .navigation-toggle img,
+.search-field > img,
+.command-icon img {
+  filter: brightness(0) invert(1);
+}
+
+/* CommandBar arrows are inline SVGs rather than image files. */
+.command-bar .command-button {
+  color: #fff;
+}
+.command-bar .command-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.command-bar .command-button:hover,
+.command-bar .command-button:focus-visible {
+  color: #fff;
+}
+
+.navigation-toggle img,
+.navigation-view .nav-icon img,
+.command-icon img,
+.feature-symbol img {
+  filter: brightness(0) invert(1);
+}

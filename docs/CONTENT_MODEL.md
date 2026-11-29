@@ -194,3 +194,35 @@ A future validation script or browser-side validation should check:
 ## 8. Content ownership
 
 Only publish material that Max owns or has permission to use. Third-party logos, screenshots, artwork and fonts must follow their respective licenses and platform rules.
+
+
+## 9. Artworks: `data/artworks.json`
+
+The Artworks page has three tabs. The first tab contains the platform links in `pages/artworks.html`; the second tab reads its live-tile collection from this file.
+
+```json
+{
+  "visibleTiles": 6,
+  "rotationInterval": 6500,
+  "items": [
+    {
+      "id": "artwork-01",
+      "title": { "en": "Artwork title", "ru": "Название арта" },
+      "description": { "en": "", "ru": "" },
+      "image": "assets/images/artworks/artwork-01.webp",
+      "url": "https://example.com/artwork",
+      "size": "square",
+      "enabled": true,
+      "order": 10
+    }
+  ]
+}
+```
+
+Ten starter slots are included. Replace their titles and image paths, optionally add a destination URL, and set `enabled` to `true`. The page shows up to six enabled artworks at once and rotates through the rest. The images must be added to the repository; the JSON file only references them. `visibleTiles` can be set to 5 or 6. `rotationInterval` is in milliseconds.
+
+## 10. Commissions: `data/commissions.json`
+
+All commission text, service prices, optional extras, links and the cover image are stored in this file. `coverImage` is an optional path relative to the repository root. Add the commission banner image to `assets/images/` and set this field to its path. Service `title` and `priceNote` support both `en` and `ru` values. Each service can have its own `url` and `extras` array.
+
+Keep prices synchronized with the corresponding Hipolink service pages. The commission page does not calculate totals: it displays the published starting/base prices and links to the live order form.

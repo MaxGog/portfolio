@@ -56,30 +56,18 @@
           </div>
           <div class="feature-grid">
             <a class="feature-tile feature-art" href="./pages/artworks.html">
-              <span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12" />
-                  <circle cx="12" cy="12" r="3.5" />
-                </svg></span><span class="tile-meta" data-i18n="home.tileCreative">CREATIVE WORK</span>
+              <span class="feature-symbol"><img src="./assets/icons/album.svg" alt=""></span><span class="tile-meta" data-i18n="home.tileCreative">CREATIVE WORK</span>
               <strong data-i18n="navigation.artworks">Artworks</strong><span class="tile-description"
                 data-i18n="home.artText">Illustrations and furry art on external galleries.</span><span
                 class="tile-arrow">↗</span>
             </a>
             <a class="feature-tile feature-apps" href="./pages/apps.html">
-              <span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" />
-                  <rect x="14" y="3" width="7" height="7" />
-                  <rect x="3" y="14" width="7" height="7" />
-                  <rect x="14" y="14" width="7" height="7" />
-                </svg></span><span class="tile-meta" data-i18n="home.tileSoftware">SOFTWARE</span>
+              <span class="feature-symbol"><img src="./assets/icons/apps.svg" alt=""></span><span class="tile-meta" data-i18n="home.tileSoftware">SOFTWARE</span>
               <strong data-i18n="navigation.apps">Applications</strong><span class="tile-description"
                 data-i18n="home.appsText">Mobile apps and useful digital tools.</span><span class="tile-arrow">↗</span>
             </a>
             <a class="feature-tile feature-games" href="./pages/games.html">
-              <span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 8h8l5 4-5 4H8l-5-4z" />
-                  <path d="M8 8v8m8-8v8" />
-                </svg></span><span class="tile-meta" data-i18n="home.tileInteractive">INTERACTIVE</span>
+              <span class="feature-symbol"><img src="./assets/icons/games.svg" alt=""></span><span class="tile-meta" data-i18n="home.tileInteractive">INTERACTIVE</span>
               <strong data-i18n="navigation.games">Games</strong><span class="tile-description" data-i18n="home.gamesText">Game
                 projects, experiments and prototypes.</span><span class="tile-arrow">↗</span>
             </a>
@@ -88,19 +76,8 @@
         </section>
 
         <section class="about-live-section" aria-label="Photo tiles">
-          <div class="live-tile-grid">
-            <figure class="about-live-tile live-tile-large" aria-label="Random artwork">
-              <div class="live-tile-image"></div>
-            </figure>
-            <figure class="about-live-tile live-tile-wide" aria-label="Random artwork">
-              <div class="live-tile-image"></div>
-            </figure>
-            <figure class="about-live-tile live-tile-square" aria-label="Random artwork">
-              <div class="live-tile-image"></div>
-            </figure>
-            <figure class="about-live-tile live-tile-square" aria-label="Random artwork">
-              <div class="live-tile-image"></div>
-            </figure>
+          <div class="live-tile-grid" data-live-tiles aria-label="Artwork highlights">
+            <div class="loading-state" aria-live="polite">Loading artwork…</div>
           </div>
         </section>
         <section class="section-block" id="socials">

@@ -1,6 +1,6 @@
 const TEXT = {
-  en: { all: "All", released: "Released", development: "In development", prototype: "Prototype", archived: "Archived", deviantart: "DeviantArt", furAffinity: "Fur Affinity", artworksAll: "All galleries" },
-  ru: { all: "Все", released: "Выпущено", development: "В разработке", prototype: "Прототипы", archived: "Архив", deviantart: "DeviantArt", furAffinity: "Fur Affinity", artworksAll: "Все галереи" }
+  en: { all: "All", released: "Released", development: "In development", prototype: "Prototype", archived: "Archived", deviantart: "DeviantArt", furAffinity: "Fur Affinity", artworksAll: "Platforms", artworksExamples: "Examples", artworksCommissions: "Commissions" },
+  ru: { all: "Все", released: "Выпущено", development: "В разработке", prototype: "Прототипы", archived: "Архив", deviantart: "DeviantArt", furAffinity: "Fur Affinity", artworksAll: "Площадки", artworksExamples: "Примеры работ", artworksCommissions: "Коммишки" }
 };
 const STATUS_ORDER = ["released", "in-development", "prototype", "archived"];
 const language = () => document.documentElement.lang === "ru" ? "ru" : "en";
@@ -68,21 +68,27 @@ function initStatusPivot(container, kind) {
   document.addEventListener("languagechange", render);
 }
 function initArtworkPivot(container) {
-  let selectedValue = "all";
+  let selectedValue = "platforms";
+  const applyPanelState = () => {
+    document.querySelectorAll("[data-artwork-panel]").forEach((panel) => {
+      const active = panel.dataset.artworkPanel === selectedValue;
+      panel.hidden = !active;
+      panel.setAttribute("aria-hidden", String(!active));
+    });
+  };
   const render = () => {
     const t = TEXT[language()];
     container.replaceChildren(
-      createTab(t.artworksAll, "all", selectedValue === "all"),
-      createTab(t.deviantart, "deviantart", selectedValue === "deviantart"),
-      createTab(t.furAffinity, "furaffinity", selectedValue === "furaffinity")
+      createTab(t.artworksAll, "platforms", selectedValue === "platforms"),
+      createTab(t.artworksExamples, "examples", selectedValue === "examples"),
+      createTab(t.artworksCommissions, "commissions", selectedValue === "commissions")
     );
+    applyPanelState();
   };
   const apply = (value) => {
     selectedValue = value;
     selectTab(container, value);
-    document.querySelectorAll("[data-artwork-platform]").forEach((card) => {
-      card.hidden = value !== "all" && card.dataset.artworkPlatform !== value;
-    });
+    applyPanelState();
   };
   wireTabEvents(container, apply);
   render();

@@ -1,0 +1,107 @@
+{
+  "coverImage": "assets/artworks/commissions.png",
+  "hipolinkUrl": "https://hipolink.net/maxupshur",
+  "services": [
+    {
+      "id": "reference",
+      "title": {
+        "en": "Character reference",
+        "ru": "Референс персонажа"
+      },
+      "price": "2 000 ₽",
+      "url": "https://hipolink.net/maxupshur/services/refcommission",
+      "extras": [
+        {
+          "label": {
+            "en": "Additional view",
+            "ru": "Дополнительный вид"
+          },
+          "price": "from $6.39"
+        },
+        {
+          "label": {
+            "en": "Other expressions",
+            "ru": "Другие эмоции"
+          },
+          "price": "from $6.39"
+        },
+        {
+          "label": {
+            "en": "Translation into other languages",
+            "ru": "Перевод на другие языки"
+          },
+          "price": "from $1.28 / item"
+        }
+      ]
+    },
+    {
+      "id": "sketch",
+      "title": {
+        "en": "Sketch commission",
+        "ru": "Скетч на заказ"
+      },
+      "price": "от 500 ₽",
+      "url": "https://hipolink.net/maxupshur/services/sketchcommission",
+      "extras": [
+        {
+          "label": {
+            "en": "Additional character",
+            "ru": "Дополнительный персонаж"
+          },
+          "price": "from $1.28"
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "title": {
+        "en": "Artwork commission",
+        "ru": "Арт на заказ"
+      },
+      "price": "от 1 000 ₽",
+      "url": "https://hipolink.net/maxupshur/services/artcommission",
+      "extras": [
+        {
+          "label": {
+            "en": "Additional character",
+            "ru": "Дополнительный персонаж"
+          },
+          "price": "from $6.39"
+        },
+        {
+          "label": {
+            "en": "Rendering",
+            "ru": "Рендер"
+          },
+          "price": "from $6.39"
+        },
+        {
+          "label": {
+            "en": "Detailed background",
+            "ru": "Детальный фон"
+          },
+          "price": "from $6.39"
+        },
+        {
+          "label": {
+            "en": "Clean lineart",
+            "ru": "Ровный лайн"
+          },
+          "price": "from $6.39"
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "en": [
+      "The listed prices are starting prices or base prices shown on the corresponding Hipolink service pages.",
+      "Optional additions are priced separately; the final total depends on the selected options.",
+      "Submitting a request on Hipolink does not require payment at that stage. Confirm the details and final price before work begins."
+    ],
+    "ru": [
+      "Указаны стартовые или базовые цены, опубликованные на соответствующих страницах услуг Hipolink.",
+      "Дополнительные опции оплачиваются отдельно; итоговая стоимость зависит от выбранных параметров.",
+      "Отправка заявки на Hipolink не требует оплаты на этом этапе. Детали и окончательную стоимость нужно согласовать до начала работы."
+    ]
+  }
+}

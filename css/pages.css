@@ -65,5 +65,4 @@
 .app-facts dt { color: var(--uwp-text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
 .app-facts dd { margin: 4px 0 0; color: var(--uwp-text); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .app-screenshots { margin-top: 4px; }
-.app-screenshot { margin: 0; min-width: 0; overflow: hidden; border: 1px solid var(--uwp-border); background: var(--uwp-surface); }
-.app-screenshot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+.app-screenshot { margin: 0; min-width: 0; overflow: hidden; background: var(--uwp-surface); }

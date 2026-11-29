@@ -172,8 +172,8 @@ export async function initCatalogs(root, languageState) {
         const gameActions = ["source", "download", "store", "website"].filter((key) => links[key]).map((key) =>
           `<a class="button ${key === "source" ? "button-primary" : "button-secondary"}" href="${escapeHTML(links[key])}" target="_blank" rel="noopener noreferrer">${escapeHTML(storeLabels[key] || key)} ↗</a>`
         ).join("");
-        const gameScreenshots = (item.screenshots || []).map((src) =>
-          `<img src="${escapeHTML(assetUrl(root, src))}" alt="${escapeHTML(name)} screenshot" loading="lazy">`
+        const gameScreenshots = (item.screenshots || []).map((src, index) =>
+          `<figure class="app-screenshot screenshot-item"><button class="image-viewer-trigger" type="button" aria-label="${escapeHTML(name)} screenshot ${index + 1}"><img src="${escapeHTML(assetUrl(root, src))}" alt="${escapeHTML(name)} screenshot ${index + 1}" loading="lazy"></button></figure>`
         ).join("");
         element.innerHTML = `
           <a class="detail-back" href="${backFile}">← ${escapeHTML(state.dictionary.common?.backToCatalog || "Back to catalogue")}</a>
@@ -200,8 +200,8 @@ export async function initCatalogs(root, languageState) {
         `<p>${escapeHTML(paragraph).replace(/\n/g, "<br>")}</p>`
       ).join("");
 
-      const screenshots = (item.screenshots || []).map((src) =>
-        `<figure class="app-screenshot"><img src="${escapeHTML(assetUrl(root, src))}" alt="${escapeHTML(name)} screenshot" loading="lazy"></figure>`
+      const screenshots = (item.screenshots || []).map((src, index) =>
+        `<figure class="app-screenshot screenshot-item"><button class="image-viewer-trigger" type="button" aria-label="${escapeHTML(name)} screenshot ${index + 1}"><img src="${escapeHTML(assetUrl(root, src))}" alt="${escapeHTML(name)} screenshot ${index + 1}" loading="lazy"></button></figure>`
       ).join("");
 
       element.innerHTML = `
