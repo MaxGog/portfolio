@@ -14,7 +14,7 @@
   background: transparent; color: #fff; cursor: pointer;
   transition: background var(--uwp-motion-fast);
 }
-.navigation-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: square; }
+.navigation-toggle img { width: 24px; height: 24px; object-fit: contain; }
 .navigation-toggle:hover { background: rgba(255,255,255,.12); }
 .navigation-toggle:active { background: rgba(0,0,0,.16); }
 .navigation-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
@@ -55,7 +55,7 @@
 .navigation-view .nav-link.active { background: var(--uwp-nav-selected); color: var(--uwp-text); }
 .navigation-view .nav-link.active::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--uwp-accent); content: ""; }
 .navigation-view .nav-icon { display: grid; flex: 0 0 24px; width: 24px; height: 24px; place-items: center; color: currentColor; }
-.navigation-view .nav-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+.navigation-view .nav-icon img { width: 24px; height: 24px; object-fit: contain; }
 .navigation-view .nav-link.active .nav-icon { color: var(--uwp-accent); }
 .navigation-view .nav-text { overflow: hidden; text-overflow: ellipsis; }
 .navigation-view .nav-link-muted { color: var(--uwp-text-muted); }

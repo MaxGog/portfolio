@@ -15,8 +15,11 @@ const iconPaths = {
   "◈": '<path d="M8 8h8l5 4-5 4H8l-5-4z"/>',
   "◎": '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/>'
 };
+const iconAssets = { "⌕": "search.svg", "▦": "card.svg", "☷": "album.svg", "↑": "arrow_up.svg", "◈": "games.svg", "◎": "socials.svg", "▧": "code.svg" };
 const icon = (glyph) => {
   if (glyph === "dA" || glyph === "FA" || glyph === "AS") return `<span class="command-icon command-brand-icon" aria-hidden="true">${glyph}</span>`;
+  const asset = iconAssets[glyph];
+  if (asset) return `<span class="command-icon" aria-hidden="true"><img src="${(document.documentElement.dataset.root || "./")}assets/icons/${asset}" alt=""></span>`;
   const path = iconPaths[glyph] || '<circle cx="12" cy="12" r="8"/>';
   return `<span class="command-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${path}</svg></span>`;
 };

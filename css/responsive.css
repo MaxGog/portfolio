@@ -33,7 +33,6 @@
   .detail-icon { width: 112px; }
   .detail-content-grid { grid-template-columns: 1fr; }
   .detail-description, .detail-facts { padding: 18px; }
-  .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer { flex-wrap: wrap; margin: 0 16px; }
   .site-footer > span:nth-child(2) { order: 3; width: 100%; }
   [data-catalog][data-view="list"] .project-card { grid-template-columns: auto minmax(0, 1fr); }
