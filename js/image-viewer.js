@@ -29,7 +29,9 @@ export function initImageViewer() {
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest(".image-viewer-trigger");
     if (trigger) {
-      const source = trigger.querySelector("img");
+      // Live tiles contain two faces; open the currently visible one.
+      const source = trigger.querySelector(".live-tile-face.is-active img")
+        || trigger.querySelector("img");
       if (!source) return;
       image.src = source.currentSrc || source.src;
       image.alt = source.alt || "";
