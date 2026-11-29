@@ -6,6 +6,7 @@ import { initCommandBar } from "./command-bar.js";
 import { initPivotControls } from "./pivot.js";
 import { initLiveTiles } from "./live-tiles.js";
 import { initImageViewer } from "./image-viewer.js";
+import { initArtworkPage } from "./artworks.js";
 
 const root = document.documentElement.dataset.root || "./";
 
@@ -27,6 +28,7 @@ try {
   });
 
   await initCatalogs(root, getLanguageState);
+  await initArtworkPage(root);
 } catch (error) {
   console.error("Site initialization failed:", error);
 }

@@ -74,7 +74,13 @@
     "deviantart": "Illustrations and character art",
     "furaffinity": "Furry art",
     "note": "Works are hosted on their original platforms. This site provides direct links and does not duplicate the galleries.",
-    "artstation": "Selected artwork"
+    "artstation": "Selected artwork",
+    "platformNote": "The original galleries remain on their respective platforms. This page keeps the direct links.",
+    "examplesKicker": "SELECTED WORK",
+    "examplesTitle": "Artwork highlights",
+    "commissionKicker": "OPEN FOR COMMISSIONS",
+    "commissionCoverTitle": "I will bring any of your ideas to life",
+    "commissionCoverText": "Custom furry artwork, sketches and character references."
   },
   "apps": {
     "kicker": "SOFTWARE PROJECTS",

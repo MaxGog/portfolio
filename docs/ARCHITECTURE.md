@@ -44,7 +44,7 @@ The root page uses `data-root="./"`; pages in `pages/` and `404.html` use the ap
 | Page | Responsibility |
 |---|---|
 | `index.html` | Introduction, featured sections, live photo tiles and social links |
-| `pages/artworks.html` | External artwork destinations |
+| `pages/artworks.html` | Platform links, JSON-driven live artwork tiles and commission services |
 | `pages/apps.html` | Application catalogue from `data/apps.json` |
 | `pages/app-details.html` | Reusable application detail template selected by query ID |
 | `pages/games.html` | Game catalogue from `data/games.json` |
