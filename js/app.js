@@ -1,7 +1,7 @@
 import { initNavigation, updateNavigation } from "./navigation.js";
 import { initLocalization } from "./localization.js";
 import { initSharedComponents, loadSharedComponents } from "./components.js";
-import { initCatalogs } from "./catalog.js";
+import { initContentPages } from "./content-renderer.js";
 import { initCommandBar, updateCommandBar } from "./command-bar.js";
 import { initPivotControls } from "./pivot.js";
 import { initLiveTiles } from "./live-tiles.js";
@@ -28,8 +28,8 @@ async function renderPage(route) {
   localization.refresh();
   initPivotControls({ signal });
   await Promise.all([
-    initLiveTiles(root),
-    initCatalogs(root, languageState, { signal }),
+    initLiveTiles(root, { signal }),
+    initContentPages(root, languageState, { signal }),
     initArtworkPage(root, { signal })
   ]);
 }

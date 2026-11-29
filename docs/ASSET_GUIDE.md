@@ -74,11 +74,7 @@ assets/
 
 ### Home (`index.html`)
 
-The hero should eventually feature a prominent fursona illustration. Use a landscape composition with the character placed toward the right side, leaving negative space on the left for the introduction and buttons. A square avatar can be reused in compact profile contexts.
-
-### Home (`index.html`)
-
-The home page combines the introduction, featured sections, animated photo tiles and social links. Use the existing fursona image in the hero composition; a separate About route does not currently exist.
+The home page combines the introduction, featured sections, animated photo tiles and social links. The hero currently uses the existing fursona image in a compact visual composition. A future landscape illustration could place the character toward the right side, leaving negative space on the left for the introduction and buttons. A square avatar can be reused in compact profile contexts. A separate About route does not currently exist.
 
 ### Artworks (`pages/artworks.html`)
 

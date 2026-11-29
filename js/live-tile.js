@@ -11,7 +11,8 @@ export function createLiveTile({
   size = "square",
   interval = 6500,
   className = "",
-  root = "./"
+  root = "./",
+  signal
 } = {}) {
   const sources = [...new Set(images.filter((source) => typeof source === "string" && source.trim()))];
   if (!sources.length) throw new Error("LiveTile requires at least one image.");
@@ -70,14 +71,15 @@ export function createLiveTile({
     button.addEventListener("mouseleave", () => { paused = false; });
     button.addEventListener("focus", () => { paused = true; });
     button.addEventListener("blur", () => { paused = false; });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop();
-      else start();
-    });
     reducedMotion.addEventListener?.("change", () => {
       if (reducedMotion.matches) stop();
       else start();
-    });
+    }, signal ? { signal } : undefined);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    }, signal ? { signal } : undefined);
+    signal?.addEventListener("abort", stop, { once: true });
     start();
   }
 

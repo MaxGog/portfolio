@@ -12,7 +12,7 @@ The site is a dependency-free static website with a small client-side router. It
 - `#main-content` — the only region replaced during client-side navigation
 - `[data-shared-footer]` — footer
 
-`js/components.js` loads the three shared HTML components once per document. The router never replaces the shell, so the header, navigation, command bar container, footer, and their event handlers persist while navigating.
+`js/components.js` loads the three shared HTML fragments once per document and exports common escaping, localization and asset-path helpers. The router never replaces the shell, so the header, navigation, command bar container, footer, and their event handlers persist while navigating.
 
 ## Routing
 
@@ -22,13 +22,15 @@ Supported routes are declared in one place in `js/router.js`. Unknown or externa
 
 ## Page lifecycle
 
-`js/app.js` owns the current page lifecycle. Before mounting a new page it aborts the previous page's `AbortController`. Page modules receive its `signal` and attach document-level listeners with that signal. Artwork rotation timers are cleared when their page is unmounted. Page-local DOM listeners disappear naturally when `#main-content` is replaced.
+`js/app.js` owns the current page lifecycle. Before mounting a new page it aborts the previous page's `AbortController`. Page modules receive its `signal` and attach document-level listeners with that signal. Artwork rotation timers and LiveTile timers/listeners are cleared when their page is unmounted. Data requests receive the same signal, so stale route requests cannot overwrite the next page. Page-local DOM listeners disappear naturally when `#main-content` is replaced.
 
-- `mount`: `initCatalogs`, `initPivotControls`, `initLiveTiles`, `initArtworkPage`
+- `mount`: `initContentPages`, `initPivotControls`, `initLiveTiles`, `initArtworkPage`
 - `unmount`: abort the current page controller; page-scoped listeners are removed and page timers are stopped
 - persistent modules: localization, navigation, command bar, image viewer
 
 ## Data and assets
+
+`js/data.js` provides the shared `fetchJSON(url, { signal })` helper. Reusable visual fragments live in `js/ui-components.js`; interactive LiveTile behavior lives in `js/live-tile.js`. Page modules compose these helpers rather than duplicating their markup.
 
 JSON files in `data/` remain the source of truth for catalogues, artwork, commissions, social links, live tiles and translations. Services/modules resolve asset and data paths against the deployment base path, including GitHub Pages project sites.
 
@@ -53,7 +55,7 @@ JSON files in `data/` remain the source of truth for catalogues, artwork, commis
 
 The CommandBar is mounted once in the persistent application shell. Its icons use the original local SVG image assets. Build their URLs from the normalized site base path rather than document-relative paths, because `pushState()` changes the document URL and therefore changes how relative paths resolve. The site base path is normalized to an absolute pathname during application startup and is used for router and shared-component requests.
 
-On Applications and Games routes, the page's existing `.search-field` is moved into the persistent CommandBar after the route's `#main-content` has been mounted. The original catalogue toolbar is hidden only after that move. Search terms are tracked separately for each catalogue, and the CommandBar uses delegated input handling so navigation does not leave stale event listeners behind. The catalogue module continues to own filtering and rendering.
+On Applications and Games routes, the page's existing `.search-field` is moved into the persistent CommandBar after the route's `#main-content` has been mounted. The original catalogue toolbar is hidden only after that move. Search terms are tracked separately for each catalogue, and the CommandBar uses delegated input handling so navigation does not leave stale event listeners behind. The `js/content-renderer.js` module owns catalogue filtering, social-link rendering and project detail templates. Shared project marks and metadata chips are rendered through `js/ui-components.js`.
 
 
 ### Shared stylesheet policy

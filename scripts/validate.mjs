@@ -127,7 +127,7 @@ for (const file of htmlFiles) {
     fail(`SPA entry point does not load shared artwork styles: ${relative(root, file)}`);
   }
 }
-const catalogSource = await readFile(join(root, 'js/catalog.js'), 'utf8');
+const catalogSource = await readFile(join(root, 'js/content-renderer.js'), 'utf8');
 if (!catalogSource.includes('document.addEventListener("input"') || !catalogSource.includes('data-catalog-search')) {
   fail('Catalogue search must use delegated input handling so it survives CommandBar remounts');
 }
@@ -137,7 +137,7 @@ if (!(appSource.indexOf('updateCommandBar(route.page, root)') < appSource.indexO
 }
 if (!errors.length) ok('Checked CommandBar icon and search regression guards');
 
-for (const required of ['js/router.js', 'js/app.js', 'components/header.html', 'components/navigation.html', 'components/footer.html', 'docs/ARCHITECTURE.md']) {
+for (const required of ['js/router.js', 'js/app.js', 'js/data.js', 'js/ui-components.js', 'js/content-renderer.js', 'components/header.html', 'components/navigation.html', 'components/footer.html', 'docs/ARCHITECTURE.md']) {
   try { await access(join(root, required)); }
   catch { fail(`Required architecture file missing: ${required}`); }
 }

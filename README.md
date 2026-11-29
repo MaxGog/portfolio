@@ -53,12 +53,14 @@ The About content is part of the home page; there is no separate `about.html` ro
 ├── js/
 │   ├── app.js               # Bootstrap and page lifecycle
 │   ├── router.js            # History API navigation
-│   ├── components.js        # Shared fragments and rendering helpers
+│   ├── components.js        # Shared fragments and common formatting helpers
+│   ├── data.js              # Shared JSON fetch utility
+│   ├── ui-components.js     # Reusable markup helpers (chips, fallbacks, screenshot galleries)
 │   ├── navigation.js        # Navigation View behavior
 │   ├── localization.js      # EN/RU language handling
 │   ├── command-bar.js       # Contextual CommandBar
 │   ├── pivot.js             # Pivot filters
-│   ├── catalog.js           # Catalogues, social links and detail pages
+│   ├── content-renderer.js  # Catalogues, social links and project detail templates
 │   ├── artworks.js          # Artwork and commission sections
 │   ├── image-viewer.js      # Full-screen image viewer
 │   ├── live-tile.js         # Individual live tile
@@ -99,7 +101,8 @@ Open <http://localhost:8000/>.
 - **Home photo tiles:** edit the image paths in `data/live-tiles.json`; the site selects images randomly.
 - **Translations:** update `data/localization/en.json` and `data/localization/ru.json` together.
 - **Shared layout:** edit `components/header.html`, `components/navigation.html` or `components/footer.html` once. Do not duplicate these fragments in individual pages.
-- **Styles and behavior:** keep shared rules in the existing CSS and JS modules rather than introducing page-level copies.
+- **Reusable UI:** use `js/ui-components.js` for shared visual fragments and `js/live-tile.js` for the interactive LiveTile. Keep page orchestration in `js/content-renderer.js` and artwork-specific rendering in `js/artworks.js`.
+- **Data loading:** use `fetchJSON()` from `js/data.js` so content requests share error and cancellation behavior.
 
 See [`docs/CONTENT_MODEL.md`](docs/CONTENT_MODEL.md) for the JSON contracts and [`docs/DEVELOPMENT_GUIDE.md`](docs/DEVELOPMENT_GUIDE.md) for the maintenance workflow.
 
