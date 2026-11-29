@@ -47,11 +47,16 @@
 .hero-orbit, .hero-square { display: none; }
 .hero-tile {
   position: relative; z-index: 2; display: flex; flex-direction: column;
-  justify-content: center; width: 190px; aspect-ratio: 1; padding: 20px;
-  background: var(--uwp-accent); box-shadow: none; transform: none;
+  justify-content: center; width: min(100%, 270px); aspect-ratio: 1; padding: 0;
+  overflow: hidden; background: transparent; box-shadow: none; transform: none;
 }
-.hero-monogram { color: #fff; font-size: 64px; font-weight: 300; letter-spacing: -.08em; }
-.hero-tile-caption { margin-top: auto; color: rgba(255,255,255,.8); font-size: 10px; letter-spacing: .08em; }
+.hero-monogram { position: absolute; inset: 0; display: block; color: #fff; font-size: 64px; font-weight: 300; letter-spacing: -.08em; }
+.hero-monogram img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+}
+.hero-tile-caption { display: none; }
 .hero-tile-small { display: none; }
 
 .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
@@ -222,9 +227,10 @@
 .about-live-section { margin-top: 28px; }
 .live-tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 180px));
-  grid-auto-rows: 180px;
-  justify-content: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(116px, 14vw, 168px);
+  grid-auto-flow: dense;
+  justify-content: stretch;
   gap: 6px;
   perspective: 1000px;
 }
@@ -245,7 +251,9 @@
   isolation: isolate;
   -webkit-tap-highlight-color: transparent;
 }
-.live-tile-large, .live-tile-wide, .live-tile-square { grid-column: span 1; grid-row: span 1; }
+.live-tile-square { grid-column: span 1; grid-row: span 1; }
+.live-tile-wide { grid-column: span 2; grid-row: span 1; }
+.live-tile-large { grid-column: span 2; grid-row: span 2; }
 .live-tile:focus-visible { outline: 3px solid var(--uwp-accent); outline-offset: -3px; z-index: 1; }
 .live-tile-flipper {
   position: absolute;
@@ -274,6 +282,7 @@
 }
 .live-tile:hover .live-tile-face.is-active img { filter: brightness(1.08); transform: scale(1.035); }
 .live-tile:active { filter: brightness(.88); }
+.artwork-live-tile img { cursor: zoom-in; }
 .about-main-panel h2 { max-width: 480px; font-size: 30px; }
 .about-main-panel p:last-child { margin-bottom: 0; line-height: 1.7; }
 .interest-list { display: grid; gap: 0; padding: 0; margin: 12px 0 0; list-style: none; }
