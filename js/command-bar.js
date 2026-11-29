@@ -1,6 +1,6 @@
 const labels = {
   en: { search: "Search", viewGrid: "Grid view", viewList: "List view", socials: "Social networks", apps: "Applications", games: "Games", back: "Back", top: "Back to top", openDA: "DeviantArt", openFA: "Fur Affinity", openAS: "ArtStation", commands: "Page commands" },
-  ru: { search: "Поиск", viewGrid: "Grid view", viewList: "List view", socials: "Соцсети", apps: "Приложения", games: "Игры", back: "Назад", top: "Наверх", openDA: "DeviantArt", openFA: "Fur Affinity", openAS: "ArtStation", commands: "Команды страницы" }
+  ru: { search: "Поиск", viewGrid: "Сетка", viewList: "Список", socials: "Соцсети", apps: "Приложения", games: "Игры", back: "Назад", top: "Наверх", openDA: "DeviantArt", openFA: "Fur Affinity", openAS: "ArtStation", commands: "Команды страницы" }
 };
 
 // Use the repository's original icon assets instead of drawing replacement SVGs.

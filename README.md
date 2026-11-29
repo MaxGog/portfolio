@@ -23,7 +23,7 @@ The About content is part of the home page; there is no separate `about.html` ro
 ## Technology
 
 - HTML5, CSS3 and vanilla JavaScript (ES modules).
-- Static multi-page architecture; no framework, build step, package manager or backend.
+- Dependency-free static site with lightweight SPA navigation; real HTML routes remain available for direct visits and refreshes.
 - JSON-driven application, game, social and live-tile content.
 - Shared HTML fragments for the header, Navigation View and footer.
 - English and Russian localization.
@@ -46,21 +46,28 @@ The About content is part of the home page; there is no separate `about.html` ro
 │   ├── base.css             # Reset, typography and accessibility defaults
 │   ├── layout.css           # App shell and page layout
 │   ├── components.css       # Shared UI components
+│   ├── artworks.css         # Artwork and commission layouts
 │   ├── pages.css            # Page-specific composition
 │   ├── responsive.css       # Responsive and reduced-motion rules
 │   └── uwp.css              # UWP control refinements
 ├── js/
-│   ├── app.js               # Bootstrap and initialization order
+│   ├── app.js               # Bootstrap and page lifecycle
+│   ├── router.js            # History API navigation
 │   ├── components.js        # Shared fragments and rendering helpers
 │   ├── navigation.js        # Navigation View behavior
 │   ├── localization.js      # EN/RU language handling
 │   ├── command-bar.js       # Contextual CommandBar
 │   ├── pivot.js             # Pivot filters
 │   ├── catalog.js           # Catalogues, social links and detail pages
-│   └── live-tiles.js        # Random photo tiles
+│   ├── artworks.js          # Artwork and commission sections
+│   ├── image-viewer.js      # Full-screen image viewer
+│   ├── live-tile.js         # Individual live tile
+│   └── live-tiles.js        # Live tile collection and lifecycle
 ├── data/
 │   ├── apps.json
 │   ├── games.json
+│   ├── artworks.json
+│   ├── commissions.json
 │   ├── socials.json
 │   ├── live-tiles.json
 │   └── localization/
@@ -113,7 +120,7 @@ The repository currently contains a GNU GPL v3 license file. Review its scope be
 
 ## Client-side navigation
 
-The site uses a lightweight, dependency-free SPA router. Navigation fetches the destination HTML and replaces only `#main-content`; the sidebar, header, command bar container and footer remain mounted. Real HTML files are retained for direct links, refreshes and GitHub Pages hosting. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the routing and page lifecycle contract.
+The site uses a lightweight, dependency-free SPA router. Navigation fetches the destination HTML and replaces only `#main-content`; the sidebar, header, command bar container and footer remain mounted. Real HTML files are retained for direct links, refreshes and GitHub Pages hosting. Route titles and interface text are localized through the shared EN/RU dictionaries. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the routing and page lifecycle contract.
 
 ### Validate the project
 

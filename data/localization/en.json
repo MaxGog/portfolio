@@ -1,21 +1,20 @@
 {
   "navigation": {
-    "explore": "SECTIONS",
-    "connect": "SOCIAL MEDIA",
     "home": "Home",
     "artworks": "Illustrations",
     "apps": "Apps",
     "games": "Games",
-    "about": "About Me",
-    "socials": "Social Media"
+    "socials": "Social Media",
+    "mainNavigation": "Main navigation",
+    "primaryNavigation": "Primary navigation",
+    "languageSelection": "Language selection",
+    "closePane": "Close navigation pane"
   },
   "common": {
     "skip": "Skip to content",
-    "online": "ONLINE PORTFOLIO",
     "language": "Language",
-    "footer": "Created as a personal blog.",
+    "footer": "A personal creative space.",
     "visitGallery": "Open gallery ↗",
-    "projectsListed": " projects",
     "search": "Search",
     "loading": "Loading…",
     "viewDetails": "View details",
@@ -43,7 +42,14 @@
     "platforms": "Platforms",
     "technologies": "Technologies",
     "category": "Category",
-    "status": "Status"
+    "status": "Status",
+    "pageCommands": "Page commands",
+    "photoTiles": "Photo tiles",
+    "artworkHighlights": "Artwork highlights",
+    "notFoundTitle": "Lost in the creative space?",
+    "notFoundText": "The page you're looking for doesn't exist or may have moved.",
+    "returnHome": "Return to home",
+    "pageNotFound": "Page not found"
   },
   "home": {
     "kicker": "PERSONAL CREATIVE SPACE",
@@ -57,23 +63,17 @@
     "tileCreative": "CREATIVITY",
     "tileSoftware": "DEVELOPMENT",
     "tileInteractive": "INTERACTIVE",
-    "tileProfile": "PROFILE",
     "artText": "My illustrations on external platforms",
     "appsText": "Mobile applications",
     "gamesText": "Game projects, experiments, and prototypes",
-    "aboutText": "A little about me and where to find me",
-    "philosophyKicker": "IDEA",
-    "philosophyTitle": "Different interests. One creative space.",
-    "philosophyText": "This space brings together different areas of my work: furry art and original characters, software projects, experiments, videos, and streams. Choose the section you're interested in or find me on the platform you prefer.",
-    "quickLinks": "QUICK LINKS"
+    "decorativeComposition": "Decorative blue geometric composition"
   },
   "artworks": {
     "kicker": "CREATIVITY",
     "title": "My works",
-    "lead": "My illustrations and furry art are published on the platforms below",
+    "lead": "My illustrations and furry artwork are published on the platforms below.",
     "deviantart": "Illustrations and character art",
     "furaffinity": "Furry art",
-    "note": "Works are hosted on their original platforms. This site provides direct links and does not duplicate the galleries.",
     "artstation": "Selected artwork",
     "platformNote": "The original galleries remain on their respective platforms. This page keeps the direct links.",
     "examplesKicker": "SELECTED WORK",
@@ -95,25 +95,8 @@
     "searchPlaceholder": "Search games..."
   },
   "about": {
-    "kicker": "PROJECT AUTHOR",
-    "title": "About Me",
-    "lead": "I'm Max Upsher — a developer, furry artist, and creator. This portfolio brings together my art, software projects, videos, and the platforms where I publish my work",
-    "profileKicker": "PROFILE",
-    "profileTitle": "Art, code, ideas",
-    "profileText": "Have you ever seen a developer, artist, and blogger in one person? Now you have — that's me! In fact, I just publish everything I do and share it with you!",
-    "interestsKicker": "MY FOCUS AREAS",
-    "interest1": "Mobile app development",
-    "interest2": "Game development and experiments",
-    "interest3": "Art",
-    "interest4": "Video and content creation",
     "connectKicker": "ME ON THE INTERNET",
-    "connectTitle": "Find me",
-    "galleryKicker": "A LITTLE PERSONAL",
-    "galleryTitle": "A world beyond code",
-    "tileCharacter": "My fursona",
-    "tileCharacterNote": "Characters and illustrations",
-    "tileArt": "A little color",
-    "tileArtNote": "Drawings and creative experiments"
+    "connectTitle": "Find me"
   },
   "status": {
     "inDevelopment": "In development",
@@ -126,5 +109,13 @@
     "community": "Communities and channels",
     "video": "Video and streaming",
     "art": "Art portfolios"
+  },
+  "pageTitles": {
+    "home": "Max Upsher’s Creative Hub",
+    "artworks": "Illustrations by Max Upsher",
+    "apps": "Apps by Max Upsher",
+    "games": "Games by Max Upsher",
+    "appDetails": "Application details — Max Upsher",
+    "gameDetails": "Game details — Max Upsher"
   }
 }

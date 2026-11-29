@@ -1,6 +1,6 @@
 const TEXT = {
   en: { all: "All", released: "Released", development: "In development", prototype: "Prototype", archived: "Archived", deviantart: "DeviantArt", furAffinity: "Fur Affinity", artworksAll: "Platforms", artworksExamples: "Examples", artworksCommissions: "Commissions" },
-  ru: { all: "Все", released: "Выпущено", development: "В разработке", prototype: "Прототипы", archived: "Архив", deviantart: "DeviantArt", furAffinity: "Fur Affinity", artworksAll: "Площадки", artworksExamples: "Примеры работ", artworksCommissions: "Коммишки" }
+  ru: { all: "Все", released: "Выпущено", development: "В разработке", prototype: "Прототипы", archived: "Архив", deviantart: "DeviantArt", furAffinity: "Fur Affinity", artworksAll: "Площадки", artworksExamples: "Примеры работ", artworksCommissions: "Комиссии" }
 };
 const STATUS_ORDER = ["released", "in-development", "prototype", "archived"];
 const language = () => document.documentElement.lang === "ru" ? "ru" : "en";

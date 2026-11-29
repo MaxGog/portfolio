@@ -30,9 +30,10 @@ Verify the following in a browser:
 3. Open an application/game detail card and confirm its `?id=` value is preserved.
 4. Use browser Back and Forward; the matching page and active navigation item should return.
 5. Refresh a nested route directly, such as `/pages/apps.html` or `/pages/app-details.html?id=characterbook`.
-6. Switch language and verify both shell and current page translate.
-7. On mobile width, open/close the navigation and navigate to another route.
-8. Confirm the image viewer works on project screenshots and that artwork tile rotation stops after leaving the Artworks page.
+6. Switch language and verify the shared shell, CommandBar, accessibility labels, page content and browser tab title translate.
+7. On the 404 page, switch languages and verify the heading, explanation, return link and document title translate.
+8. On mobile width, open/close the navigation and navigate to another route.
+9. Confirm the image viewer works on project screenshots and that artwork tile rotation stops after leaving the Artworks page.
 
 The project intentionally has no bundler or runtime package dependencies.
 

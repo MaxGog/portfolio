@@ -1,12 +1,12 @@
 /** Lightweight History API router for the static GitHub Pages site. */
 const ROUTES = new Map([
-  ["/", { page: "home", file: "index.html", title: "Max Upshur's Creative Hub" }],
-  ["/index.html", { page: "home", file: "index.html", title: "Max Upshur's Creative Hub" }],
-  ["/pages/artworks.html", { page: "artworks", file: "pages/artworks.html", title: "Artworks by Max Upshur" }],
-  ["/pages/apps.html", { page: "apps", file: "pages/apps.html", title: "Applications by Max Upshur" }],
-  ["/pages/games.html", { page: "games", file: "pages/games.html", title: "Games by Max Upshur" }],
-  ["/pages/app-details.html", { page: "app-details", file: "pages/app-details.html", title: "Application details — Max Upshur" }],
-  ["/pages/game-details.html", { page: "game-details", file: "pages/game-details.html", title: "Game details — Max Upshur" }]
+  ["/", { page: "home", file: "index.html", titleKey: "pageTitles.home" }],
+  ["/index.html", { page: "home", file: "index.html", titleKey: "pageTitles.home" }],
+  ["/pages/artworks.html", { page: "artworks", file: "pages/artworks.html", titleKey: "pageTitles.artworks" }],
+  ["/pages/apps.html", { page: "apps", file: "pages/apps.html", titleKey: "pageTitles.apps" }],
+  ["/pages/games.html", { page: "games", file: "pages/games.html", titleKey: "pageTitles.games" }],
+  ["/pages/app-details.html", { page: "app-details", file: "pages/app-details.html", titleKey: "pageTitles.appDetails" }],
+  ["/pages/game-details.html", { page: "game-details", file: "pages/game-details.html", titleKey: "pageTitles.gameDetails" }]
 ]);
 
 export function createRouter({ root, onRoute }) {
@@ -37,7 +37,7 @@ export function createRouter({ root, onRoute }) {
       const main = document.querySelector("#main-content");
       main.replaceChildren(...Array.from(nextMain.childNodes).map((node) => document.importNode(node, true)));
       document.documentElement.dataset.page = route.page;
-      document.title = route.title;
+      document.documentElement.dataset.titleKey = route.titleKey;
       const description = documentFragment.querySelector('meta[name="description"]')?.content;
       if (description) document.querySelector('meta[name="description"]')?.setAttribute("content", description);
       if (replace) history.replaceState({ spa: true }, "", route.url);

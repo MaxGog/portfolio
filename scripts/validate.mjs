@@ -27,6 +27,39 @@ for (const file of jsonFiles) {
 }
 if (!errors.length) ok(`Parsed ${jsonFiles.length} JSON files`);
 
+// Keep both locale dictionaries in sync and verify every HTML translation key.
+const localeFiles = ['data/localization/en.json', 'data/localization/ru.json'];
+const dictionaries = {};
+for (const localeFile of localeFiles) {
+  try { dictionaries[localeFile.split('/').at(-1).slice(0, 2)] = JSON.parse(await readFile(join(root, localeFile), 'utf8')); }
+  catch (error) { fail(`Could not load locale dictionary ${localeFile}: ${error.message}`); }
+}
+function flattenKeys(value, prefix = '') {
+  return Object.entries(value).flatMap(([key, child]) => {
+    const path = prefix ? `${prefix}.${key}` : key;
+    return child && typeof child === 'object' && !Array.isArray(child)
+      ? flattenKeys(child, path)
+      : [path];
+  });
+}
+if (dictionaries.en && dictionaries.ru) {
+  const englishKeys = new Set(flattenKeys(dictionaries.en));
+  const russianKeys = new Set(flattenKeys(dictionaries.ru));
+  for (const key of englishKeys) if (!russianKeys.has(key)) fail(`Russian locale is missing key: ${key}`);
+  for (const key of russianKeys) if (!englishKeys.has(key)) fail(`English locale is missing key: ${key}`);
+  const translationFiles = files.filter((file) => extname(file) === '.html');
+  for (const file of translationFiles) {
+    const html = await readFile(file, 'utf8');
+    for (const match of html.matchAll(/(?:data-i18n(?:-[\w-]+)?|data-title-key)=["']([^"']+)["']/g)) {
+      const key = match[1];
+      if (!englishKeys.has(key) || !russianKeys.has(key)) {
+        fail(`Unknown translation key "${key}" in ${relative(root, file)}`);
+      }
+    }
+  }
+  if (!errors.length) ok(`Checked EN/RU key parity and translation references in ${translationFiles.length} HTML fragments/documents`);
+}
+
 const assetKeys = new Set(['image', 'icon', 'cover', 'coverImage', 'screenshots', 'images']);
 function collectAssets(value, key = '') {
   const found = [];

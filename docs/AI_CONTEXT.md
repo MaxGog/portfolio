@@ -9,7 +9,7 @@ Use this document as the canonical context when asking an AI assistant to work o
 - Repository: `portfolio`
 - Hosting: GitHub Pages project site
 - Expected URL: `https://maxgog.github.io/portfolio/`
-- Architecture: static multi-page website
+- Architecture: dependency-free static website with a lightweight client-side SPA router and directly addressable HTML routes
 - Languages: English and Russian
 - Visual direction: Microsoft Modern UI / Windows 10 (2015), interpreted as a modern responsive website
 
@@ -84,9 +84,9 @@ When finishing:
 
 ## Current implementation state
 
-The repository includes the static multi-page site, shared JavaScript modules, bilingual localization, JSON-driven catalogues, NavigationView, CommandBar and Pivot controls. The CSS design system is split by responsibility across `variables.css`, `base.css`, `layout.css`, `components.css`, `pages.css`, `responsive.css` and `uwp.css`.
+The repository includes a static site with client-side SPA navigation, shared JavaScript modules, bilingual localization, JSON-driven catalogues, NavigationView, CommandBar and Pivot controls. The CSS design system is split by responsibility across `variables.css`, `base.css`, `layout.css`, `components.css`, `pages.css`, `responsive.css` and `uwp.css`.
 
-The social directory is populated from the account links supplied by the site owner. The home page combines the introduction, live photo tiles and social directory. Application and game catalogues contain current project records; update them only with confirmed project details. Do not infer missing repository URLs, app store links, game titles or release statuses. Preserve the existing static architecture and module contracts when refining the UI.
+The social directory is populated from the account links supplied by the site owner. The home page combines the introduction, live photo tiles and social directory. Application and game catalogues contain current project records; update them only with confirmed project details. Do not infer missing repository URLs, app store links, game titles or release statuses. Preserve the existing static-hosting and SPA architecture and module contracts when refining the UI.
 
 
 ### Navigation View refinement — Windows 10 (2015)

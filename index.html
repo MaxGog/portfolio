@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="./" data-page="home">
+<html lang="en" data-root="./" data-page="home" data-title-key="pageTitles.home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,7 +25,7 @@
     <div data-shared-navigation></div>
     <div class="main-column">
       <div data-shared-header></div>
-      <div class="command-bar" data-command-bar role="toolbar" aria-label="Page commands"></div>
+      <div class="command-bar" data-command-bar role="toolbar" aria-label="Page commands" data-i18n-aria-label="common.pageCommands"></div>
       <main id="main-content" class="page-content">
         <section class="hero-section">
           <div class="hero-copy">
@@ -37,7 +37,7 @@
               <a class="button button-secondary" href="#socials" data-i18n="home.aboutMe">More about me</a>
             </div>
           </div>
-          <div class="hero-art" aria-label="Decorative blue geometric composition">
+          <div class="hero-art" aria-label="Decorative blue geometric composition" data-i18n-aria-label="home.decorativeComposition">
             <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
             <div class="hero-tile hero-tile-main"><span class="hero-monogram">
               <img src="./assets/icons/fursona-kotocup.webp" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">
@@ -76,9 +76,9 @@
           </div>
         </section>
 
-        <section class="about-live-section" aria-label="Photo tiles">
-          <div class="live-tile-grid" data-live-tiles aria-label="Artwork highlights">
-            <div class="loading-state" aria-live="polite">Loading artwork…</div>
+        <section class="about-live-section" aria-label="Photo tiles" data-i18n-aria-label="common.photoTiles">
+          <div class="live-tile-grid" data-live-tiles aria-label="Artwork highlights" data-i18n-aria-label="common.artworkHighlights">
+            <div class="loading-state" aria-live="polite" data-i18n="common.loading">Loading artwork…</div>
           </div>
         </section>
         <section class="section-block" id="socials">
