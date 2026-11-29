@@ -6,7 +6,8 @@ function getValue(object, path) {
 
 export async function initLocalization(root) {
   const supported = ["en", "ru"];
-  const saved = localStorage.getItem(STORAGE_KEY);
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch { /* Storage can be disabled. */ }
   const browserLanguage = navigator.language?.slice(0, 2);
   let language = supported.includes(saved) ? saved : (supported.includes(browserLanguage) ? browserLanguage : "en");
 
@@ -46,7 +47,7 @@ export async function initLocalization(root) {
     try {
       dictionary = await loadDictionary(nextLanguage);
       language = nextLanguage;
-      localStorage.setItem(STORAGE_KEY, language);
+      try { localStorage.setItem(STORAGE_KEY, language); } catch { /* Language remains active for this session. */ }
       applyTranslations();
     } catch (error) {
       console.error("Language switch failed:", error);
@@ -58,5 +59,5 @@ export async function initLocalization(root) {
   });
 
   applyTranslations();
-  return { get language() { return language; }, get dictionary() { return dictionary; } };
+  return { get language() { return language; }, get dictionary() { return dictionary; }, refresh: applyTranslations };
 }

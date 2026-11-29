@@ -29,3 +29,9 @@ This is a personal portfolio repository. Contributions should preserve its visua
 - [ ] JSON is valid.
 - [ ] GitHub Pages relative paths were checked.
 - [ ] Documentation was updated if needed.
+
+## Adding or changing routes
+
+The shared shell is persistent during in-app navigation. Add the page's real HTML document under `pages/`, register it in `js/router.js`, and mount any page-specific behavior in `renderPage()` in `js/app.js`. Page modules that register document/window listeners or timers must use the supplied `AbortSignal` and clean up timers on abort. Do not copy the header, navigation or footer into the page content fragment; the route document should expose the standard shell outlets and its page-specific `#main-content`.
+
+Before submitting changes, run `npm run check` and manually verify direct loading, browser refresh, in-app navigation, Back/Forward, and detail URLs with query strings.

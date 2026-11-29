@@ -42,7 +42,7 @@ function projectCard(item, kind, language, dictionary, root) {
   </a>`;
 }
 
-export async function initCatalogs(root, languageState) {
+export async function initCatalogs(root, languageState, { signal } = {}) {
   const catalogElements = document.querySelectorAll("[data-catalog]");
   const socialElement = document.querySelector("[data-socials]");
   const detailElements = document.querySelectorAll("[data-detail]");
@@ -253,18 +253,20 @@ export async function initCatalogs(root, languageState) {
     ]);
   }
 
-  document.querySelectorAll("[data-catalog-search]").forEach((input) => {
-    input.addEventListener("input", () => {
-      const target = document.querySelector(`[data-catalog="${input.dataset.catalogSearch}"]`);
-      if (target) renderCatalog(target);
-    });
-  });
-  document.addEventListener("languagechange", renderAll);
-  document.addEventListener("catalogrefresh", renderAll);
+  // Delegate from document: the search input is hosted by the persistent
+  // CommandBar and may be moved/reused while #main-content is replaced.
+  document.addEventListener("input", (event) => {
+    const input = event.target.closest?.("[data-catalog-search]");
+    if (!input) return;
+    const target = document.querySelector(`[data-catalog="${input.dataset.catalogSearch}"]`);
+    if (target) renderCatalog(target);
+  }, signal ? { signal } : undefined);
+  document.addEventListener("languagechange", renderAll, signal ? { signal } : undefined);
+  document.addEventListener("catalogrefresh", renderAll, signal ? { signal } : undefined);
   document.addEventListener("catalogfilterchange", (event) => {
     const kind = event.detail?.kind;
     const target = kind ? document.querySelector(`[data-catalog="${kind}"]`) : null;
     if (target) renderCatalog(target);
-  });
+  }, signal ? { signal } : undefined);
   await renderAll();
 }

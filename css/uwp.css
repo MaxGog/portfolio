@@ -34,6 +34,8 @@
 .command-button:focus-visible { outline: 2px solid var(--uwp-accent); outline-offset: -3px; }
 .command-icon { display: inline-grid; min-width: 18px; place-items: center; font-size: 17px; line-height: 1; }
 .command-icon svg, .command-icon img { width: 20px; height: 20px; object-fit: contain; }
+.command-icon img { filter: brightness(0) invert(1); }
+:root[data-theme="light"] .command-icon img { filter: none; }
 .command-brand-icon { font-size: 12px; font-weight: 700; }
 .command-separator { flex: 0 0 1px; width: 1px; height: 22px; margin: auto 4px; background: var(--uwp-border); }
 .command-bar .command-search-field {
