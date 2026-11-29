@@ -56,7 +56,7 @@ function renderCommissions(data, root, language) {
     <a class="commission-all-link" href="${escapeHTML(data.hipolinkUrl)}" target="_blank" rel="noopener noreferrer">${language === "ru" ? "Все услуги на Hipolink" : "All services on Hipolink"} ↗</a>`;
 }
 
-export async function initArtworkPage(root) {
+export async function initArtworkPage(root, { signal } = {}) {
   const grid = document.querySelector("[data-artwork-tiles]");
   const commissionContent = document.querySelector("[data-commission-content]");
   if (!grid && !commissionContent) return;
@@ -65,6 +65,7 @@ export async function initArtworkPage(root) {
   let commissionData;
   let rotationIndex = 0;
   let visibleItems = [];
+  let rotationTimer;
 
   const renderTiles = () => {
     if (!grid || !artworkData) return;
@@ -97,22 +98,27 @@ export async function initArtworkPage(root) {
     rotationIndex = (rotationIndex + 1) % tiles.length;
   };
 
+  signal?.addEventListener("abort", () => window.clearInterval(rotationTimer), { once: true });
+
   try {
     if (grid) {
       artworkData = await loadJSON(`${root}data/artworks.json`);
+      if (signal?.aborted) return;
       renderTiles();
       const interval = Math.max(2500, Number(artworkData.rotationInterval) || 6500);
-      if (visibleItems.length > 6) window.setInterval(rotateOneTile, interval);
+      if (visibleItems.length > 6) rotationTimer = window.setInterval(rotateOneTile, interval);
     }
     if (commissionContent) {
       commissionData = await loadJSON(`${root}data/commissions.json`);
+      if (signal?.aborted) return;
       renderCommissions(commissionData, root, currentLanguage());
     }
     document.addEventListener("languagechange", () => {
       renderTiles();
       if (commissionData) renderCommissions(commissionData, root, currentLanguage());
-    });
+    }, signal ? { signal } : undefined);
   } catch (error) {
+    if (signal?.aborted) return;
     console.error("Artwork page content could not be loaded:", error);
     if (grid) grid.innerHTML = `<div class="error-state">Unable to load artwork data.</div>`;
     if (commissionContent) commissionContent.innerHTML = `<div class="error-state">Unable to load commission information.</div>`;

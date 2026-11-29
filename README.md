@@ -110,3 +110,17 @@ See [`docs/CONTENT_MODEL.md`](docs/CONTENT_MODEL.md) for the JSON contracts and 
 ## License and content rights
 
 The repository currently contains a GNU GPL v3 license file. Review its scope before making the repository public: a license for source code does not automatically mean that artwork, character designs, screenshots, photographs, logos or other third-party assets are intended to be freely reused. Make the intended licensing of code and creative assets explicit.
+
+## Client-side navigation
+
+The site uses a lightweight, dependency-free SPA router. Navigation fetches the destination HTML and replaces only `#main-content`; the sidebar, header, command bar container and footer remain mounted. Real HTML files are retained for direct links, refreshes and GitHub Pages hosting. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the routing and page lifecycle contract.
+
+### Validate the project
+
+Requires Node.js 18 or newer (no npm dependencies):
+
+```bash
+npm run check
+```
+
+This validates JSON data, local HTML asset references and JavaScript syntax.

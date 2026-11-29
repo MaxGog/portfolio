@@ -1,12 +1,27 @@
 const COMPACT_KEY = "maxupshur-navigation-compact";
 const MOBILE_QUERY = window.matchMedia("(max-width: 820px)");
 
+let navigationContext;
+
+export function updateNavigation(page = document.documentElement.dataset.page || "home") {
+  const sidebar = navigationContext?.sidebar;
+  if (!sidebar) return;
+  sidebar.querySelectorAll("[data-nav]").forEach((link) => {
+    const key = link.dataset.nav;
+    const active = key === page || (page === "app-details" && key === "apps") || (page === "game-details" && key === "games");
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
 export function initNavigation() {
   const body = document.body;
   const sidebar = document.querySelector("[data-navigation-view]");
   const toggle = document.querySelector("[data-nav-toggle]");
   const backdrop = document.querySelector("[data-nav-close]");
   if (!sidebar || !toggle) return;
+  navigationContext = { sidebar };
 
   let compact = false;
   try { compact = localStorage.getItem(COMPACT_KEY) === "true"; } catch { /* Storage may be unavailable. */ }
@@ -67,14 +82,7 @@ export function initNavigation() {
     });
   });
 
-  const page = document.documentElement.dataset.page;
-  sidebar.querySelectorAll("[data-nav]").forEach((link) => {
-    const key = link.dataset.nav;
-    const active = key === page || (page === "app-details" && key === "apps") || (page === "game-details" && key === "games");
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
-  });
+  updateNavigation();
 
   if (MOBILE_QUERY.addEventListener) MOBILE_QUERY.addEventListener("change", applyMode);
   else MOBILE_QUERY.addListener(applyMode);

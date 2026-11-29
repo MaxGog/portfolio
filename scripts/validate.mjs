@@ -1,0 +1,119 @@
+import { readdir, readFile, access } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { join, relative, extname } from 'node:path';
+
+const root = new URL('../', import.meta.url).pathname;
+const errors = [];
+const ok = (message) => console.log(`✓ ${message}`);
+const fail = (message) => errors.push(message);
+
+async function walk(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await walk(path));
+    else files.push(path);
+  }
+  return files;
+}
+
+const files = await walk(root);
+const jsonFiles = files.filter((file) => extname(file) === '.json');
+for (const file of jsonFiles) {
+  try { JSON.parse(await readFile(file, 'utf8')); }
+  catch (error) { fail(`Invalid JSON ${relative(root, file)}: ${error.message}`); }
+}
+if (!errors.length) ok(`Parsed ${jsonFiles.length} JSON files`);
+
+const assetKeys = new Set(['image', 'icon', 'cover', 'coverImage', 'screenshots', 'images']);
+function collectAssets(value, key = '') {
+  const found = [];
+  if (Array.isArray(value)) {
+    for (const item of value) found.push(...collectAssets(item, key));
+  } else if (value && typeof value === 'object') {
+    for (const [childKey, child] of Object.entries(value)) found.push(...collectAssets(child, childKey));
+  } else if (typeof value === 'string' && assetKeys.has(key)) {
+    found.push(value);
+  }
+  return found;
+}
+for (const file of jsonFiles) {
+  const parsed = JSON.parse(await readFile(file, 'utf8'));
+  for (const asset of collectAssets(parsed)) {
+    if (!/^(?:\.\/)?assets\//.test(asset)) continue;
+    try { await access(join(root, asset.replace(/^\.\//, ''))); }
+    catch { fail(`Missing data asset ${asset} referenced by ${relative(root, file)}`); }
+  }
+}
+if (!errors.length) ok('Checked local image and media paths referenced by JSON data');
+
+const htmlFiles = files.filter((file) => extname(file) === '.html' && !relative(root, file).startsWith('components/'));
+for (const file of htmlFiles) {
+  const html = await readFile(file, 'utf8');
+  if (!html.includes('<!doctype html>')) fail(`Missing doctype: ${relative(root, file)}`);
+  if (!html.includes('id="main-content"')) fail(`Missing #main-content: ${relative(root, file)}`);
+  const base = relative(root, file).split('/').slice(0, -1).join('/');
+  const refs = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)].map((match) => match[1]);
+  for (const ref of refs) {
+    if (/^(?:https?:|mailto:|tel:|#|data:|\/\/)/i.test(ref)) continue;
+    const pathname = ref.split(/[?#]/)[0];
+    if (!pathname || pathname.startsWith('javascript:')) continue;
+    const target = join(root, base, pathname);
+    try { await access(target); }
+    catch { fail(`Missing local reference ${ref} in ${relative(root, file)}`); }
+  }
+}
+if (!errors.length) ok(`Checked ${htmlFiles.length} HTML documents and local references`);
+
+const jsFiles = files.filter((file) => extname(file) === '.js' || extname(file) === '.mjs');
+for (const file of jsFiles) {
+  const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+  if (result.status !== 0) fail(`JavaScript syntax error in ${relative(root, file)}: ${result.stderr}`);
+}
+if (!errors.length) ok(`Checked syntax of ${jsFiles.length} JavaScript files`);
+
+// Regression guards for the SPA CommandBar: use checked-in SVG assets and
+// retain the search field in the persistent shell across route transitions.
+const commandBarSource = await readFile(join(root, 'js/command-bar.js'), 'utf8');
+if (!commandBarSource.includes('view-grid') || !commandBarSource.includes('view-list')) {
+  fail('CommandBar is missing catalogue view controls');
+}
+for (const icon of ['card.svg', 'line_horizontal.svg', 'apps.svg', 'games.svg', 'album.svg', 'socials.svg', 'arrow_up.svg']) {
+  try { await access(join(root, 'assets/icons', icon)); }
+  catch { fail(`CommandBar references a missing local icon asset: ${icon}`); }
+}
+if (!commandBarSource.includes('assets/icons/${file}') || !commandBarSource.includes('bar.prepend(catalogueSearch)') || !commandBarSource.includes('catalogsearch') || !commandBarSource.includes('retainedSearch')) {
+  fail('CommandBar local icon paths or catalogue search integration are incomplete');
+}
+const artworkStylesheet = 'css/artworks.css';
+for (const file of htmlFiles) {
+  const html = await readFile(file, 'utf8');
+  if (!html.includes(artworkStylesheet)) {
+    fail(`SPA entry point does not load shared artwork styles: ${relative(root, file)}`);
+  }
+}
+const catalogSource = await readFile(join(root, 'js/catalog.js'), 'utf8');
+if (!catalogSource.includes('document.addEventListener("input"') || !catalogSource.includes('data-catalog-search')) {
+  fail('Catalogue search must use delegated input handling so it survives CommandBar remounts');
+}
+const appSource = await readFile(join(root, 'js/app.js'), 'utf8');
+if (!(appSource.indexOf('updateCommandBar(route.page, root)') < appSource.indexOf('localization.refresh()'))) {
+  fail('Route context must be updated before localization refresh dispatches languagechange');
+}
+if (!errors.length) ok('Checked CommandBar icon and search regression guards');
+
+for (const required of ['js/router.js', 'js/app.js', 'components/header.html', 'components/navigation.html', 'components/footer.html', 'docs/ARCHITECTURE.md']) {
+  try { await access(join(root, required)); }
+  catch { fail(`Required architecture file missing: ${required}`); }
+}
+if (!errors.length) ok('Required application and documentation files are present');
+
+if (errors.length) {
+  console.error(`\n${errors.length} validation error(s):`);
+  errors.forEach((error) => console.error(`- ${error}`));
+  process.exitCode = 1;
+} else {
+  console.log('\nProject validation passed.');
+}

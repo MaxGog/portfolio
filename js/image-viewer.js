@@ -26,20 +26,43 @@ export function initImageViewer() {
   }, true);
   document.querySelectorAll(".screenshot-grid img").forEach(classifyScreenshot);
 
+  const openImage = (source, label = "") => {
+    if (!source) return;
+    image.src = source.currentSrc || source.src;
+    image.alt = source.alt || label || "";
+    caption.textContent = label || source.alt || "";
+    if (!dialog.open) dialog.showModal();
+  };
+
+  // Delegation keeps the viewer working for content rendered after SPA navigation.
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest(".image-viewer-trigger");
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!target) return;
+
+    const trigger = target.closest(".image-viewer-trigger");
     if (trigger) {
-      // Live tiles contain two faces; open the currently visible one.
       const source = trigger.querySelector(".live-tile-face.is-active img")
         || trigger.querySelector("img");
       if (!source) return;
-      image.src = source.currentSrc || source.src;
-      image.alt = source.alt || "";
-      caption.textContent = source.alt || "";
-      if (!dialog.open) dialog.showModal();
+      event.preventDefault();
+      openImage(source);
       return;
     }
-    if (event.target.closest("[data-viewer-close]")) close();
+
+    // Artwork tiles are links; clicking directly on the illustration opens it
+    // in the viewer, while the rest of the tile keeps its external-link action.
+    const artworkTile = target.closest(".artwork-live-tile");
+    if (artworkTile && !target.closest(".artwork-tile-open")) {
+      const artworkImage = artworkTile.querySelector(".artwork-tile-image");
+      if (artworkImage) {
+        event.preventDefault();
+        const label = artworkTile.querySelector(".artwork-tile-copy strong")?.textContent?.trim() || "";
+        openImage(artworkImage, label);
+        return;
+      }
+    }
+
+    if (target.closest("[data-viewer-close]")) close();
   });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) close();

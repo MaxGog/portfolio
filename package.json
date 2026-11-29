@@ -1,0 +1,11 @@
+{
+  "name": "max-upshur-creative-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

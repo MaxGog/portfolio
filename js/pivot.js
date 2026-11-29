@@ -44,7 +44,7 @@ function wireTabEvents(container, onSelect) {
     onSelect(target.dataset.pivotValue);
   });
 }
-function initStatusPivot(container, kind) {
+function initStatusPivot(container, kind, signal) {
   const catalog = document.querySelector(`[data-catalog="${kind}"]`);
   let selectedValue = "all";
   const render = () => {
@@ -65,9 +65,9 @@ function initStatusPivot(container, kind) {
   wireTabEvents(container, apply);
   render();
   if (catalog) catalog.dataset.pivotFilter = selectedValue;
-  document.addEventListener("languagechange", render);
+  document.addEventListener("languagechange", render, signal ? { signal } : undefined);
 }
-function initArtworkPivot(container) {
+function initArtworkPivot(container, signal) {
   let selectedValue = "platforms";
   const applyPanelState = () => {
     document.querySelectorAll("[data-artwork-panel]").forEach((panel) => {
@@ -92,12 +92,12 @@ function initArtworkPivot(container) {
   };
   wireTabEvents(container, apply);
   render();
-  document.addEventListener("languagechange", render);
+  document.addEventListener("languagechange", render, signal ? { signal } : undefined);
 }
-export function initPivotControls() {
+export function initPivotControls({ signal } = {}) {
   document.querySelectorAll("[data-pivot]").forEach((container) => {
     const kind = container.dataset.pivot;
-    if (kind === "artworks") initArtworkPivot(container);
-    else if (kind === "apps" || kind === "games") initStatusPivot(container, kind);
+    if (kind === "artworks") initArtworkPivot(container, signal);
+    else if (kind === "apps" || kind === "games") initStatusPivot(container, kind, signal);
   });
 }

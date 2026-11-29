@@ -1,174 +1,60 @@
 # Architecture
 
-## 1. Goals
+The site is a dependency-free static website with a small client-side router. It keeps the existing HTML/CSS/JSON content model and is deployable to GitHub Pages.
 
-The site is designed to remain:
+## Application shell
 
-- easy to maintain without a build pipeline;
-- modular without excessive file fragmentation;
-- content-driven, with catalogues and translations stored in JSON;
-- consistent across all pages through shared layout fragments;
-- compatible with GitHub Pages project-site hosting;
-- available in English and Russian;
-- responsive and keyboard accessible.
+`index.html` (and the equivalent direct-entry documents under `pages/`) provides the document shell and stable outlets:
 
-## 2. Application shape
+- `[data-shared-navigation]` — sidebar navigation
+- `[data-shared-header]` — top bar
+- `[data-command-bar]` — contextual command bar
+- `#main-content` — the only region replaced during client-side navigation
+- `[data-shared-footer]` — footer
 
-This is a static multi-page website. Each route is a physical HTML document. Shared CSS and JavaScript are loaded by each page. The shared site shell is stored once in `components/` and inserted into page outlets by `js/components.js` before the other page modules are initialized.
+`js/components.js` loads the three shared HTML components once per document. The router never replaces the shell, so the header, navigation, command bar container, footer, and their event handlers persist while navigating.
 
-There is no backend, database, authentication system or private content-management interface.
+## Routing
 
-### Shared layout
+`js/router.js` uses the History API (`pushState`, `popstate`) and fetches the destination HTML document. It parses the response and imports only `#main-content` into the current document. It updates the URL, page metadata, active navigation item, command bar and page modules.
 
-| File | Responsibility |
-|---|---|
-| `components/navigation.html` | Navigation View and mobile backdrop |
-| `components/header.html` | Site title bar and brand |
-| `components/footer.html` | Shared footer |
-| `js/components.js` | Loads fragments, replaces `{{root}}` and provides shared rendering helpers |
+Supported routes are declared in one place in `js/router.js`. Unknown or external URLs are left to the browser. If a route fetch fails, the router falls back to a normal page navigation. Direct visits and refreshes continue to work because each route remains a real HTML file. Query strings (including project `?id=` values) are preserved.
 
-Every HTML route, including `404.html`, must provide the three outlets:
+## Page lifecycle
 
-```html
-<div data-shared-navigation></div>
-<div data-shared-header></div>
-<div data-shared-footer></div>
-```
+`js/app.js` owns the current page lifecycle. Before mounting a new page it aborts the previous page's `AbortController`. Page modules receive its `signal` and attach document-level listeners with that signal. Artwork rotation timers are cleared when their page is unmounted. Page-local DOM listeners disappear naturally when `#main-content` is replaced.
 
-Page-specific content belongs inside that page's `<main id="main-content">`. Do not copy the shared header or navigation markup into page files.
+- `mount`: `initCatalogs`, `initPivotControls`, `initLiveTiles`, `initArtworkPage`
+- `unmount`: abort the current page controller; page-scoped listeners are removed and page timers are stopped
+- persistent modules: localization, navigation, command bar, image viewer
 
-The root page uses `data-root="./"`; pages in `pages/` and `404.html` use the appropriate root-relative prefix. Shared fragments use `{{root}}` for links and assets so the same component works at both levels.
+## Data and assets
 
-### Page responsibilities
+JSON files in `data/` remain the source of truth for catalogues, artwork, commissions, social links, live tiles and translations. Services/modules resolve asset and data paths against the deployment base path, including GitHub Pages project sites.
 
-| Page | Responsibility |
-|---|---|
-| `index.html` | Introduction, featured sections, live photo tiles and social links |
-| `pages/artworks.html` | Platform links, JSON-driven live artwork tiles and commission services |
-| `pages/apps.html` | Application catalogue from `data/apps.json` |
-| `pages/app-details.html` | Reusable application detail template selected by query ID |
-| `pages/games.html` | Game catalogue from `data/games.json` |
-| `pages/game-details.html` | Reusable game detail template selected by query ID |
-| `404.html` | Not-found page using the same shared site shell |
+## Adding a page
 
-About content is currently integrated into `index.html`; there is no separate About route.
+1. Add a real HTML document under `pages/` with the shared shell outlets and a unique `data-page` value.
+2. Add its route and title to `ROUTES` in `js/router.js`.
+3. Add a page initializer to `renderPage` in `js/app.js` if the page needs behavior or data.
+4. Add its navigation/command-bar behavior if applicable.
+5. Run `npm run check` and test both a direct URL and an in-app transition.
 
-## 3. Module boundaries
+## Design constraints
 
-### CSS
-
-| File | Responsibility |
-|---|---|
-| `variables.css` | Design tokens, theme palettes and compatibility aliases |
-| `base.css` | Reset, typography, focus and accessibility defaults |
-| `layout.css` | App shell, Navigation View, title bar and footer layout |
-| `components.css` | Buttons, tiles, cards, details and social components |
-| `pages.css` | Page-specific composition |
-| `responsive.css` | Tablet, mobile and reduced-motion behavior |
-| `uwp.css` | NavigationView interaction refinements, CommandBar and Pivot styling |
-
-### JavaScript
-
-| File | Responsibility |
-|---|---|
-| `app.js` | Bootstrap; controls initialization order |
-| `components.js` | Loads shared HTML fragments and exposes shared helpers |
-| `navigation.js` | Navigation View state, active page and mobile behavior |
-| `localization.js` | Loads EN/RU dictionaries and applies translations |
-| `command-bar.js` | Renders and handles contextual page commands |
-| `pivot.js` | Renders Pivot tabs and applies catalogue/gallery filters |
-| `catalog.js` | Loads catalogues, social links and detail-page content |
-| `image-viewer.js` | Detects screenshot orientation and provides the accessible full-screen image viewer |
-| `live-tiles.js` | Loads image paths from `data/live-tiles.json` and randomizes tile faces |
-
-Keep modules focused. Do not introduce a framework, dependency-injection layer or build system for this static site without a concrete need.
-
-## 4. Initialization order and dependency direction
-
-`js/app.js` performs initialization in this order:
-
-1. Load the shared navigation, header and footer fragments.
-2. Initialize navigation behavior and shared utilities.
-3. Initialize the CommandBar and Pivot controls.
-4. Load the home page's live tiles when that component exists.
-5. Load the selected localization dictionary.
-6. Initialize catalogues, social links or detail-page content when their containers exist.
-
-The shared fragments must be loaded before modules query elements inside them. Avoid circular imports. Page-specific behavior should be initialized by checking `data-page` or the presence of a known DOM root.
-
-## 5. GitHub Pages base path
-
-The intended repository is `MaxGog/portfolio`, published as a project site at:
-
-`https://maxgog.github.io/portfolio/`
-
-The repository segment is part of the URL. Do not assume the site is hosted at the domain root.
-
-Use relative paths:
-
-- root page: `./css/...`, `./js/...`, `./assets/...`, `./data/...`;
-- pages under `pages/`: `../css/...`, `../js/...`, `../assets/...`, `../data/...`;
-- links between pages in the same folder: local sibling paths;
-- shared fragments: use the `{{root}}` token, resolved from the page's `data-root`.
-
-Do not mix in root-absolute paths such as `/assets/...`; those point to the domain root and break under `/portfolio/`.
-
-Test the published project-site URL, not only localhost. If the repository name or hosting path changes, update the documented URL and review all relative-path assumptions.
-
-## 6. URL and catalogue routing
-
-Application and game detail pages are templates, not one HTML file per project. They read a stable ID from the query string:
-
-- `pages/app-details.html?id=characterbook`
-- `pages/game-details.html?id=deburg-mary-story`
-
-The page loads the corresponding JSON file and finds the record by `id`. Missing or unknown IDs must produce a useful not-found state and a link back to the catalogue. Never use array indexes as public project identifiers.
-
-## 7. Data loading and failure states
-
-All JSON and shared fragments are fetched at runtime. Therefore:
-
-- run through a local HTTP server; `file://` is not supported;
-- handle failed fetches and malformed JSON;
-- show an empty state when a catalogue has no entries;
-- show an error state when data cannot be loaded;
-- do not silently swallow errors.
-
-GitHub Pages serves static files; it does not execute server-side code.
-
-## 8. Localization
-
-English (`en`) and Russian (`ru`) are supported.
-
-- UI strings belong in `data/localization/en.json` and `ru.json`.
-- Both dictionaries must keep the same key structure.
-- Stable translation keys are used in markup, not translated text.
-- The selected language is stored in browser local storage; the browser language is used as the initial preference when no saved preference exists.
-- Catalogue records use localized objects such as `{ "en": "...", "ru": "..." }`.
-
-## 9. External destinations and content
-
-The home page renders the social directory from `data/socials.json`. The Artworks page links to external galleries; it does not mirror artwork or scrape those platforms. Keep featured gallery cards synchronized with the corresponding entries in the social directory.
-
-Application and game records may link to source repositories, app stores, game stores or official project destinations. Do not invent URLs, product details or release statuses. External links opened in a new tab should use `target="_blank"` with `rel="noopener noreferrer"`.
-
-## 10. GitHub Pages deployment
-
-The current site is plain static HTML/CSS/JavaScript and needs no build step. The recommended deployment is **Deploy from a branch**, using `main` and the repository root (`/`). Do not configure a second, competing deployment workflow unless a future build or validation requirement justifies GitHub Actions.
-
-The `.nojekyll` marker tells GitHub Pages not to run Jekyll processing over the static files.
-
-## 11. Non-goals
-
-- Backend or database.
-- User accounts and comments.
-- Admin dashboard or CMS.
-- Uploading artwork through the website.
-- Automated scraping from social platforms.
-- Client-side framework or mandatory bundler.
-- Analytics until privacy and consent requirements are decided.
+- No framework or runtime dependency is required.
+- The shell is persistent; only `#main-content` is swapped.
+- Every route must remain directly addressable for static hosting and browser refreshes.
+- Page modules must scope global listeners and timers to the supplied abort signal.
 
 
-## Screenshot image viewer
+## CommandBar and catalogue search (regression notes)
 
-App and game detail galleries render each screenshot as a button. `image-viewer.js` uses event delegation so it also works for content inserted after page load. It opens the original image in a native `<dialog>`, supports Escape and an explicit close control, and classifies screenshot aspect ratios after image loading to adapt the gallery grid.
+The CommandBar is mounted once in the persistent application shell. Its icons are inline SVGs; do not reference icon files through relative URLs because `pushState()` changes the document URL and therefore changes how relative paths resolve. The site base path is normalized to an absolute pathname during application startup and is used for router and shared-component requests.
+
+On Applications and Games routes, the page's existing `.search-field` is moved into the persistent CommandBar after the route's `#main-content` has been mounted. The original catalogue toolbar is hidden only after that move. Search terms are tracked separately for each catalogue, and the CommandBar uses delegated input handling so navigation does not leave stale event listeners behind. The catalogue module continues to own filtering and rendering.
+
+
+### Shared stylesheet policy
+
+All route stylesheets required by SPA-rendered content are loaded by every HTML entry point. Since the router swaps only `#main-content`, route navigation does not execute a new document head; a stylesheet linked only from `pages/artworks.html` would be absent when Artworks is reached from another route. `css/artworks.css` is therefore part of the shared stylesheet set.
