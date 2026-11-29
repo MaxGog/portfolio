@@ -36,13 +36,13 @@
           "ru": "Бесплатное использование без рекламы"
         }
       ],
-      "icon": "assets/images/apps/characterbook/icon.png",
+      "icon": "assets/images/apps/characterbook/icon.webp",
       "screenshots": [
-        "assets/images/apps/characterbook/screen-01.png",
-        "assets/images/apps/characterbook/screen-02.png",
-        "assets/images/apps/characterbook/screen-03.png",
-        "assets/images/apps/characterbook/screen-04.png",
-        "assets/images/apps/characterbook/screen-05.png"
+        "assets/images/apps/characterbook/screen-01.webp",
+        "assets/images/apps/characterbook/screen-02.webp",
+        "assets/images/apps/characterbook/screen-03.webp",
+        "assets/images/apps/characterbook/screen-04.webp",
+        "assets/images/apps/characterbook/screen-05.webp"
       ],
       "platforms": [
         "Android",
@@ -113,12 +113,12 @@
           "ru": "Светлая и тёмная темы, русский и английский интерфейс"
         }
       ],
-      "icon": "assets/images/apps/pagebook/icon.png",
+      "icon": "assets/images/apps/pagebook/icon.webp",
       "screenshots": [
-        "assets/images/apps/pagebook/screen-01.png",
-        "assets/images/apps/pagebook/screen-02.png",
-        "assets/images/apps/pagebook/screen-03.png",
-        "assets/images/apps/pagebook/screen-04.png"
+        "assets/images/apps/pagebook/screen-01.webp",
+        "assets/images/apps/pagebook/screen-02.webp",
+        "assets/images/apps/pagebook/screen-03.webp",
+        "assets/images/apps/pagebook/screen-04.webp"
       ],
       "platforms": [
         "Android"
@@ -183,7 +183,7 @@
           "ru": "Модульная архитектура на C++17/20 с использованием CMake"
         }
       ],
-      "icon": "assets/images/apps/seekfs/icon.png",
+      "icon": "assets/images/apps/seekfs/icon.webp",
       "screenshots": [],
       "platforms": [
         "macOS"
