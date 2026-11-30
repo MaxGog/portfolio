@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-root="../" data-page="games" data-title-key="pageTitles.games">
+<html lang="en" data-root="../" data-page="project-details" data-title-key="pageTitles.projectDetails">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0078D7">
-  <meta name="description" content="Games and interactive projects by Max Upshur.">
-  <title>Games by Max Upshur</title>
+  <meta name="description" content="Application project details by Max Upshur.">
+  <title>Application details — Max Upshur</title>
   <link rel="icon" href="../assets/icons/favicon.webp" type="image/webp">
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/base.css">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/artworks.css">
+  <link rel="stylesheet" href="../css/media-viewer.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/uwp.css">
   <script type="module" src="../js/app.js"></script>
@@ -26,18 +27,7 @@
       <div class="command-bar" data-command-bar role="toolbar" aria-label="Page commands" data-i18n-aria-label="common.pageCommands"></div>
       <main id="main-content" class="page-content">
 
-        <section class="page-intro">
-          <p class="eyebrow" data-i18n="games.kicker">INTERACTIVE PROJECTS</p>
-          <h1 data-i18n="games.title">Games</h1>
-          <p class="page-lead" data-i18n="games.lead">Game projects, prototypes and experiments. Browse the catalogue and open a project for more information.</p>
-        </section>
-        <nav class="pivot-tabs pivot-control" data-pivot="games" role="tablist" aria-label="Games categories"></nav>
-        <section class="catalog-toolbar">
-          <label class="search-field"><img src="../assets/icons/search.svg" alt=""><span class="visually-hidden" data-i18n="common.search">Search games</span><input type="search" data-catalog-search="games" placeholder="Search games..." data-i18n-placeholder="games.searchPlaceholder"></label>
-        </section>
-        <section class="catalog-grid" data-catalog="games" aria-live="polite">
-          <div class="loading-state" data-i18n="common.loading">Loading projects…</div>
-        </section>
+        <div data-detail="project" class="detail-root project-detail" aria-live="polite"><div class="loading-state" data-i18n="common.loading">Loading project…</div></div>
 
       </main>
       <div data-shared-footer></div>

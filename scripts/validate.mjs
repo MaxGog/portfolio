@@ -99,6 +99,9 @@ for (const file of htmlFiles) {
     const pathname = ref.split(/[?#]/)[0];
     if (!pathname || pathname.startsWith('javascript:')) continue;
     const target = join(root, base, pathname);
+    // These are intentional SPA aliases resolved by js/router.js to projects.html.
+    const virtualRoutes = new Set(["pages/apps.html", "pages/games.html"]);
+    if (virtualRoutes.has(pathname.replace(/^\.\//, ""))) continue;
     try { await access(target); }
     catch { fail(`Missing local reference ${ref} in ${relative(root, file)}`); }
   }
@@ -122,7 +125,7 @@ for (const icon of ['card.svg', 'line_horizontal.svg', 'apps.svg', 'games.svg', 
   try { await access(join(root, 'assets/icons', icon)); }
   catch { fail(`CommandBar references a missing local icon asset: ${icon}`); }
 }
-if (!commandBarSource.includes('assets/icons/${file}') || !commandBarSource.includes('bar.prepend(catalogueSearch)') || !commandBarSource.includes('catalogsearch') || !commandBarSource.includes('retainedSearch')) {
+if (!commandBarSource.includes('projects: \"apps.svg\"') || !commandBarSource.includes('assets/icons/${file}') || !commandBarSource.includes('bar.prepend(catalogueSearch)') || !commandBarSource.includes('catalogsearch') || !commandBarSource.includes('retainedSearch')) {
   fail('CommandBar local icon paths or catalogue search integration are incomplete');
 }
 const artworkStylesheet = 'css/artworks.css';

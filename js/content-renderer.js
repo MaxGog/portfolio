@@ -23,9 +23,10 @@ export function renderProjectCard(item, catalogType, language, dictionary, root,
   const imagePath = item.icon || item.cover;
   const image = imagePath
     ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="" loading="lazy">`
-    : `<span class="project-fallback-icon">${renderProjectFallbackIcon(catalogType === "apps" ? "app" : "game")}</span>`;
-  const tags = renderMetaChips(item.platforms || item.genre || []);
-  const detailPage = catalogType === "apps" ? "app-details.html" : "game-details.html";
+    : `<span class="project-fallback-icon">${renderProjectFallbackIcon(item.type === "game" ? "game" : "app")}</span>`;
+  const typeLabel = item.type === "game" ? (language === "ru" ? "Игра" : "Game") : item.type === "utility" ? (language === "ru" ? "Утилита" : "Utility") : (language === "ru" ? "Мобильное приложение" : "Mobile app");
+  const tags = renderMetaChips([typeLabel, ...(item.platforms || item.genre || [])]);
+  const detailPage = "project-details.html";
   const action = dictionary.common?.viewDetails || "View details";
   return `<a class="project-card" data-project-status="${escapeHTML(item.status || "unknown")}" href="${detailPage}?id=${encodeURIComponent(item.id)}">
     <div class="project-card-top">
@@ -55,12 +56,14 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const items = (datasets[catalogType].items || []).slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
       const query = document.querySelector(`[data-catalog-search="${catalogType}"]`)?.value.trim().toLowerCase() || "";
       const pivotFilter = element.dataset.pivotFilter || "all";
+      const typeFilter = element.dataset.typeFilter || "all";
       const filtered = items.filter((item) => {
         const name = localized(item.name, state.language, item.id, state.fallbackLocales).toLowerCase();
         const summary = localized(item.summary, state.language, "", state.fallbackLocales).toLowerCase();
-        const matchesQuery = `${name} ${summary} ${(item.platforms || []).join(" ")}`.toLowerCase().includes(query);
+        const matchesQuery = `${name} ${summary} ${(item.platforms || []).join(" ")} ${(item.genre || []).join(" ")}`.toLowerCase().includes(query);
         const matchesStatus = pivotFilter === "all" || (item.status || "unknown") === pivotFilter;
-        return matchesQuery && matchesStatus;
+        const matchesType = typeFilter === "all" || item.type === typeFilter;
+        return matchesQuery && matchesStatus && matchesType;
       });
       element.innerHTML = filtered.length
         ? filtered.map((item) => renderProjectCard(item, catalogType, state.language, state.dictionary, root, state.fallbackLocales)).join("")
@@ -104,9 +107,9 @@ export async function initContentPages(root, languageState, { signal } = {}) {
 
   async function renderDetail(element) {
     const kind = element.dataset.detail;
-    const isApp = kind === "app";
-    const dataFile = isApp ? "apps.json" : "games.json";
-    const backFile = isApp ? "apps.html" : "games.html";
+    const isApp = true;
+    const dataFile = "projects.json";
+    const backFile = "projects.html";
     const state = languageState();
     const common = state.dictionary.common || {};
     const id = new URLSearchParams(location.search).get("id");
@@ -120,16 +123,16 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const name = localized(item.name, state.language, item.id, state.fallbackLocales);
       const summary = localized(item.summary, state.language, "", state.fallbackLocales);
       const description = localized(item.description, state.language, summary, state.fallbackLocales);
-      const category = localized(item.category, state.language, isApp ? "Application" : "Game project", state.fallbackLocales);
+      const category = localized(item.category, state.language, item.type === "game" ? "Game" : item.type === "utility" ? "Utility" : "Mobile application", state.fallbackLocales);
       const imagePath = item.icon || item.cover;
       const image = imagePath
         ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="${escapeHTML(name)}" loading="eager">`
         : `<span class="project-fallback-icon">${renderProjectFallbackIcon(isApp ? "app" : "game")}</span>`;
 
       const links = item.links || {};
-      const orderedKeys = isApp
-        ? (item.storeOrder || ["android", "rustore", "windows", "macos", "ios"])
-        : ["download", "store", "googlePlay", "rustore", "windowsStore", "gamejolt", "itch", "website", "source"];
+      const orderedKeys = item.type === "game"
+        ? ["download", "store", "googlePlay", "rustore", "windowsStore", "gamejolt", "itch", "website", "source"]
+        : (item.storeOrder || ["android", "rustore", "windows", "macos", "ios", "website", "source"]);
       const actions = orderedKeys.filter((key) => links[key])
         .map((key) => renderStoreAction(key, links[key], state.dictionary, root))
         .join("");
@@ -139,7 +142,7 @@ export async function initContentPages(root, languageState, { signal } = {}) {
 
       const facts = [
         [common.platforms || "Platforms", (item.platforms || []).join(", ")],
-        ...(isApp ? [[common.technologies || "Technologies", (item.technologies || []).join(", ")]] : []),
+        ...((item.technologies || []).length ? [[common.technologies || "Technologies", (item.technologies || []).join(", ")]] : []),
         [common.category || "Category", category],
         [common.status || "Status", statusLabel(item.status, state.dictionary)]
       ].filter(([, value]) => value);
@@ -159,7 +162,7 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const screenshots = renderScreenshotGallery(item.screenshots || [], name, root);
       element.innerHTML = `
         <a class="detail-back" href="${backFile}">← ${escapeHTML(common.backToCatalog || "Back to catalogue")}</a>
-        ${renderProjectHero({ name, category, summary, image, platforms: item.platforms, actions: actionMarkup, dictionary: state.dictionary, isApp })}
+        ${renderProjectHero({ name, category, summary, image, platforms: item.platforms, actions: actionMarkup, dictionary: state.dictionary, isApp: item.type !== "game" })}
         ${featureSection}
         ${renderProjectOverview({ description, facts, dictionary: state.dictionary })}
         ${screenshots ? `<section class="app-store-section app-screenshots">

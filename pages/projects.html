@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-root="../" data-page="apps" data-title-key="pageTitles.apps">
+<html lang="en" data-root="../" data-page="projects" data-title-key="pageTitles.projects">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0078D7">
-  <meta name="description" content="Applications developed by Max Upshur.">
-  <title>Applications by Max Upshur</title>
+  <meta name="description" content="Projects developed by Max Upshur.">
+  <title>Projects by Max Upshur</title>
   <link rel="icon" href="../assets/icons/favicon.webp" type="image/webp">
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/base.css">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/artworks.css">
+  <link rel="stylesheet" href="../css/media-viewer.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/uwp.css">
   <script type="module" src="../js/app.js"></script>
@@ -28,14 +29,14 @@
 
         <section class="page-intro">
           <p class="eyebrow" data-i18n="apps.kicker">SOFTWARE PROJECTS</p>
-          <h1 data-i18n="apps.title">Applications</h1>
-          <p class="page-lead" data-i18n="apps.lead">A collection of mobile applications and software tools. Open a project to see details, platforms and available links.</p>
+          <h1 data-i18n="apps.title">Projects</h1>
+          <p class="page-lead" data-i18n="apps.lead">A collection of mobile projects and software tools. Open a project to see details, platforms and available links.</p>
         </section>
-        <nav class="pivot-tabs pivot-control" data-pivot="apps" role="tablist" aria-label="Apps categories"></nav>
+        <nav class="pivot-tabs pivot-control" data-pivot="projects" role="tablist" aria-label="Project types"></nav>
         <section class="catalog-toolbar">
-          <label class="search-field"><img src="../assets/icons/search.svg" alt=""><span class="visually-hidden" data-i18n="common.search">Search applications</span><input type="search" data-catalog-search="apps" placeholder="Search applications..." data-i18n-placeholder="apps.searchPlaceholder"></label>
+          <label class="search-field"><img src="../assets/icons/search.svg" alt=""><span class="visually-hidden" data-i18n="common.search">Search projects</span><input type="search" data-catalog-search="projects" placeholder="Search projects..." data-i18n-placeholder="projects.searchPlaceholder"></label>
         </section>
-        <section class="catalog-grid" data-catalog="apps" aria-live="polite">
+        <section class="catalog-grid" data-catalog="projects" aria-live="polite">
           <div class="loading-state" data-i18n="common.loading">Loading projects…</div>
         </section>
 

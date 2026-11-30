@@ -75,7 +75,70 @@
       "category": {
         "en": "Character management",
         "ru": "Менеджер персонажей"
-      }
+      },
+      "type": "mobile-app"
+    },
+    {
+      "id": "deburg-mary-story",
+      "name": {
+        "en": "Deburg: Mary's Story",
+        "ru": "Дебург: история Мэри"
+      },
+      "summary": {
+        "en": "A Russian psychological horror visual novel set in the mysterious town of Deburg.",
+        "ru": "Русская психологическая хоррор-новелла о загадочном городке Дебург."
+      },
+      "description": {
+        "en": "Deburg: Mary's Story is a Russian horror visual novel set in the universe of Deburg, created by Max Upshur. The story follows Mary, a young graduate of the Institute of Culture, and her friends in a seemingly ordinary provincial town where something feels wrong. Player choices shape the story and can have consequences beyond the immediate scene. The game takes place one year before the events of Deburg 2012 and explores how Mary became the person seen in that story. The story is complete and the game is available on Windows, macOS, Linux, ChromeOS and Android.",
+        "ru": "«Дебург: история Мэри» — русская хоррор-визуальная новелла во вселенной Дебург, созданной Max Upshur. История рассказывает о Мэри, выпускнице Института культуры, и её друзьях в тихом провинциальном городке, где за обыденностью скрывается нечто тревожное. Решения игрока влияют на развитие сюжета и могут иметь последствия далеко за пределами текущей сцены. События происходят за год до Deburg 2012 и раскрывают, как Мэри стала той, кем её знают в основной истории. История завершена; игра доступна на Windows, macOS, Linux, ChromeOS и Android."
+      },
+      "cover": "assets/images/games/deburg-mary-story/cover.webp",
+      "screenshots": [
+        "assets/images/games/deburg-mary-story/cover.webp"
+      ],
+      "genre": [
+        "Horror",
+        "Visual Novel",
+        "Psychological"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "ChromeOS",
+        "Android"
+      ],
+      "engine": "Ren'Py",
+      "status": "released",
+      "links": {
+        "source": "https://github.com/MaxGog/marystory",
+        "download": "https://maxupshur.itch.io/deburg-mary-story",
+        "store": "https://play.google.com/store/apps/details?id=ru.maxgog.marystoryprebeta",
+        "windowsStore": "https://apps.microsoft.com/detail/9mz34m4bn1ll",
+        "rustore": "https://www.rustore.ru/catalog/app/ru.maxgog.marystory",
+        "gamejolt": "https://gamejolt.com/games/deburg_marystory/831502"
+      },
+      "featured": true,
+      "order": 10,
+      "features": [
+        {
+          "en": "A choice-driven story where decisions shape the narrative",
+          "ru": "История с выбором, в которой решения влияют на развитие сюжета"
+        },
+        {
+          "en": "A psychological horror atmosphere in the town of Deburg",
+          "ru": "Атмосфера психологического хоррора в городке Дебург"
+        },
+        {
+          "en": "A prequel set one year before Deburg 2012",
+          "ru": "Приквел, события которого происходят за год до Deburg 2012"
+        },
+        {
+          "en": "A complete story in the Deburg universe",
+          "ru": "Завершённая история во вселенной Дебург"
+        }
+      ],
+      "type": "game"
     },
     {
       "id": "pagebook",
@@ -145,7 +208,63 @@
       "category": {
         "en": "Productivity",
         "ru": "Продуктивность"
-      }
+      },
+      "type": "utility"
+    },
+    {
+      "id": "psychopunk",
+      "name": {
+        "en": "Psychopunk",
+        "ru": "Психопанк"
+      },
+      "summary": {
+        "en": "A narrative detective game about investigating a murder by exploring the suspects’ minds. In development.",
+        "ru": "Детективная игра о расследовании убийства через погружение в сознание подозреваемых. Находится в разработке."
+      },
+      "description": {
+        "en": "Psychopunk is a detective game set around an investigation into the murder of a member of the Circle of Gods. The player takes the role of a robot detective who interviews witnesses and enters suspects’ minds, experiencing their fears, memories and trauma. Platforming levels represent the inner worlds of the characters. The project is being developed by the LumionSoft team using Godot 4.6 and C#.",
+        "ru": "«Психопанк» — детективная игра о расследовании убийства члена «Круга Богов». Игрок выступает в роли робота-детектива: он опрашивает свидетелей и буквально погружается в сознание подозреваемых, переживая их страхи, воспоминания и травмы. Уровни-платформеры становятся метафорой внутреннего мира персонажей. Проект разрабатывается командой LumionSoft на Godot 4.6 и C#."
+      },
+      "cover": "assets/images/games/psychopunk/logo.webp",
+      "screenshots": [
+        "assets/images/games/psychopunk/world.webp",
+        "assets/images/games/psychopunk/character.webp",
+        "assets/images/games/psychopunk/concept.webp",
+        "assets/images/games/psychopunk/development-01.webp",
+        "assets/images/games/psychopunk/development-02.webp",
+        "assets/images/games/psychopunk/development-03.webp"
+      ],
+      "genre": [
+        "Detective",
+        "Narrative",
+        "Platformer"
+      ],
+      "platforms": [
+        "macOS",
+        "PC (planned)"
+      ],
+      "engine": "Godot 4.6 / C#",
+      "status": "in-development",
+      "links": {
+        "source": "https://github.com/MaxGog"
+      },
+      "featured": true,
+      "order": 20,
+      "features": [
+        {
+          "en": "Investigate a murder by exploring suspects’ minds",
+          "ru": "Расследование убийства через исследование сознания подозреваемых"
+        },
+        {
+          "en": "Platforming levels that visualise the characters’ psyches",
+          "ru": "Уровни-платформеры, визуализирующие психику персонажей"
+        },
+        {
+          "en": "A story shaped by the player’s approach",
+          "ru": "Развитие истории с учётом стиля игры"
+        }
+      ],
+      "type": "game"
     },
     {
       "id": "seekfs",
@@ -210,7 +329,8 @@
       "availabilityNote": {
         "en": "SeekFS is distributed as an open-source command-line project. Visit GitHub for the source code and build instructions.",
         "ru": "SeekFS распространяется как проект с открытым исходным кодом и консольная утилита. Исходный код и инструкции по сборке доступны на GitHub."
-      }
+      },
+      "type": "utility"
     },
     {
       "id": "choosing-gadgets",
@@ -243,7 +363,8 @@
       "category": {
         "en": "Gadget selection",
         "ru": "Подбор гаджетов"
-      }
+      },
+      "type": "utility"
     },
     {
       "id": "deal",
@@ -278,7 +399,8 @@
       "category": {
         "en": "Application",
         "ru": "Приложение"
-      }
+      },
+      "type": "mobile-app"
     }
   ]
 }

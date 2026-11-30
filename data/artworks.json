@@ -1,34 +1,129 @@
 {
   "items": [
     {
-      "image": "assets/artworks/artwork-01.webp"
+      "image": "assets/artworks/artwork-01.webp",
+      "id": "artwork-01",
+      "size": "large",
+      "title": "Calm down🦈🫧",
+      "description": "Another day with 🦈shark = another day IN 👅shark",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Calm-down-1317146087"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-02.webp"
+      "image": "assets/artworks/artwork-02.webp",
+      "id": "artwork-02",
+      "size": "wide",
+      "title": "Fanart for Vianee",
+      "description": "Actually, I’ve wanted to make some fanart of this race for a long time 🎨🎁 Here you go, Vianee — looking good 😏",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Fanart-for-Vianee-1380920100"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-03.webp"
+      "image": "assets/artworks/artwork-03.webp",
+      "id": "artwork-03",
+      "size": "wide",
+      "title": "Arnold in the Cold",
+      "description": "My furry is Arnold (bat). This is his approximate appearance, which will later be used in the game.",
+      "links": [
+        {
+          "label": "ArtStation",
+          "url": "https://www.artstation.com/artwork/lG6Z9z"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-04.webp"
+      "image": "assets/artworks/artwork-04.webp",
+      "id": "artwork-04",
+      "size": "square",
+      "title": "Casual Gift for Andro",
+      "description": "I really liked how his character looks in casual clothes, so I decided to draw him like this. Skullhead cervine in a cozy blue sweater, just vibing under the open sky. Hope you like it!",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Casual-Gift-for-Andro-1372028655"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-05.webp"
+      "image": "assets/artworks/artwork-05.webp",
+      "id": "artwork-05",
+      "size": "large",
+      "title": "Big mouth",
+      "description": "🦈Big mouth — 📈big potential — 🔮big chance to fall and not get up",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Big-mouth-1287832757"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-06.webp"
+      "image": "assets/artworks/artwork-06.webp",
+      "id": "artwork-06",
+      "size": "square",
+      "title": "Oh, what about a beach?",
+      "description": "",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Oh%2C-what-about-a-beach-1216488818"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-07.webp"
+      "image": "assets/artworks/artwork-07.webp",
+      "id": "artwork-07",
+      "size": "wide",
+      "title": "Fresh concept art for Lincoln",
+      "description": "🎮 Anyway, I decided to slowly continue doing my game project, «Externet» 🎨 Here's a fresh concept art from Lincoln🐧",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Fresh-concept-art-for-Lincoln-1235148557"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-08.webp"
+      "image": "assets/artworks/artwork-08.webp",
+      "id": "artwork-08",
+      "size": "square",
+      "title": "",
+      "description": "",
+      "links": []
     },
     {
-      "image": "assets/artworks/artwork-09.webp"
+      "image": "assets/artworks/artwork-09.webp",
+      "id": "artwork-09",
+      "size": "tall",
+      "title": "Tracer as a furry",
+      "description": "⚡️ Tracer is my favorite character from the 🎮 Overwatch. I’d even go so far as to call her... my waifu 💖. And I decided to make it in the form of a leopard 🐆",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Tracer-as-a-furry-1409624921"
+        }
+      ]
     },
     {
-      "image": "assets/artworks/artwork-10.webp"
+      "image": "assets/artworks/artwork-10.webp",
+      "id": "artwork-10",
+      "size": "large",
+      "title": "Jinx",
+      "description": "She's a loser! And she's always crying in the corner! Yes, I just watched the first season of the TV series 🎮'Arcane' and I'm absolutely delighted! Especially with Jinx😆",
+      "links": [
+        {
+          "label": "DeviantArt",
+          "url": "https://www.deviantart.com/maxupshur/art/Jinx-1225601473"
+        }
+      ]
     }
   ]
 }

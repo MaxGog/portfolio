@@ -12,12 +12,12 @@ function shuffle(items) {
 }
 
 /** Loads the home-page tile data and renders each tile with the reusable LiveTile component. */
-export async function initLiveTiles(root = "./", { signal } = {}) {
-  const grid = document.querySelector("[data-live-tiles]");
+export async function initPhotos(root = "./", { signal } = {}) {
+  const grid = document.querySelector("[data-photos]");
   if (!grid) return;
 
   try {
-    const data = await fetchJSON(`${root}data/live-tiles.json`, { signal });
+    const data = await fetchJSON(`${root}data/photos.json`, { signal });
     if (signal?.aborted) return;
     const images = [...new Set((data.images || []).filter(
       (path) => typeof path === "string" && path.trim()

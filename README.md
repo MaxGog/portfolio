@@ -67,14 +67,14 @@ The About content is part of the home page; there is no separate `about.html` ro
 │   ├── artworks.js          # Artwork and commission sections
 │   ├── image-viewer.js      # Full-screen image viewer
 │   ├── live-tile.js         # Individual live tile
-│   └── live-tiles.js        # Live tile collection and lifecycle
+│   └── photos.js        # Live tile collection and lifecycle
 ├── data/
-│   ├── apps.json
-│   ├── games.json
+│   ├── projects.json
+│   ├── projects.json
 │   ├── artworks.json
 │   ├── commissions.json
 │   ├── socials.json
-│   ├── live-tiles.json
+│   ├── photos.json
 │   └── localization/
 ├── docs/                    # Architecture, design, content and setup guides
 ├── .github/ISSUE_TEMPLATE/
@@ -98,10 +98,10 @@ Open <http://localhost:8000/>.
 
 ## Updating the site
 
-- **Applications:** edit `data/apps.json`; put icons and screenshots under `assets/images/apps/<project-id>/`.
-- **Games:** edit `data/games.json`; put covers and screenshots under `assets/images/games/<project-id>/`.
+- **Applications:** edit `data/projects.json`; put icons and screenshots under `assets/images/apps/<project-id>/`.
+- **Games:** edit `data/projects.json`; put covers and screenshots under `assets/images/games/<project-id>/`.
 - **Social links:** edit `data/socials.json`.
-- **Home and fursona photo tiles:** edit the image paths in `data/live-tiles.json`; the same photo pool is used on both pages.
+- **Home and fursona photo tiles:** edit the image paths in `data/photos.json`; the same photo pool is used on both pages.
 - **Fursona:** edit `data/fursona.json` for the character name, description, portrait and reference-sheet image.
 - **Orders:** edit `data/commissions.json` for art commission details and the `softwareServices` array for website and mobile-app services.
 - **Collaborations:** edit `data/collaborations.json`; each person can have an `avatar` path and one or more collaboration entries with platform links.

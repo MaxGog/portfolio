@@ -10,7 +10,7 @@ export async function initFursonaPage(root = "./", { signal } = {}) {
   try {
     const [fursona, liveTiles] = await Promise.all([
       fetchJSON(`${root}data/fursona.json`, { signal }),
-      fetchJSON(`${root}data/live-tiles.json`, { signal })
+      fetchJSON(`${root}data/photos.json`, { signal })
     ]);
     if (signal?.aborted) return;
     const renderCopy = () => {
@@ -102,7 +102,7 @@ export async function initCollaborationsPage(root = "./", { signal } = {}) {
           </div>`;
         }).join("");
         return `<article class="collaborator-card">
-          <div class="collaborator-identity"><div class="collaborator-avatar">${avatar}</div><div><h2>${escapeHTML(person.name)}</h2><span class="meta-chip">${escapeHTML(localized(person.type, language, language === "ru" ? "Коллаборация" : "Collaboration"))}</span></div></div>
+          <div class="collaborator-identity"><div class="collaborator-avatar">${avatar}</div><div><h2>${escapeHTML(person.name)}${person.relationship === "partner" ? ' <span class="relationship-mark partner" title="Partner" aria-label="Partner">♥</span>' : person.relationship === "friend" ? ' <span class="relationship-mark friend" title="Friend" aria-label="Friend">★</span>' : ""}</h2><span class="meta-chip">${escapeHTML(localized(person.type, language, language === "ru" ? "Коллаборация" : "Collaboration"))}</span></div></div>
           <div class="collaborator-projects">${collabs}</div>
         </article>`;
       }).join("");

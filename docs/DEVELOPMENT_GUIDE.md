@@ -133,7 +133,7 @@ The component pauses while hovered or focused, stops its timer when the document
 
 Pass the current page `AbortSignal` to `createLiveTile()` when creating tiles inside a page lifecycle. This ensures timers and document-level listeners are removed when navigating away.
 
-The home page uses `js/live-tiles.js` to load image paths from `data/live-tiles.json` and create four instances of this component. Add or remove image paths there; paths are relative to the repository root, for example `assets/photos/photo-01.png`. An optional `interval` value in the JSON controls the home-page flip interval.
+The home page uses `js/photos.js` to load image paths from `data/photos.json` and create four instances of this component. Add or remove image paths there; paths are relative to the repository root, for example `assets/photos/photo-01.png`. An optional `interval` value in the JSON controls the home-page flip interval.
 
 ## Lightweight pre-commit checks
 

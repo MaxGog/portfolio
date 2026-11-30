@@ -11,7 +11,8 @@
     "closePane": "Close navigation pane",
     "fursona": "My fursona",
     "orders": "Orders",
-    "collaborations": "Collaborations"
+    "collaborations": "Collaborations",
+    "projects": "Projects"
   },
   "common": {
     "skip": "Skip to content",
@@ -126,7 +127,9 @@
     "gameDetails": "Game details — Max Upsher",
     "fursona": "My fursona — Max Upsher",
     "orders": "Orders — Max Upsher",
-    "collaborations": "Collaborations — Max Upsher"
+    "collaborations": "Collaborations — Max Upsher",
+    "projects": "Projects by Max Upsher",
+    "projectDetails": "Project details — Max Upsher"
   },
   "fursona": {
     "kicker": "MY CHARACTER",
@@ -154,5 +157,11 @@
     "title": "Collaborations",
     "lead": "Creators and friends I have worked with on videos and other projects.",
     "search": "Search collaborators…"
+  },
+  "projects": {
+    "kicker": "SOFTWARE & GAMES",
+    "title": "Projects",
+    "lead": "Mobile applications, utilities and games in one catalogue. Open a project to explore its details and links.",
+    "searchPlaceholder": "Search projects..."
   }
 }

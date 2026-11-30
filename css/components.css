@@ -196,23 +196,62 @@
 .detail-facts dl { display: grid; gap: 12px; margin: 0; }
 .detail-facts dt { color: var(--uwp-text-muted); font-size: 11px; }
 .detail-facts dd { margin: 3px 0 0; color: var(--uwp-text); font-size: 13px; }
-.screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); grid-auto-flow: dense; align-items: start; gap: 10px; margin-top: 12px; }
-.screenshot-grid .app-screenshot { min-width: 0; max-width: 220px; margin: 0 auto; }
-.screenshot-grid .app-screenshot img { width: 100%; height: auto; object-fit: contain; }
-.image-viewer-trigger { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--uwp-border); background: var(--uwp-surface); cursor: zoom-in; }
-.image-viewer-trigger img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
-.screenshot-grid .screenshot-landscape { grid-column: span 2; }
-.screenshot-grid .screenshot-portrait { grid-column: span 1; }
+.screenshot-grid {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 0 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--uwp-border-strong) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.screenshot-grid .app-screenshot {
+  flex: 0 0 clamp(210px, 28vw, 320px);
+  width: clamp(210px, 28vw, 320px);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.screenshot-grid .app-screenshot img {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 19vw, 220px);
+  object-fit: contain;
+}
+.image-viewer-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--uwp-border);
+  background: var(--uwp-surface);
+  cursor: zoom-in;
+}
+.image-viewer-trigger img {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 19vw, 220px);
+  object-fit: contain;
+}
+.screenshot-grid .screenshot-landscape,
+.screenshot-grid .screenshot-portrait { grid-column: auto; }
 .image-viewer { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 56px 24px 36px; border: 0; background: rgba(8, 10, 14, .96); color: #fff; }
 .image-viewer::backdrop { background: rgba(0, 0, 0, .92); }
 .image-viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 12px; }
 .image-viewer-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.image-viewer-caption { margin: 0; color: rgba(255,255,255,.8); font-size: 13px; text-align: center; }
 .image-viewer-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
 .image-viewer-close:hover { background: rgba(255,255,255,.18); }
 @media (max-width: 640px) {
-  .screenshot-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
-  .screenshot-grid .screenshot-landscape { grid-column: span 1; }
+  .screenshot-grid .app-screenshot { flex-basis: min(78vw, 280px); width: min(78vw, 280px); }
+  .screenshot-grid .app-screenshot img,
+  .screenshot-grid .image-viewer-trigger img { height: 190px; }
   .image-viewer { padding: 56px 10px 24px; }
 }
 

@@ -157,3 +157,8 @@
   [data-page$="-details"] .project-detail-hero { grid-template-columns: 1fr; }
   [data-page$="-details"] .app-store-actions { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 }
+
+/* Collaboration relationship marks */
+.relationship-mark { display:inline-block; margin-left:5px; font-size:.78em; vertical-align:middle; }
+.relationship-mark.partner { color:#e74880; }
+.relationship-mark.friend { color:#e0ad35; }

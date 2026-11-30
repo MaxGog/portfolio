@@ -4,7 +4,7 @@ import { initSharedComponents, loadSharedComponents } from "./components.js";
 import { initContentPages } from "./content-renderer.js";
 import { initCommandBar, updateCommandBar } from "./command-bar.js";
 import { initPivotControls } from "./pivot.js";
-import { initLiveTiles } from "./live-tiles.js";
+import { initPhotos } from "./photos.js";
 import { initImageViewer } from "./image-viewer.js";
 import { initArtworkPage } from "./artworks.js";
 import { initFursonaPage, initCollaborationsPage, initOrdersPage } from "./extra-pages.js";
@@ -33,7 +33,7 @@ async function renderPage(route) {
   localization.refresh();
   initPivotControls({ signal });
   await Promise.all([
-    initLiveTiles(root, { signal }),
+    initPhotos(root, { signal }),
     initContentPages(root, languageState, { signal }),
     initArtworkPage(root, { signal }),
     initFursonaPage(root, { signal }),

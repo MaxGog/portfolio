@@ -11,7 +11,7 @@ This document defines the planned JSON content contract. Keep catalogue data sep
 - Keep descriptions concise; detail pages can show longer localized text. Application records may also include localized `features` (an array of localized strings) and `category` metadata. `storeOrder` controls the order of store/download buttons on the application detail page.
 - A missing optional link should be omitted or set to an empty string consistently.
 
-## 2. Applications: `data/apps.json`
+## 2. Applications: `data/projects.json`
 
 Suggested shape:
 
@@ -72,7 +72,7 @@ Suggested shape:
 
 Allowed initial status values: `in-development`, `released`, `archived`, `prototype`.
 
-## 3. Games: `data/games.json`
+## 3. Games: `data/projects.json`
 
 Suggested shape:
 
@@ -141,7 +141,7 @@ Supported categories rendered by the current social directory are `social`, `com
 The Artworks page has a curated set of featured gallery cards in `pages/artworks.html`. Keep those cards synchronized with the corresponding ArtStation, Fur Affinity and DeviantArt destinations in `data/socials.json`.
 
 
-## 5. Home live tiles: `data/live-tiles.json`
+## 5. Home photos: `data/photos.json`
 
 The home page's animated photo tiles are configured by a simple image-path list:
 
@@ -243,7 +243,7 @@ Stores the character page copy and image references. Text values use `en` and `r
 }
 ```
 
-The fursuit photo gallery reuses `data/live-tiles.json`, so the homepage and fursona page always share the same photo collection.
+The fursuit photo gallery reuses `data/photos.json`, so the homepage and fursona page always share the same photo collection.
 
 ## 12. Orders and software services: `data/commissions.json`
 

@@ -8,6 +8,7 @@ const iconFiles = {
   grid: "card.svg",
   list: "line_horizontal.svg",
   apps: "apps.svg",
+  projects: "apps.svg",
   games: "games.svg",
   artworks: "album.svg",
   socials: "socials.svg",
@@ -48,7 +49,7 @@ export function initCommandBar(root = document.documentElement.dataset.root || "
     const catalogueToolbar = document.querySelector("#main-content .catalog-toolbar");
     const incomingSearch = catalogueToolbar?.querySelector(".search-field");
     const retainedSearch = bar.querySelector(".command-search-field");
-    const kind = page === "apps" || page === "games" ? page : null;
+    const kind = page === "projects" || page === "apps" || page === "games" ? "projects" : null;
     const catalogueSearch = kind ? (incomingSearch || retainedSearch) : null;
     const searchInput = catalogueSearch?.querySelector("input[type='search']");
     const t = lang();
@@ -60,11 +61,11 @@ export function initCommandBar(root = document.documentElement.dataset.root || "
       // The supplied asset set has no individual DeviantArt / Fur Affinity /
       // ArtStation marks, so keep their names as text rather than inventing icons.
       content = `<div class="command-group command-group-primary">${link("https://www.deviantart.com/maxupshur", "artworks", t.openDA, root, true)}${link("https://www.furaffinity.net/user/larrymaxs/", "artworks", t.openFA, root, true)}${link("https://maxgog.artstation.com", "artworks", t.openAS, root, true)}</div><div class="command-spacer"></div>${button("scroll-top", "top", t.top, root)}`;
-    } else if (page === "app-details" || page === "game-details") {
-      const back = page === "app-details" ? `${root}pages/apps.html` : `${root}pages/games.html`;
+    } else if (page === "project-details" || page === "game-details") {
+      const back = page === "project-details" ? `${root}pages/projects.html` : `${root}pages/projects.html`;
       content = `<div class="command-group command-group-primary">${link(back, "back", t.back, root)}</div><div class="command-spacer"></div>${button("scroll-top", "top", t.top, root)}`;
     } else {
-      content = `<div class="command-group command-group-primary">${link(`${root}pages/apps.html`, "apps", t.apps, root)}${link(`${root}pages/games.html`, "games", t.games, root)}${link(`${root}index.html#socials`, "socials", t.socials, root)}</div><div class="command-spacer"></div>${button("scroll-top", "top", t.top, root)}`;
+      content = `<div class="command-group command-group-primary">${link(`${root}pages/projects.html`, "projects", t.projects || t.apps, root)}${link(`${root}index.html#socials`, "socials", t.socials, root)}</div><div class="command-spacer"></div>${button("scroll-top", "top", t.top, root)}`;
     }
 
     if (searchInput && kind) {

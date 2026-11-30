@@ -6,18 +6,19 @@ function currentLanguage() {
 }
 
 export function renderArtworkTile(item, root, language) {
-  const title = localized(item.title, language, "");
-  const description = localized(item.description, language, "");
+  // Artwork titles and descriptions are intentionally language-independent.
+  const title = typeof item.title === "string" ? item.title : "";
+  const description = typeof item.description === "string" ? item.description : "";
   const image = item.image ? assetUrl(root, item.image) : "";
-  const size = "square";
+  const size = ["large", "wide", "tall", "square"].includes(item.size) ? item.size : "square";
+  const links = Array.isArray(item.links) ? item.links : [];
+  const viewerAttributes = `data-artwork-viewer data-artwork-title="${escapeHTML(title)}" data-artwork-description="${escapeHTML(description)}" data-artwork-links="${escapeHTML(JSON.stringify(links))}"`;
   const content = `${image ? `<img class="artwork-tile-image" src="${escapeHTML(image)}" alt="${escapeHTML(title || "Artwork")}" loading="lazy">` : ""}
     <span class="artwork-tile-shade"></span>
     ${title || description ? `<span class="artwork-tile-copy">${title ? `<strong>${escapeHTML(title)}</strong>` : ""}${description ? `<small>${escapeHTML(description)}</small>` : ""}</span>` : ""}
     <span class="artwork-tile-open" aria-hidden="true">↗</span>`;
-  if (item.url) {
-    return `<a class="artwork-live-tile tile-${size}" data-artwork-id="${escapeHTML(item.id)}" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${content}</a>`;
-  }
-  return `<div class="artwork-live-tile tile-${size}" data-artwork-id="${escapeHTML(item.id)}">${content}</div>`;
+  // The whole tile opens the detailed viewer; publication links live in its side panel.
+  return `<button class="artwork-live-tile tile-${size}" type="button" data-artwork-id="${escapeHTML(item.id)}" ${viewerAttributes}>${content}</button>`;
 }
 
 function renderCommissions(data, root, language) {
