@@ -94,7 +94,11 @@
       },
       "cover": "assets/images/games/deburg-mary-story/cover.webp",
       "screenshots": [
-        "assets/images/games/deburg-mary-story/cover.webp"
+        "assets/images/games/deburg-mary-story/screen-01.webp",
+        "assets/images/games/deburg-mary-story/screen-02.webp",
+        "assets/images/games/deburg-mary-story/screen-03.webp",
+        "assets/images/games/deburg-mary-story/screen-04.webp",
+        "assets/images/games/deburg-mary-story/screen-05.webp"
       ],
       "genre": [
         "Horror",
@@ -112,9 +116,9 @@
       "status": "released",
       "links": {
         "source": "https://github.com/MaxGog/marystory",
-        "download": "https://maxupshur.itch.io/deburg-mary-story",
-        "store": "https://play.google.com/store/apps/details?id=ru.maxgog.marystoryprebeta",
-        "windowsStore": "https://apps.microsoft.com/detail/9mz34m4bn1ll",
+        "itch": "https://maxupshur.itch.io/deburg-mary-story",
+        "android": "https://play.google.com/store/apps/details?id=ru.maxgog.marystoryprebeta",
+        "windows": "https://apps.microsoft.com/detail/9mz34m4bn1ll",
         "rustore": "https://www.rustore.ru/catalog/app/ru.maxgog.marystory",
         "gamejolt": "https://gamejolt.com/games/deburg_marystory/831502"
       },
@@ -225,7 +229,7 @@
         "en": "Psychopunk is a detective game set around an investigation into the murder of a member of the Circle of Gods. The player takes the role of a robot detective who interviews witnesses and enters suspects’ minds, experiencing their fears, memories and trauma. Platforming levels represent the inner worlds of the characters. The project is being developed by the LumionSoft team using Godot 4.6 and C#.",
         "ru": "«Психопанк» — детективная игра о расследовании убийства члена «Круга Богов». Игрок выступает в роли робота-детектива: он опрашивает свидетелей и буквально погружается в сознание подозреваемых, переживая их страхи, воспоминания и травмы. Уровни-платформеры становятся метафорой внутреннего мира персонажей. Проект разрабатывается командой LumionSoft на Godot 4.6 и C#."
       },
-      "cover": "assets/images/games/psychopunk/logo.webp",
+      "cover": "assets/images/games/psychopunk/icon.webp",
       "screenshots": [
         "assets/images/games/psychopunk/world.webp",
         "assets/images/games/psychopunk/character.webp",
@@ -241,7 +245,7 @@
       ],
       "platforms": [
         "macOS",
-        "PC (planned)"
+        "Windows"
       ],
       "engine": "Godot 4.6 / C#",
       "status": "in-development",
@@ -249,7 +253,7 @@
         "source": "https://github.com/MaxGog"
       },
       "featured": true,
-      "order": 20,
+      "order": 1,
       "features": [
         {
           "en": "Investigate a murder by exploring suspects’ minds",
@@ -264,7 +268,16 @@
           "ru": "Развитие истории с учётом стиля игры"
         }
       ],
-      "type": "game"
+      "type": "game",
+      "logo": "assets/images/games/psychopunk/logo.webp",
+      "role": {
+        "ru": "Ведущий разработчик",
+        "en": "Lead Developer"
+      },
+      "collaboration": {
+        "ru": "Разрабатывается в сотрудничестве с игровой студией LumionSoft.",
+        "en": "Developed in collaboration with the game studio LumionSoft."
+      }
     },
     {
       "id": "seekfs",
@@ -348,9 +361,15 @@
       },
       "features": [],
       "icon": "assets/images/apps/choosing-gadgets/icon.webp",
-      "screenshots": [],
+      "screenshots": [
+        "assets/images/apps/choosing-gadgets/screen-01.webp",
+        "assets/images/apps/choosing-gadgets/screen-02.webp",
+        "assets/images/apps/choosing-gadgets/screen-03.webp",
+        "assets/images/apps/choosing-gadgets/screen-04.webp"
+      ],
       "platforms": [
-        "Web"
+        "Windows",
+        "Android"
       ],
       "technologies": [],
       "status": "archived",
@@ -382,15 +401,17 @@
       },
       "features": [],
       "icon": "assets/images/apps/deal/icon.webp",
-      "screenshots": [],
+      "screenshots": [
+        "assets/images/apps/deal/screen-01.webp",
+        "assets/images/apps/deal/screen-02.webp",
+        "assets/images/apps/deal/screen-03.webp"
+      ],
       "platforms": [
-        "Android"
+        "Android",
+        "Windows"
       ],
       "technologies": [],
       "status": "archived",
-      "links": {
-        "rustore": "https://www.rustore.ru/catalog/app/ru.maxgog.projectportal"
-      },
       "featured": false,
       "order": 50,
       "storeOrder": [

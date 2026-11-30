@@ -1,6 +1,6 @@
 # Content Model
 
-This document defines the planned JSON content contract. Keep catalogue data separate from presentation.
+This document describes the JSON structures currently used by the website. Catalogue data is kept separate from presentation.
 
 ## 1. General rules
 
@@ -8,18 +8,19 @@ This document defines the planned JSON content contract. Keep catalogue data sep
 - Use valid JSON (double quotes, no comments, no trailing commas).
 - Use relative asset paths, not machine-specific filesystem paths.
 - Do not put HTML markup inside descriptions.
-- Keep descriptions concise; detail pages can show longer localized text. Application records may also include localized `features` (an array of localized strings) and `category` metadata. `storeOrder` controls the order of store/download buttons on the application detail page.
+- Keep descriptions concise; detail pages can show longer localized text. Project records share one `items` array in `data/projects.json` and are distinguished by `type`: `mobile-app`, `game` or `utility`. Application/utility records commonly use `icon`, `category`, `technologies` and `storeOrder`; game records use `cover`, `genre` and `engine`. The shared catalogue and detail templates render the relevant fields based on project type.
 - A missing optional link should be omitted or set to an empty string consistently.
 
-## 2. Applications: `data/projects.json`
+## 2. Applications and utilities: `data/projects.json`
 
-Suggested shape:
+The file contains all application, game and utility records. The following is a representative application/utility shape (optional fields vary by project):
 
 ```json
 {
   "items": [
     {
       "id": "characterbook",
+      "type": "mobile-app",
       "name": {
         "en": "CharacterBook",
         "ru": "CharacterBook"
@@ -74,13 +75,14 @@ Allowed initial status values: `in-development`, `released`, `archived`, `protot
 
 ## 3. Games: `data/projects.json`
 
-Suggested shape:
+Game records use the same `items` array and are marked with `"type": "game"`. A representative game shape is:
 
 ```json
 {
   "items": [
     {
       "id": "example-game",
+      "type": "game",
       "name": {
         "en": "Example Game",
         "ru": "Example Game"
@@ -148,8 +150,8 @@ The home page's animated photo tiles are configured by a simple image-path list:
 ```json
 {
   "images": [
-    "assets/photos/photo-01.png",
-    "assets/photos/photo-02.png"
+    "assets/photos/photo-01.webp",
+    "assets/photos/photo-02.webp"
   ]
 }
 ```
@@ -259,6 +261,7 @@ Each unique collaborator is represented once. The `avatar` field is an optional 
     {
       "id": "creator-name",
       "name": "Creator Name",
+      "relationship": "friend",
       "avatar": "assets/images/collaborators/creator-name.webp",
       "type": { "en": "Collaborative video", "ru": "Совместное видео" },
       "collaborations": [
@@ -275,4 +278,4 @@ Each unique collaborator is represented once. The `avatar` field is an optional 
 }
 ```
 
-Only add profile photos and links that you own or have permission to publish. The initial list was imported from the collaboration column and platform URLs in the supplied video spreadsheet; avatars were not present in that workbook.
+`avatar` may point to a local image under `assets/photos/avatars/` or another repository asset directory; if empty, the page displays initials. Optional `relationship` values `partner` and `friend` are sorted before other collaborators and receive a small marker. Only add profile photos and links that you own or have permission to publish.

@@ -30,13 +30,13 @@ export function renderScreenshotGallery(screenshots = [], projectName, root = ".
 
 
 const STORE_ASSETS = {
-  android: "google-play",
-  googlePlay: "google-play",
+  android: "google-play-store",
+  googlePlay: "google-play-store",
   windows: "microsoft-store",
   windowsStore: "microsoft-store",
   rustore: "rustore",
   ios: "app-store",
-  macos: "apple",
+  macos: "app-store",
   itch: "itch",
   gamejolt: "gamejolt"
 };
@@ -81,19 +81,28 @@ export function renderStoreAction(key, url, dictionary, root, { compact = false 
 }
 
 /** Shared project detail hero for both applications and games. */
-export function renderProjectHero({ name, category, summary, image, platforms, actions, dictionary, isApp }) {
+export function renderProjectHero({ name, category, summary, image, platforms, actions, dictionary, isApp, role = "", collaboration = "", featuredLogo = false, backdropScreenshots = [], root = "./" }) {
   const common = dictionary.common || {};
-  return `<section class="app-store-hero project-detail-hero">
-    <div class="app-store-identity">
-      <div class="detail-icon">${image}</div>
-      <div class="app-store-heading">
-        <p class="eyebrow">${escapeHTML(category)}</p>
-        <h1 class="detail-title">${escapeHTML(name)}</h1>
-        ${isApp ? `<p class="app-store-publisher">${escapeHTML(common.byDeveloper || "Developed by")} <strong>Max Upsher</strong></p>` : ""}
-        <p class="detail-summary">${escapeHTML(summary)}</p>
-        <div class="app-store-platforms">${(platforms || []).map((platform) => `<span class="meta-chip">${escapeHTML(platform)}</span>`).join("")}</div>
+  const heading = `<p class="eyebrow">${escapeHTML(category)}</p>
+    <h1 class="detail-title">${escapeHTML(name)}</h1>
+    ${isApp ? `<p class="app-store-publisher">${escapeHTML(common.byDeveloper || "Developed by")} <strong>Max Upshur</strong></p>` : ""}
+    <p class="detail-summary">${escapeHTML(summary)}</p>
+    ${role ? `<p class="project-role"><strong>${escapeHTML(role)}</strong> · LumionSoft</p>` : ""}
+    ${collaboration ? `<p class="project-collaboration">${escapeHTML(collaboration)}</p>` : ""}
+    <div class="app-store-platforms">${(platforms || []).map((platform) => `<span class="meta-chip">${escapeHTML(platform)}</span>`).join("")}</div>`;
+  if (featuredLogo) {
+    const tiles = backdropScreenshots.slice(0, 6).map((source, index) => `<div class="psychopunk-live-tile tile-${index + 1}"><img src="${escapeHTML(assetUrl(root, source))}" alt="" loading="lazy"></div>`).join("");
+    return `<section class="app-store-hero project-detail-hero psychopunk-detail-hero">
+      <div class="psychopunk-live-wall" aria-hidden="true">${tiles}</div>
+      <div class="psychopunk-store-content">
+        <div class="psychopunk-store-logo">${image}</div>
+        <div class="psychopunk-store-copy">${heading}</div>
+        <div class="app-store-actions">${actions}</div>
       </div>
-    </div>
+    </section>`;
+  }
+  return `<section class="app-store-hero project-detail-hero">
+    <div class="app-store-identity"><div class="detail-icon">${image}</div><div class="app-store-heading">${heading}</div></div>
     <div class="app-store-actions">${actions}</div>
   </section>`;
 }

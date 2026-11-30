@@ -145,7 +145,7 @@ if (!(appSource.indexOf('updateCommandBar(route.page, root)') < appSource.indexO
 }
 if (!errors.length) ok('Checked CommandBar icon and search regression guards');
 
-for (const icon of ['google-play.svg', 'microsoft-store.svg', 'rustore.svg', 'app-store.svg', 'apple.svg', 'itch.svg', 'gamejolt.svg']) {
+for (const icon of ['google-play-store.svg', 'microsoft-store.svg', 'rustore.svg', 'app-store.svg', 'itch.svg', 'gamejolt.svg']) {
   try { await access(join(root, 'assets/icons/stores', icon)); }
   catch { fail(`Missing local store brand asset: ${icon}`); }
 }

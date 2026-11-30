@@ -77,8 +77,10 @@ export async function initCollaborationsPage(root = "./", { signal } = {}) {
     const render = () => {
       const language = currentLanguage();
       const query = (search?.value || "").trim().toLocaleLowerCase();
-      const items = (data.items || []).filter((person) => {
-        const haystack = [person.name, ...(person.collaborations || []).map((item) => item.title)].join(" ").toLocaleLowerCase();
+      const items = [...(data.items || [])]
+        .sort((a, b) => ({ partner: 0, friend: 1 }[a.relationship] ?? 2) - ({ partner: 0, friend: 1 }[b.relationship] ?? 2))
+        .filter((person) => {
+        const haystack = [person.name, localized(person.role, currentLanguage(), ""), ...(person.collaborations || []).map((item) => typeof item.title === "string" ? item.title : localized(item.title, currentLanguage(), ""))].join(" ").toLocaleLowerCase();
         return haystack.includes(query);
       });
       if (count) count.textContent = language === "ru"
@@ -97,13 +99,13 @@ export async function initCollaborationsPage(root = "./", { signal } = {}) {
             `<a class="collaboration-link" href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.platform)} ↗</a>`
           ).join("");
           return `<div class="collaboration-entry">
-            <div class="collaboration-entry-heading"><strong>${escapeHTML(collab.title || (language === "ru" ? "Совместная публикация" : "Collaborative post"))}</strong>${collab.date ? `<time datetime="${escapeHTML(collab.date)}">${escapeHTML(collab.date)}</time>` : ""}</div>
+            <div class="collaboration-entry-heading"><strong>${escapeHTML(localized(collab.title, language, language === "ru" ? "Совместная публикация" : "Collaborative post"))}</strong>${collab.date ? `<time datetime="${escapeHTML(collab.date)}">${escapeHTML(collab.date)}</time>` : ""}</div>
             <div class="collaboration-links">${links}</div>
           </div>`;
         }).join("");
         return `<article class="collaborator-card">
           <div class="collaborator-identity"><div class="collaborator-avatar">${avatar}</div><div><h2>${escapeHTML(person.name)}${person.relationship === "partner" ? ' <span class="relationship-mark partner" title="Partner" aria-label="Partner">♥</span>' : person.relationship === "friend" ? ' <span class="relationship-mark friend" title="Friend" aria-label="Friend">★</span>' : ""}</h2><span class="meta-chip">${escapeHTML(localized(person.type, language, language === "ru" ? "Коллаборация" : "Collaboration"))}</span></div></div>
-          <div class="collaborator-projects">${collabs}</div>
+          ${person.role ? `<p class="collaborator-role">${escapeHTML(localized(person.role, language, ""))}</p>` : ""}<div class="collaborator-projects">${collabs}</div>
         </article>`;
       }).join("");
     };

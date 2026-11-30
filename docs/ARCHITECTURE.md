@@ -18,14 +18,14 @@ The site is a dependency-free static website with a small client-side router. It
 
 `js/router.js` uses the History API (`pushState`, `popstate`) and fetches the destination HTML document. It parses the response and imports only `#main-content` into the current document. It updates the URL, page metadata, localized document title (`data-title-key`), active navigation item, command bar and page modules.
 
-Supported routes are declared in one place in `js/router.js`. Unknown or external URLs are left to the browser. If a route fetch fails, the router falls back to a normal page navigation. Direct visits and refreshes continue to work because each route remains a real HTML file. Query strings (including project `?id=` values) are preserved.
+Supported routes are declared in one place in `js/router.js`. The real catalogue and detail documents are `pages/projects.html` and `pages/project-details.html`; `/pages/apps.html`, `/pages/games.html`, `/pages/app-details.html` and `/pages/game-details.html` are client-side aliases that resolve to those documents and are not standalone files. Unknown or external URLs are left to the browser. If a route fetch fails, the router falls back to a normal page navigation. Query strings (including project `?id=` values) are preserved.
 
 ## Page lifecycle
 
 `js/app.js` owns the current page lifecycle. Before mounting a new page it aborts the previous page's `AbortController`. Page modules receive its `signal` and attach document-level listeners with that signal. Artwork rotation timers and LiveTile timers/listeners are cleared when their page is unmounted. Data requests receive the same signal, so stale route requests cannot overwrite the next page. Page-local DOM listeners disappear naturally when `#main-content` is replaced.
 
-- `mount`: `initContentPages`, `initPivotControls`, `initLiveTiles`, `initArtworkPage`
-- `unmount`: abort the current page controller; page-scoped listeners are removed and page timers are stopped
+- `mount`: `initPhotos`, `initContentPages`, `initArtworkPage`, `initFursonaPage`, `initCollaborationsPage` and `initOrdersPage`, together with `initPivotControls`
+- `unmount`: abort the current page controller; page-scoped listeners are removed and LiveTile timers are stopped
 - persistent modules: localization, navigation, command bar, image viewer
 
 ## Data and assets

@@ -3,7 +3,7 @@
     {
       "id": "andro",
       "name": "Andro",
-      "avatar": "",
+      "avatar": "assets/photos/avatars/andro.webp",
       "type": {
         "ru": "Совместное видео",
         "en": "Collaborative video"
@@ -51,6 +51,284 @@
         }
       ],
       "relationship": "partner"
+    },
+    {
+      "id": "little-sharky",
+      "name": "Little Sharky",
+      "avatar": "assets/photos/avatars/littlesharky.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Пародия на Phasmophobia",
+          "date": "2026-10-04",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbHPQUur"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DeD0lCctlyc"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239308"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
+      "id": "makoto",
+      "name": "Makoto",
+      "avatar": "assets/photos/avatars/makoto.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🐼🐾 Топ 5 фактов о пандах в фурри сообществе",
+          "date": "2026-10-19",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSgkjTKFU"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/NTM8Cvdm7Ks"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DergoB9NyRg"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239324"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
+      "id": "rufus-raccoon",
+      "name": "Rufus Raccoon",
+      "avatar": "assets/photos/avatars/rufus.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝Топ-5 фактов о 🦝енотах в 🐾фурри-сообществе! Совместно с Rufus Raccoon🦝",
+          "date": "2026-01-29",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSaQKtCcL/"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/BdaGC8MfjSQ"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DUIH3vvDUh9/"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239145"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
+      "id": "tiny",
+      "name": "Tiny",
+      "avatar": "assets/photos/avatars/tiny.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝Топ 5 фактов о 🦉совах в 🐾фурри сообществе!",
+          "date": "2026-06-12",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://tiktok.com/@maxupshur/video/7650497492018007317"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/fJC2xImSt0M"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.com/clip-209012487_456239226"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
+      "id": "vianee",
+      "name": "Vianee",
+      "avatar": "assets/photos/avatars/vianee.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "🔝 Топ-5 фактов о 🐾 гиенах в фурри сообществе",
+          "date": "2026-10-27",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSgVEmFYK"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/2--_rpZfEOk"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
+      "id": "zix",
+      "name": "Zix",
+      "avatar": "assets/photos/avatars/zix.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Пародия на Phasmophobia",
+          "date": "2026-10-04",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbHPQUur"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DeD0lCctlyc"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239308"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
+      "id": "дёня",
+      "name": "Дёня",
+      "avatar": "assets/photos/avatars/hoshi.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Топ 5 фактов о 🐀крысах в 🐾фурри сообществе",
+          "date": "2026-05-14",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSxenQda2"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/OF1HIuT7uLE"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DYUhgemN9dH"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.com/clip-209012487_456239197"
+            }
+          ]
+        },
+        {
+          "title": "💻Программы для стримеров",
+          "date": "2026-08-02",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://tiktok.com/@maxupshur/video/7669416006086855956"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/f925my7rdyA"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.com/clip-209012487_456239275"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
+      "id": "евгений-стратий",
+      "name": "Евгений Стратий",
+      "avatar": "",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Файл и метаданные",
+          "date": "2026-03-28",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "http://vt.tiktok.com/ZSHeysWRP"
+            },
+            {
+              "platform": "YouTube",
+              "url": "http://youtube.com/shorts/02DVve-xTnc"
+            },
+            {
+              "platform": "Instagram",
+              "url": "http://instagram.com/reel/DWcHNH-th1I"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239167"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
     },
     {
       "id": "fxxxng",
@@ -121,7 +399,7 @@
     {
       "id": "levorgix",
       "name": "LEVORGIX",
-      "avatar": "",
+      "avatar": "assets/photos/avatars/levorg.webp",
       "type": {
         "ru": "Совместное видео",
         "en": "Collaborative video"
@@ -168,73 +446,6 @@
             {
               "platform": "VK",
               "url": "https://vk.ru/clip-209012487_456239160"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "little-sharky",
-      "name": "Little Sharky",
-      "avatar": "",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "Пародия на Phasmophobia",
-          "date": "2026-10-04",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://vt.tiktok.com/ZSbHPQUur"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
-            },
-            {
-              "platform": "Instagram",
-              "url": "https://instagram.com/reel/DeD0lCctlyc"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.ru/clip-209012487_456239308"
-            }
-          ]
-        }
-      ],
-      "relationship": "friend"
-    },
-    {
-      "id": "makoto",
-      "name": "Makoto",
-      "avatar": "",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "🐼🐾 Топ 5 фактов о пандах в фурри сообществе",
-          "date": "2026-10-19",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://vt.tiktok.com/ZSgkjTKFU"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/NTM8Cvdm7Ks"
-            },
-            {
-              "platform": "Instagram",
-              "url": "https://instagram.com/reel/DergoB9NyRg"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.ru/clip-209012487_456239324"
             }
           ]
         }
@@ -342,7 +553,7 @@
     {
       "id": "pazun-fox",
       "name": "Pazun Fox",
-      "avatar": "",
+      "avatar": "assets/photos/avatars/pazun.webp",
       "type": {
         "ru": "Совместное видео",
         "en": "Collaborative video"
@@ -363,93 +574,6 @@
             {
               "platform": "VK",
               "url": "https://vk.ru/clip-209012487_456239237"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rufus-raccoon",
-      "name": "Rufus Raccoon",
-      "avatar": "",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "🔝Топ-5 фактов о 🦝енотах в 🐾фурри-сообществе! Совместно с Rufus Raccoon🦝",
-          "date": "2026-01-29",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://vt.tiktok.com/ZSaQKtCcL/"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/BdaGC8MfjSQ"
-            },
-            {
-              "platform": "Instagram",
-              "url": "https://instagram.com/reel/DUIH3vvDUh9/"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.ru/clip-209012487_456239145"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tiny",
-      "name": "Tiny",
-      "avatar": "",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "🔝Топ 5 фактов о 🦉совах в 🐾фурри сообществе!",
-          "date": "2026-06-12",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://tiktok.com/@maxupshur/video/7650497492018007317"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/fJC2xImSt0M"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.com/clip-209012487_456239226"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "vianee",
-      "name": "Vianee",
-      "avatar": "",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "🔝 Топ-5 фактов о 🐾 гиенах в фурри сообществе",
-          "date": "2026-10-27",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://vt.tiktok.com/ZSgVEmFYK"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/2--_rpZfEOk"
             }
           ]
         }
@@ -489,120 +613,23 @@
       ]
     },
     {
-      "id": "zix",
-      "name": "Zix",
-      "avatar": "",
+      "id": "lumionsoft",
+      "name": "LumionSoft",
+      "avatar": "assets/icons/lumionsoft.webp",
       "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
+        "ru": "Разработка игры",
+        "en": "Game development"
+      },
+      "role": {
+        "ru": "Max Upshur — ведущий разработчик игры «Психопанк».",
+        "en": "Max Upshur is the Lead Developer of Psychopunk."
       },
       "collaborations": [
         {
-          "title": "Пародия на Phasmophobia",
-          "date": "2026-10-04",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://vt.tiktok.com/ZSbHPQUur"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
-            },
-            {
-              "platform": "Instagram",
-              "url": "https://instagram.com/reel/DeD0lCctlyc"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.ru/clip-209012487_456239308"
-            }
-          ]
-        }
-      ],
-      "relationship": "friend"
-    },
-    {
-      "id": "дёня",
-      "name": "Дёня",
-      "avatar": "",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "Топ 5 фактов о 🐀крысах в 🐾фурри сообществе",
-          "date": "2026-05-14",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://vt.tiktok.com/ZSxenQda2"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/OF1HIuT7uLE"
-            },
-            {
-              "platform": "Instagram",
-              "url": "https://instagram.com/reel/DYUhgemN9dH"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.com/clip-209012487_456239197"
-            }
-          ]
-        },
-        {
-          "title": "💻Программы для стримеров",
-          "date": "2026-08-02",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://tiktok.com/@maxupshur/video/7669416006086855956"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/f925my7rdyA"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.com/clip-209012487_456239275"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "евгений-стратий",
-      "name": "Евгений Стратий",
-      "avatar": "",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "Файл и метаданные",
-          "date": "2026-03-28",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "http://vt.tiktok.com/ZSHeysWRP"
-            },
-            {
-              "platform": "YouTube",
-              "url": "http://youtube.com/shorts/02DVve-xTnc"
-            },
-            {
-              "platform": "Instagram",
-              "url": "http://instagram.com/reel/DWcHNH-th1I"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.ru/clip-209012487_456239167"
-            }
-          ]
+          "title": {
+            "ru": "Психопанк — совместная разработка игры",
+            "en": "Psychopunk — game development collaboration"
+          }
         }
       ]
     }

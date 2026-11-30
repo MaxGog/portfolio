@@ -20,7 +20,7 @@ function statusLabel(status, dictionary) {
 export function renderProjectCard(item, catalogType, language, dictionary, root, fallbackLocales = ["en"]) {
   const name = localized(item.name, language, item.id, fallbackLocales);
   const summary = localized(item.summary, language, "", fallbackLocales);
-  const imagePath = item.icon || item.cover;
+  const imagePath = item.icon || item.cover || item.logo;
   const image = imagePath
     ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="" loading="lazy">`
     : `<span class="project-fallback-icon">${renderProjectFallbackIcon(item.type === "game" ? "game" : "app")}</span>`;
@@ -28,7 +28,8 @@ export function renderProjectCard(item, catalogType, language, dictionary, root,
   const tags = renderMetaChips([typeLabel, ...(item.platforms || item.genre || [])]);
   const detailPage = "project-details.html";
   const action = dictionary.common?.viewDetails || "View details";
-  return `<a class="project-card" data-project-status="${escapeHTML(item.status || "unknown")}" href="${detailPage}?id=${encodeURIComponent(item.id)}">
+  const featuredClass = item.featured ? " is-featured" : "";
+  return `<a class="project-card${featuredClass}" data-project-status="${escapeHTML(item.status || "unknown")}" href="${detailPage}?id=${encodeURIComponent(item.id)}">
     <div class="project-card-top">
       <div class="project-icon">${image}</div>
       <div><span class="status-label">${escapeHTML(statusLabel(item.status, dictionary))}</span><h2>${escapeHTML(name)}</h2></div>
@@ -53,7 +54,7 @@ export async function initContentPages(root, languageState, { signal } = {}) {
     try {
       if (!datasets[catalogType]) datasets[catalogType] = await fetchJSON(`${root}data/${catalogType}.json`, { signal });
       const state = languageState();
-      const items = (datasets[catalogType].items || []).slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+      const items = (datasets[catalogType].items || []).slice().sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (a.order ?? 999) - (b.order ?? 999));
       const query = document.querySelector(`[data-catalog-search="${catalogType}"]`)?.value.trim().toLowerCase() || "";
       const pivotFilter = element.dataset.pivotFilter || "all";
       const typeFilter = element.dataset.typeFilter || "all";
@@ -124,14 +125,14 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const summary = localized(item.summary, state.language, "", state.fallbackLocales);
       const description = localized(item.description, state.language, summary, state.fallbackLocales);
       const category = localized(item.category, state.language, item.type === "game" ? "Game" : item.type === "utility" ? "Utility" : "Mobile application", state.fallbackLocales);
-      const imagePath = item.icon || item.cover;
+      const imagePath = item.logo || item.icon || item.cover;
       const image = imagePath
         ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="${escapeHTML(name)}" loading="eager">`
         : `<span class="project-fallback-icon">${renderProjectFallbackIcon(isApp ? "app" : "game")}</span>`;
 
       const links = item.links || {};
       const orderedKeys = item.type === "game"
-        ? ["download", "store", "googlePlay", "rustore", "windowsStore", "gamejolt", "itch", "website", "source"]
+        ? ["download", "store", "android", "rustore", "windows", "gamejolt", "itch", "website", "source"]
         : (item.storeOrder || ["android", "rustore", "windows", "macos", "ios", "website", "source"]);
       const actions = orderedKeys.filter((key) => links[key])
         .map((key) => renderStoreAction(key, links[key], state.dictionary, root))
@@ -162,7 +163,7 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const screenshots = renderScreenshotGallery(item.screenshots || [], name, root);
       element.innerHTML = `
         <a class="detail-back" href="${backFile}">← ${escapeHTML(common.backToCatalog || "Back to catalogue")}</a>
-        ${renderProjectHero({ name, category, summary, image, platforms: item.platforms, actions: actionMarkup, dictionary: state.dictionary, isApp: item.type !== "game" })}
+        ${renderProjectHero({ name, category, summary, image, platforms: item.platforms, actions: actionMarkup, dictionary: state.dictionary, isApp: item.type !== "game", role: item.role ? localized(item.role, state.language, "", state.fallbackLocales) : "", collaboration: item.collaboration ? localized(item.collaboration, state.language, "", state.fallbackLocales) : "", featuredLogo: item.id === "psychopunk", backdropScreenshots: item.id === "psychopunk" ? (item.screenshots || []) : [], root })}
         ${featureSection}
         ${renderProjectOverview({ description, facts, dictionary: state.dictionary })}
         ${screenshots ? `<section class="app-store-section app-screenshots">
