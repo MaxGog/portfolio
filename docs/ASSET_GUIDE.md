@@ -74,17 +74,17 @@ assets/
 
 ### Home (`index.html`)
 
-The home page combines the introduction, featured sections, animated photo tiles and social links. The hero currently uses the existing fursona image in a compact visual composition. A future landscape illustration could place the character toward the right side, leaving negative space on the left for the introduction and buttons. A square avatar can be reused in compact profile contexts. A separate About route does not currently exist.
+The home page combines the introduction, featured sections, rotating photo tiles and social links. Its tile images are configured in `data/photos.json`. The hero currently uses the existing fursona image in a compact visual composition. A future landscape illustration could place the character toward the right side, leaving negative space on the left for the introduction and buttons. A square avatar can be reused in compact profile contexts. A separate About route does not currently exist.
 
 ### Artworks (`pages/artworks.html`)
 
 Use three selected artwork thumbnails as editorial previews, each linking to the original post on ArtStation, Fur Affinity or DeviantArt. Avoid copying an entire gallery locally.
 
-### Applications (`pages/apps.html`)
+### Applications (`pages/projects.html`, Applications pivot)
 
-Each project needs one square icon. Add screenshots only when a detail page exists and the images show the actual application. Screenshots are listed in the project's `screenshots` array in `data/apps.json` or `data/games.json`; the detail page renders an aspect-ratio-aware gallery with a full-screen viewer.
+Each project needs one square icon. Add screenshots only when a detail page exists and the images show the actual application. Screenshots are listed in each project's `screenshots` array in `data/projects.json`; the shared `pages/project-details.html` template renders an aspect-ratio-aware gallery with a full-screen viewer.
 
-### Games (`pages/games.html`)
+### Games (`pages/projects.html`, Games pivot)
 
 Each game needs one cover image. Add gameplay screenshots to its detail page. Do not create placeholder images that imply a game is released when it is only a prototype.
 

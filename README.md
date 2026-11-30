@@ -11,11 +11,12 @@ A bilingual personal portfolio and creative hub for Max Upshur. The site brings 
 | Section | Page | What it does |
 |---|---|---|
 | Home | `index.html` | Introduction, featured sections, rotating photo tiles and social links |
-| Artworks | `pages/artworks.html` | Links to external art galleries |
-| Applications | `pages/apps.html` | Application catalogue loaded from JSON |
-| Application details | `pages/app-details.html?id=characterbook` | Reusable application detail template |
-| Games | `pages/games.html` | Game catalogue loaded from JSON |
-| Game details | `pages/game-details.html?id=deburg-mary-story` | Reusable game detail template |
+| Artworks | `pages/artworks.html` | Links to external art galleries and artwork commissions |
+| Fursona | `pages/fursona.html` | Character reference, description and fursuit Live Tiles |
+| Orders | `pages/orders.html` | Art commissions, website and cross-platform app development |
+| Collaborations | `pages/collaborations.html` | Collaborator directory with links to shared videos |
+| Projects | `pages/projects.html` | Shared application and game catalogue, filtered by the Projects Pivot |
+| Project details | `pages/project-details.html?id=characterbook` | Shared application/game detail template |
 | Not found | `404.html` | GitHub Pages 404 page using the shared site shell |
 
 The About content is part of the home page; there is no separate `about.html` route. Artwork stays on its original platforms — this site links to those galleries rather than mirroring them.
@@ -64,14 +65,13 @@ The About content is part of the home page; there is no separate `about.html` ro
 │   ├── artworks.js          # Artwork and commission sections
 │   ├── image-viewer.js      # Full-screen image viewer
 │   ├── live-tile.js         # Individual live tile
-│   └── live-tiles.js        # Live tile collection and lifecycle
+│   └── photos.js             # Home-page Live Tile collection and lifecycle
 ├── data/
-│   ├── apps.json
-│   ├── games.json
+│   ├── projects.json
 │   ├── artworks.json
 │   ├── commissions.json
 │   ├── socials.json
-│   ├── live-tiles.json
+│   ├── photos.json
 │   └── localization/
 ├── docs/                    # Architecture, design, content and setup guides
 ├── .github/ISSUE_TEMPLATE/
@@ -95,10 +95,12 @@ Open <http://localhost:8000/>.
 
 ## Updating the site
 
-- **Applications:** edit `data/apps.json`; put icons and screenshots under `assets/images/apps/<project-id>/`.
-- **Games:** edit `data/games.json`; put covers and screenshots under `assets/images/games/<project-id>/`.
+- **Applications and games:** edit `data/projects.json`; the shared `pages/projects.html` catalogue filters project types. Put icons and screenshots under `assets/images/apps/<project-id>/` or `assets/images/games/<project-id>/`.
 - **Social links:** edit `data/socials.json`.
-- **Home photo tiles:** edit the image paths in `data/live-tiles.json`; the site selects images randomly.
+- **Home and fursona photo tiles:** the home page reads `data/photos.json`; the fursona page reads the photo collection in `data/fursona.json`. Both use `js/live-tile.js` for the shared tile behavior.
+- **Fursona:** edit `data/fursona.json` for the character name, description, portrait and reference-sheet image.
+- **Orders:** edit `data/commissions.json` for art commission details and the `softwareServices` array for website and mobile-app services.
+- **Collaborations:** edit `data/collaborations.json`; each person can have an `avatar` path and one or more collaboration entries with platform links.
 - **Translations:** update `data/localization/en.json` and `data/localization/ru.json` together.
 - **Shared layout:** edit `components/header.html`, `components/navigation.html` or `components/footer.html` once. Do not duplicate these fragments in individual pages.
 - **Reusable UI:** use `js/ui-components.js` for shared visual fragments and `js/live-tile.js` for the interactive LiveTile. Keep page orchestration in `js/content-renderer.js` and artwork-specific rendering in `js/artworks.js`.
@@ -123,7 +125,7 @@ The repository currently contains a GNU GPL v3 license file. Review its scope be
 
 ## Client-side navigation
 
-The site uses a lightweight, dependency-free SPA router. Navigation fetches the destination HTML and replaces only `#main-content`; the sidebar, header, command bar container and footer remain mounted. Real HTML files are retained for direct links, refreshes and GitHub Pages hosting. Route titles and interface text are localized through the shared EN/RU dictionaries. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the routing and page lifecycle contract.
+The site uses a lightweight, dependency-free SPA router. Navigation fetches the destination HTML and replaces only `#main-content`; the sidebar, header, command bar container and footer remain mounted. The real catalogue and detail documents are `pages/projects.html` and `pages/project-details.html`; application/game navigation entries are virtual aliases resolved by the router and are not separate HTML files. Route titles and interface text are localized through the shared EN/RU dictionaries. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the routing and page lifecycle contract.
 
 ### Validate the project
 

@@ -27,11 +27,13 @@ for (const file of jsonFiles) {
 }
 if (!errors.length) ok(`Parsed ${jsonFiles.length} JSON files`);
 
-// Keep both locale dictionaries in sync and verify every HTML translation key.
-const localeFiles = ['data/localization/en.json', 'data/localization/ru.json'];
+// Validate every locale declared in the extensible locale registry.
+const localeRegistry = JSON.parse(await readFile(join(root, 'data/localization/locales.json'), 'utf8'));
+const supportedLocales = localeRegistry.supportedLocales || [];
 const dictionaries = {};
-for (const localeFile of localeFiles) {
-  try { dictionaries[localeFile.split('/').at(-1).slice(0, 2)] = JSON.parse(await readFile(join(root, localeFile), 'utf8')); }
+for (const locale of supportedLocales) {
+  const localeFile = `data/localization/${locale}.json`;
+  try { dictionaries[locale] = JSON.parse(await readFile(join(root, localeFile), 'utf8')); }
   catch (error) { fail(`Could not load locale dictionary ${localeFile}: ${error.message}`); }
 }
 function flattenKeys(value, prefix = '') {
@@ -42,22 +44,25 @@ function flattenKeys(value, prefix = '') {
       : [path];
   });
 }
-if (dictionaries.en && dictionaries.ru) {
-  const englishKeys = new Set(flattenKeys(dictionaries.en));
-  const russianKeys = new Set(flattenKeys(dictionaries.ru));
-  for (const key of englishKeys) if (!russianKeys.has(key)) fail(`Russian locale is missing key: ${key}`);
-  for (const key of russianKeys) if (!englishKeys.has(key)) fail(`English locale is missing key: ${key}`);
+const localeKeys = Object.fromEntries(Object.entries(dictionaries)
+  .map(([locale, dictionary]) => [locale, new Set(flattenKeys(dictionary))]));
+const referenceLocale = localeKeys[localeRegistry.defaultLocale] || localeKeys[supportedLocales[0]];
+if (referenceLocale) {
+  for (const [locale, keys] of Object.entries(localeKeys)) {
+    for (const key of referenceLocale) if (!keys.has(key)) fail(`${locale} locale is missing key: ${key}`);
+    for (const key of keys) if (!referenceLocale.has(key)) fail(`${locale} locale has an unexpected key: ${key}`);
+  }
   const translationFiles = files.filter((file) => extname(file) === '.html');
   for (const file of translationFiles) {
     const html = await readFile(file, 'utf8');
     for (const match of html.matchAll(/(?:data-i18n(?:-[\w-]+)?|data-title-key)=["']([^"']+)["']/g)) {
       const key = match[1];
-      if (!englishKeys.has(key) || !russianKeys.has(key)) {
-        fail(`Unknown translation key "${key}" in ${relative(root, file)}`);
+      for (const [locale, keys] of Object.entries(localeKeys)) {
+        if (!keys.has(key)) fail(`Unknown translation key "${key}" for ${locale} in ${relative(root, file)}`);
       }
     }
   }
-  if (!errors.length) ok(`Checked EN/RU key parity and translation references in ${translationFiles.length} HTML fragments/documents`);
+  if (!errors.length) ok(`Checked ${supportedLocales.length} locale dictionaries and translation references in ${translationFiles.length} HTML fragments/documents`);
 }
 
 const assetKeys = new Set(['image', 'icon', 'cover', 'coverImage', 'screenshots', 'images']);
@@ -94,6 +99,9 @@ for (const file of htmlFiles) {
     const pathname = ref.split(/[?#]/)[0];
     if (!pathname || pathname.startsWith('javascript:')) continue;
     const target = join(root, base, pathname);
+    // These are intentional SPA aliases resolved by js/router.js to projects.html.
+    const virtualRoutes = new Set(["pages/apps.html", "pages/games.html"]);
+    if (virtualRoutes.has(pathname.replace(/^\.\//, ""))) continue;
     try { await access(target); }
     catch { fail(`Missing local reference ${ref} in ${relative(root, file)}`); }
   }
@@ -117,7 +125,7 @@ for (const icon of ['card.svg', 'line_horizontal.svg', 'apps.svg', 'games.svg', 
   try { await access(join(root, 'assets/icons', icon)); }
   catch { fail(`CommandBar references a missing local icon asset: ${icon}`); }
 }
-if (!commandBarSource.includes('assets/icons/${file}') || !commandBarSource.includes('bar.prepend(catalogueSearch)') || !commandBarSource.includes('catalogsearch') || !commandBarSource.includes('retainedSearch')) {
+if (!commandBarSource.includes('projects: \"apps.svg\"') || !commandBarSource.includes('assets/icons/${file}') || !commandBarSource.includes('bar.prepend(catalogueSearch)') || !commandBarSource.includes('catalogsearch') || !commandBarSource.includes('retainedSearch')) {
   fail('CommandBar local icon paths or catalogue search integration are incomplete');
 }
 const artworkStylesheet = 'css/artworks.css';
@@ -137,7 +145,21 @@ if (!(appSource.indexOf('updateCommandBar(route.page, root)') < appSource.indexO
 }
 if (!errors.length) ok('Checked CommandBar icon and search regression guards');
 
-for (const required of ['js/router.js', 'js/app.js', 'js/data.js', 'js/ui-components.js', 'js/content-renderer.js', 'components/header.html', 'components/navigation.html', 'components/footer.html', 'docs/ARCHITECTURE.md']) {
+for (const icon of ['google-play-store.svg', 'microsoft-store.svg', 'rustore.svg', 'app-store.svg', 'itch.svg', 'gamejolt.svg']) {
+  try { await access(join(root, 'assets/icons/stores', icon)); }
+  catch { fail(`Missing local store brand asset: ${icon}`); }
+}
+const uiSource = await readFile(join(root, 'js/ui-components.js'), 'utf8');
+for (const helper of ['renderStoreAction', 'renderProjectHero', 'renderProjectOverview']) {
+  if (!uiSource.includes(`function ${helper}`)) fail(`Shared project UI helper is missing: ${helper}`);
+}
+const detailRenderer = await readFile(join(root, 'js/content-renderer.js'), 'utf8');
+if (!detailRenderer.includes('renderProjectHero') || !detailRenderer.includes('renderProjectOverview')) {
+  fail('App and game details must use the shared project detail composition');
+}
+
+
+for (const required of ['js/router.js', 'js/app.js', 'js/data.js', 'js/ui-components.js', 'data/localization/locales.json', 'js/content-renderer.js', 'components/header.html', 'components/navigation.html', 'components/footer.html', 'docs/ARCHITECTURE.md']) {
   try { await access(join(root, required)); }
   catch { fail(`Required architecture file missing: ${required}`); }
 }

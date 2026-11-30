@@ -73,8 +73,11 @@
 .main-column { min-width: 0; min-height: 100vh; margin-left: var(--uwp-nav-expanded); padding-top: 48px; background: var(--uwp-workspace); transition: margin-left var(--uwp-motion-normal); }
 .command-bar { position: sticky; z-index: 30; top: 48px; }
 .page-content { width: min(100%, var(--uwp-content-max)); min-height: calc(100vh - 96px); margin: 0 auto; padding: 32px clamp(24px, 4vw, 56px) 56px; }
-.site-footer { display: flex; justify-content: space-between; gap: 16px; margin: 0 clamp(24px, 4vw, 56px); padding: 16px 0 20px; border-top: 1px solid var(--uwp-border); color: var(--uwp-text-muted); font-size: 12px; }
-.site-footer > span:first-child { color: var(--uwp-text-secondary); font-weight: 600; }
+.site-footer { display: grid; grid-template-columns: minmax(150px, .7fr) minmax(0, 2fr); gap: 20px; margin: 0 clamp(24px, 4vw, 56px); padding: 16px 0 20px; border-top: 1px solid var(--uwp-border); color: var(--uwp-text-muted); font-size: 11px; line-height: 1.55; }
+.site-footer-brand { display: grid; align-content: start; gap: 6px; }
+.site-footer-brand > span:first-child { color: var(--uwp-text-secondary); font-weight: 600; }
+.site-footer-notices { display: grid; gap: 5px; }
+.site-footer-notices p { margin: 0; }
 .site-footer a:hover { color: var(--uwp-accent); text-decoration: underline; }
 
 /* Compact mode follows the Windows collapsed navigation rail. */

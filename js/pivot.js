@@ -94,10 +94,32 @@ function initArtworkPivot(container, signal) {
   render();
   document.addEventListener("languagechange", render, signal ? { signal } : undefined);
 }
+
+function initProjectPivot(container, signal) {
+  const catalog = document.querySelector('[data-catalog="projects"]');
+  let selectedValue = "all";
+  const labels = { en: { all: "All projects", "mobile-app": "Mobile apps", utility: "Utilities", game: "Games" }, ru: { all: "Все проекты", "mobile-app": "Мобильные приложения", utility: "Утилиты", game: "Игры" } };
+  const render = () => {
+    const t = labels[language()];
+    container.replaceChildren(...["all", "mobile-app", "utility", "game"].map((type) => createTab(t[type], type, selectedValue === type)));
+  };
+  const apply = (value) => {
+    selectedValue = value;
+    selectTab(container, value);
+    if (catalog) catalog.dataset.typeFilter = value;
+    document.dispatchEvent(new CustomEvent("catalogfilterchange", { detail: { kind: "projects" } }));
+  };
+  wireTabEvents(container, apply);
+  render();
+  if (catalog) catalog.dataset.typeFilter = selectedValue;
+  document.addEventListener("languagechange", render, signal ? { signal } : undefined);
+}
+
 export function initPivotControls({ signal } = {}) {
   document.querySelectorAll("[data-pivot]").forEach((container) => {
     const kind = container.dataset.pivot;
     if (kind === "artworks") initArtworkPivot(container, signal);
+    else if (kind === "projects") initProjectPivot(container, signal);
     else if (kind === "apps" || kind === "games") initStatusPivot(container, kind, signal);
   });
 }

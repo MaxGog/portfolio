@@ -18,14 +18,14 @@ The site is a dependency-free static website with a small client-side router. It
 
 `js/router.js` uses the History API (`pushState`, `popstate`) and fetches the destination HTML document. It parses the response and imports only `#main-content` into the current document. It updates the URL, page metadata, localized document title (`data-title-key`), active navigation item, command bar and page modules.
 
-Supported routes are declared in one place in `js/router.js`. Unknown or external URLs are left to the browser. If a route fetch fails, the router falls back to a normal page navigation. Direct visits and refreshes continue to work because each route remains a real HTML file. Query strings (including project `?id=` values) are preserved.
+Supported routes are declared in one place in `js/router.js`. The real catalogue and detail documents are `pages/projects.html` and `pages/project-details.html`; `/pages/apps.html`, `/pages/games.html`, `/pages/app-details.html` and `/pages/game-details.html` are client-side aliases that resolve to those documents and are not standalone files. Unknown or external URLs are left to the browser. If a route fetch fails, the router falls back to a normal page navigation. Query strings (including project `?id=` values) are preserved.
 
 ## Page lifecycle
 
 `js/app.js` owns the current page lifecycle. Before mounting a new page it aborts the previous page's `AbortController`. Page modules receive its `signal` and attach document-level listeners with that signal. Artwork rotation timers and LiveTile timers/listeners are cleared when their page is unmounted. Data requests receive the same signal, so stale route requests cannot overwrite the next page. Page-local DOM listeners disappear naturally when `#main-content` is replaced.
 
-- `mount`: `initContentPages`, `initPivotControls`, `initLiveTiles`, `initArtworkPage`
-- `unmount`: abort the current page controller; page-scoped listeners are removed and page timers are stopped
+- `mount`: `initPhotos`, `initContentPages`, `initArtworkPage`, `initFursonaPage`, `initCollaborationsPage` and `initOrdersPage`, together with `initPivotControls`
+- `unmount`: abort the current page controller; page-scoped listeners are removed and LiveTile timers are stopped
 - persistent modules: localization, navigation, command bar, image viewer
 
 ## Data and assets
@@ -66,3 +66,30 @@ All route stylesheets required by SPA-rendered content are loaded by every HTML 
 ## Localization
 
 `data/localization/en.json` and `data/localization/ru.json` are kept structurally identical. Static HTML uses `data-i18n` for text and `data-i18n-placeholder`, `data-i18n-aria-label` or `data-i18n-title` for attributes. The localization layer updates an element’s own text node instead of replacing its children, so inline icons and decorative markup remain intact. Each HTML entry point declares its localized document title with `data-title-key`; the SPA router updates that key during navigation. Keep both dictionaries in sync and run `npm run check` after changing user-facing text.
+
+
+## Shared project-detail components
+
+Applications and games use the same detail-page composition. `content-renderer.js` supplies
+project data; `ui-components.js` owns the reusable project hero, overview/facts layout,
+screenshot gallery, metadata chips and store-link action. The project type only controls
+optional data (for example, application features and technologies), not a separate visual
+template. Store marks are static SVG resources under `assets/icons/stores/` and are referenced
+through the site's base-path helper, so they work on nested GitHub Pages routes.
+
+The legacy `js/catalog.js` duplicated catalogue rendering and was not imported by the application.
+The active implementation is `js/content-renderer.js`.
+
+## Locale and content model
+
+`data/localization/locales.json` is the locale registry. Add a locale tag (prefer canonical
+BCP-47, such as `de`, `pt-BR` or `zh-Hans`) to `supportedLocales`, set the default/fallback
+policy, and add the matching `data/localization/<locale>.json` dictionary. The language
+selector and browser-language negotiation use this registry rather than a hard-coded
+English/Russian allowlist.
+
+Localized content fields accept either a plain string (language-neutral content) or an object
+whose keys are BCP-47 locale tags, for example `{ "en": "...", "ru": "...", "pt-BR": "..." }`.
+Resolution tries the exact locale, its base language, configured fallback locales, then the
+field-level/default fallback. This keeps catalog data independent of the currently available
+languages and supports regional variants without changing the rendering code.

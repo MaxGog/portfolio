@@ -1,6 +1,6 @@
 # Content Model
 
-This document defines the planned JSON content contract. Keep catalogue data separate from presentation.
+This document describes the JSON structures currently used by the website. Catalogue data is kept separate from presentation.
 
 ## 1. General rules
 
@@ -8,18 +8,19 @@ This document defines the planned JSON content contract. Keep catalogue data sep
 - Use valid JSON (double quotes, no comments, no trailing commas).
 - Use relative asset paths, not machine-specific filesystem paths.
 - Do not put HTML markup inside descriptions.
-- Keep descriptions concise; detail pages can show longer localized text. Application records may also include localized `features` (an array of localized strings) and `category` metadata. `storeOrder` controls the order of store/download buttons on the application detail page.
+- Keep descriptions concise; detail pages can show longer localized text. Project records share one `items` array in `data/projects.json` and are distinguished by `type`: `mobile-app`, `game` or `utility`. Application/utility records commonly use `icon`, `category`, `technologies` and `storeOrder`; game records use `cover`, `genre` and `engine`. The shared catalogue and detail templates render the relevant fields based on project type.
 - A missing optional link should be omitted or set to an empty string consistently.
 
-## 2. Applications: `data/apps.json`
+## 2. Applications and utilities: `data/projects.json`
 
-Suggested shape:
+The file contains all application, game and utility records. The following is a representative application/utility shape (optional fields vary by project):
 
 ```json
 {
   "items": [
     {
       "id": "characterbook",
+      "type": "mobile-app",
       "name": {
         "en": "CharacterBook",
         "ru": "CharacterBook"
@@ -72,15 +73,16 @@ Suggested shape:
 
 Allowed initial status values: `in-development`, `released`, `archived`, `prototype`.
 
-## 3. Games: `data/games.json`
+## 3. Games: `data/projects.json`
 
-Suggested shape:
+Game records use the same `items` array and are marked with `"type": "game"`. A representative game shape is:
 
 ```json
 {
   "items": [
     {
       "id": "example-game",
+      "type": "game",
       "name": {
         "en": "Example Game",
         "ru": "Example Game"
@@ -141,15 +143,15 @@ Supported categories rendered by the current social directory are `social`, `com
 The Artworks page has a curated set of featured gallery cards in `pages/artworks.html`. Keep those cards synchronized with the corresponding ArtStation, Fur Affinity and DeviantArt destinations in `data/socials.json`.
 
 
-## 5. Home live tiles: `data/live-tiles.json`
+## 5. Home photos: `data/photos.json`
 
 The home page's animated photo tiles are configured by a simple image-path list:
 
 ```json
 {
   "images": [
-    "assets/photos/photo-01.png",
-    "assets/photos/photo-02.png"
+    "assets/photos/photo-01.webp",
+    "assets/photos/photo-02.webp"
   ]
 }
 ```
@@ -226,3 +228,54 @@ Ten starter slots are included. Replace their titles and image paths, optionally
 All commission text, service prices, optional extras, links and the cover image are stored in this file. `coverImage` is an optional path relative to the repository root. Add the commission banner image to `assets/images/` and set this field to its path. Service `title` and `priceNote` support both `en` and `ru` values. Each service can have its own `url` and `extras` array.
 
 Keep prices synchronized with the corresponding Hipolink service pages. The commission page does not calculate totals: it displays the published starting/base prices and links to the live order form.
+
+
+## 11. Fursona: `data/fursona.json`
+
+Stores the character page copy and image references. Text values use `en` and `ru` keys.
+
+```json
+{
+  "name": { "en": "Max Upsher", "ru": "Макс Апшер" },
+  "subtitle": { "en": "My fursona", "ru": "Моя фурсона" },
+  "referenceImage": "assets/artworks/artwork-07.webp",
+  "portraitImage": "assets/icons/fursona-kotocup.webp",
+  "description": { "en": "Character description.", "ru": "Описание персонажа." },
+  "referenceAlt": { "en": "Character reference sheet", "ru": "Референс персонажа" }
+}
+```
+
+The fursuit photo gallery reuses `data/photos.json`, so the homepage and fursona page always share the same photo collection.
+
+## 12. Orders and software services: `data/commissions.json`
+
+The existing `services`, `notes`, `coverImage` and `hipolinkUrl` fields continue to drive the artwork commission section. The same file also contains `softwareServices`, an array of custom website and cross-platform mobile-app offers. Each software service supports localized `title`, `description` and `features`, plus an optional `contactUrl`.
+
+## 13. Collaborations: `data/collaborations.json`
+
+Each unique collaborator is represented once. The `avatar` field is an optional path relative to the repository root; when it is empty, the page displays initials. A collaborator can have multiple collaboration entries.
+
+```json
+{
+  "items": [
+    {
+      "id": "creator-name",
+      "name": "Creator Name",
+      "relationship": "friend",
+      "avatar": "assets/images/collaborators/creator-name.webp",
+      "type": { "en": "Collaborative video", "ru": "Совместное видео" },
+      "collaborations": [
+        {
+          "title": "Video title",
+          "date": "2026-01-01",
+          "links": [
+            { "platform": "YouTube", "url": "https://youtube.com/..." }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+`avatar` may point to a local image under `assets/photos/avatars/` or another repository asset directory; if empty, the page displays initials. Optional `relationship` values `partner` and `friend` are sorted before other collaborators and receive a small marker. Only add profile photos and links that you own or have permission to publish.

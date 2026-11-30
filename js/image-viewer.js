@@ -1,17 +1,14 @@
+import { createMediaViewer } from "./media-viewer-component.js";
 /** Full-screen image viewer for app/game screenshots and other opted-in images. */
 export function initImageViewer() {
   if (document.querySelector("[data-image-viewer]")) return;
-  const dialog = document.createElement("dialog");
-  dialog.className = "image-viewer";
-  dialog.dataset.imageViewer = "";
-  dialog.setAttribute("aria-label", "Image viewer");
-  dialog.innerHTML = `
-    <button class="image-viewer-close" type="button" aria-label="Close image viewer" data-viewer-close>×</button>
-    <img class="image-viewer-image" alt="">
-    <p class="image-viewer-caption" aria-live="polite"></p>`;
+  const dialog = createMediaViewer();
   document.body.append(dialog);
   const image = dialog.querySelector(".image-viewer-image");
-  const caption = dialog.querySelector(".image-viewer-caption");
+  const details = dialog.querySelector(".image-viewer-details");
+  const detailTitle = dialog.querySelector(".image-viewer-title");
+  const detailDescription = dialog.querySelector(".image-viewer-description");
+  const detailLinks = dialog.querySelector(".image-viewer-links ul");
   const close = () => dialog.close();
 
   const classifyScreenshot = (img) => {
@@ -30,7 +27,8 @@ export function initImageViewer() {
     if (!source) return;
     image.src = source.currentSrc || source.src;
     image.alt = source.alt || label || "";
-    caption.textContent = label || source.alt || "";
+    details.hidden = true;
+    dialog.classList.remove("has-artwork-details");
     if (!dialog.open) dialog.showModal();
   };
 
@@ -38,6 +36,36 @@ export function initImageViewer() {
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : event.target?.parentElement;
     if (!target) return;
+
+    const artwork = target.closest("[data-artwork-viewer]");
+    if (artwork) {
+      const source = artwork.querySelector(".artwork-tile-image");
+      if (!source) return;
+      event.preventDefault();
+      image.src = source.currentSrc || source.src;
+      image.alt = artwork.dataset.artworkTitle || "Artwork";
+      detailTitle.textContent = artwork.dataset.artworkTitle || "";
+      detailDescription.textContent = artwork.dataset.artworkDescription || "";
+      let links = [];
+      try { links = JSON.parse(artwork.dataset.artworkLinks || "[]"); } catch { links = []; }
+      detailLinks.replaceChildren();
+      links.forEach((link) => {
+        if (!link || !link.url) return;
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = link.label || "Open artwork";
+        a.insertAdjacentText("beforeend", " ↗");
+        li.append(a);
+        detailLinks.append(li);
+      });
+      details.hidden = false;
+      dialog.classList.add("has-artwork-details");
+      if (!dialog.open) dialog.showModal();
+      return;
+    }
 
     const trigger = target.closest(".image-viewer-trigger");
     if (trigger) {
@@ -67,5 +95,12 @@ export function initImageViewer() {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) close();
   });
-  dialog.addEventListener("close", () => { image.removeAttribute("src"); });
+  dialog.addEventListener("close", () => {
+    image.removeAttribute("src");
+    dialog.classList.remove("has-artwork-details");
+    details.hidden = true;
+    detailTitle.textContent = "";
+    detailDescription.textContent = "";
+    detailLinks.replaceChildren();
+  });
 }

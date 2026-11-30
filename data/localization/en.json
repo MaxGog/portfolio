@@ -8,7 +8,11 @@
     "mainNavigation": "Main navigation",
     "primaryNavigation": "Primary navigation",
     "languageSelection": "Language selection",
-    "closePane": "Close navigation pane"
+    "closePane": "Close navigation pane",
+    "fursona": "My fursona",
+    "orders": "Orders",
+    "collaborations": "Collaborations",
+    "projects": "Projects"
   },
   "common": {
     "skip": "Skip to content",
@@ -49,7 +53,15 @@
     "notFoundTitle": "Lost in the creative space?",
     "notFoundText": "The page you're looking for doesn't exist or may have moved.",
     "returnHome": "Return to home",
-    "pageNotFound": "Page not found"
+    "pageNotFound": "Page not found",
+    "ruStore": "RuStore",
+    "appStore": "App Store",
+    "itchIo": "itch.io",
+    "gameJolt": "Game Jolt",
+    "alcoholNotice": "Alcohol is evil. Do not drink.",
+    "personalUseNotice": "This website is a personal project intended for personal, informational use.",
+    "privacyNotice": "The site has no accounts, forms, comments, database or analytics. The site itself does not intentionally collect or transmit personal data. Only interface preferences (language and compact navigation) are stored in your browser. The hosting provider and external websites may process technical data under their own privacy policies.",
+    "rightsNotice": "Names, artwork, characters and third-party materials belong to their respective owners. External links lead to third-party services."
   },
   "home": {
     "kicker": "PERSONAL CREATIVE SPACE",
@@ -111,11 +123,49 @@
     "art": "Art portfolios"
   },
   "pageTitles": {
-    "home": "Max Upsher’s Creative Hub",
-    "artworks": "Illustrations by Max Upsher",
-    "apps": "Apps by Max Upsher",
-    "games": "Games by Max Upsher",
-    "appDetails": "Application details — Max Upsher",
-    "gameDetails": "Game details — Max Upsher"
+    "home": "Max Upshur’s Creative Hub",
+    "artworks": "Illustrations by Max Upshur",
+    "apps": "Apps by Max Upshur",
+    "games": "Games by Max Upshur",
+    "appDetails": "Application details — Max Upshur",
+    "gameDetails": "Game details — Max Upshur",
+    "fursona": "My fursona — Max Upshur",
+    "orders": "Orders — Max Upshur",
+    "collaborations": "Collaborations — Max Upshur",
+    "projects": "Projects by Max Upshur",
+    "projectDetails": "Project details — Max Upshur"
+  },
+  "fursona": {
+    "kicker": "MY CHARACTER",
+    "title": "My fursona",
+    "lead": "Meet the character behind my fursuit.",
+    "characterName": "MAX UPSHER",
+    "referenceKicker": "CHARACTER DESIGN",
+    "referenceTitle": "Character reference",
+    "photosKicker": "IN REAL LIFE",
+    "photosTitle": "The fursuit in real life",
+    "photosLead": "A few moments and photos featuring my fursuit."
+  },
+  "orders": {
+    "kicker": "WORK WITH ME",
+    "title": "Orders",
+    "lead": "Art commissions, website development and cross-platform mobile applications.",
+    "artKicker": "ILLUSTRATION",
+    "artTitle": "Art commissions",
+    "devKicker": "SOFTWARE DEVELOPMENT",
+    "devTitle": "Websites & mobile apps",
+    "devLead": "Alongside illustration work, I can build a website or a cross-platform mobile application for your project."
+  },
+  "collaborations": {
+    "kicker": "CREATING TOGETHER",
+    "title": "Collaborations",
+    "lead": "Creators and friends I have worked with on videos and other projects.",
+    "search": "Search collaborators…"
+  },
+  "projects": {
+    "kicker": "SOFTWARE & GAMES",
+    "title": "Projects",
+    "lead": "Mobile applications, utilities and games in one catalogue. Open a project to explore its details and links.",
+    "searchPlaceholder": "Search projects..."
   }
 }

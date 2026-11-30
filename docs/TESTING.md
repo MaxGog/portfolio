@@ -29,7 +29,7 @@ Verify the following in a browser:
 2. Navigate Home → Applications → Games → Artworks. The shell should remain in place while only the main content changes.
 3. Open an application/game detail card and confirm its `?id=` value is preserved.
 4. Use browser Back and Forward; the matching page and active navigation item should return.
-5. Refresh a nested route directly, such as `/pages/apps.html` or `/pages/app-details.html?id=characterbook`.
+5. Refresh a nested route directly, such as `/pages/projects.html` or `/pages/project-details.html?id=characterbook`.
 6. Switch language and verify the shared shell, CommandBar, accessibility labels, page content and browser tab title translate.
 7. On the 404 page, switch languages and verify the heading, explanation, return link and document title translate.
 8. On mobile width, open/close the navigation and navigate to another route.

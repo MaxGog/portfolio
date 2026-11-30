@@ -32,7 +32,9 @@ export function createLiveTile({
     const face = document.createElement("span");
     face.className = `live-tile-face${index === 0 ? " is-active" : " live-tile-face-back"}`;
     const image = document.createElement("img");
-    image.src = /^(https?:)?\/\//i.test(source) || source.startsWith("data:")
+    image.src = /^(https?:)?\/\//i.test(source) ||
+      source.startsWith("/") ||
+      source.startsWith("data:")
       ? source
       : `${root}${source.replace(/^\.?\//, "")}`;
     image.alt = alt;

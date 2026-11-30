@@ -10,9 +10,32 @@ export function escapeHTML(value = "") {
   })[character]);
 }
 
-export function localized(value, language, fallback = "") {
+/**
+ * Resolve localized content using BCP-47 fallback rules.
+ * Supports plain strings, locale-keyed objects, and explicit fallback values.
+ */
+export function localized(value, locale, fallback = "", fallbackLocales = ["en"]) {
   if (typeof value === "string") return value;
-  return value?.[language] ?? value?.en ?? fallback;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return fallback;
+
+  const normalize = (tag) => String(tag || "").replaceAll("_", "-");
+  const candidates = [];
+  const add = (tag) => {
+    const normalized = normalize(tag);
+    if (!normalized) return;
+    candidates.push(normalized);
+    const base = normalized.split("-")[0];
+    if (base && base !== normalized) candidates.push(base);
+  };
+
+  add(locale);
+  for (const tag of fallbackLocales) add(tag);
+  for (const candidate of candidates) {
+    if (typeof value[candidate] === "string") return value[candidate];
+    const matchedKey = Object.keys(value).find((key) => key.toLowerCase() === candidate.toLowerCase());
+    if (matchedKey && typeof value[matchedKey] === "string") return value[matchedKey];
+  }
+  return typeof value.default === "string" ? value.default : fallback;
 }
 
 export function assetUrl(root, path) {

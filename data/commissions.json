@@ -103,5 +103,59 @@
       "Дополнительные опции оплачиваются отдельно; итоговая стоимость зависит от выбранных параметров.",
       "Отправка заявки на Hipolink не требует оплаты на этом этапе. Детали и окончательную стоимость нужно согласовать до начала работы."
     ]
-  }
+  },
+  "softwareServices": [
+    {
+      "id": "websites",
+      "title": {
+        "ru": "Разработка сайтов",
+        "en": "Website development"
+      },
+      "description": {
+        "ru": "Создание сайтов под задачу: от персональной страницы или портфолио до сайта для проекта или сообщества.",
+        "en": "Websites tailored to your needs — from a personal page or portfolio to a website for a project or community."
+      },
+      "features": [
+        {
+          "ru": "Адаптивная версия для компьютеров и мобильных устройств",
+          "en": "Responsive layouts for desktop and mobile"
+        },
+        {
+          "ru": "Продуманная структура и удобная навигация",
+          "en": "Clear structure and intuitive navigation"
+        },
+        {
+          "ru": "Контент, который удобно обновлять",
+          "en": "Content that is easy to maintain and update"
+        }
+      ],
+      "contactUrl": "mailto:max.gog2005@outlook.com"
+    },
+    {
+      "id": "mobile-apps",
+      "title": {
+        "ru": "Кроссплатформенные мобильные приложения",
+        "en": "Cross-platform mobile apps"
+      },
+      "description": {
+        "ru": "Разработка мобильных приложений для нескольких платформ на основе единой кодовой базы.",
+        "en": "Mobile applications for multiple platforms built from a shared codebase."
+      },
+      "features": [
+        {
+          "ru": "Приложения для iOS и Android",
+          "en": "Apps for iOS and Android"
+        },
+        {
+          "ru": "Проработка интерфейса и пользовательских сценариев",
+          "en": "Interface and user-flow implementation"
+        },
+        {
+          "ru": "Подготовка проекта к дальнейшему развитию",
+          "en": "A project structure ready for future improvements"
+        }
+      ],
+      "contactUrl": "mailto:max.gog2005@outlook.com"
+    }
+  ]
 }

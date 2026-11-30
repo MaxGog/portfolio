@@ -3,10 +3,15 @@ const ROUTES = new Map([
   ["/", { page: "home", file: "index.html", titleKey: "pageTitles.home" }],
   ["/index.html", { page: "home", file: "index.html", titleKey: "pageTitles.home" }],
   ["/pages/artworks.html", { page: "artworks", file: "pages/artworks.html", titleKey: "pageTitles.artworks" }],
-  ["/pages/apps.html", { page: "apps", file: "pages/apps.html", titleKey: "pageTitles.apps" }],
-  ["/pages/games.html", { page: "games", file: "pages/games.html", titleKey: "pageTitles.games" }],
-  ["/pages/app-details.html", { page: "app-details", file: "pages/app-details.html", titleKey: "pageTitles.appDetails" }],
-  ["/pages/game-details.html", { page: "game-details", file: "pages/game-details.html", titleKey: "pageTitles.gameDetails" }]
+  ["/pages/apps.html", { page: "projects", file: "pages/projects.html", titleKey: "pageTitles.projects" }],
+  ["/pages/projects.html", { page: "projects", file: "pages/projects.html", titleKey: "pageTitles.projects" }],
+  ["/pages/games.html", { page: "projects", file: "pages/projects.html", titleKey: "pageTitles.projects" }],
+  ["/pages/fursona.html", { page: "fursona", file: "pages/fursona.html", titleKey: "pageTitles.fursona" }],
+  ["/pages/orders.html", { page: "orders", file: "pages/orders.html", titleKey: "pageTitles.orders" }],
+  ["/pages/collaborations.html", { page: "collaborations", file: "pages/collaborations.html", titleKey: "pageTitles.collaborations" }],
+  ["/pages/app-details.html", { page: "project-details", file: "pages/project-details.html", titleKey: "pageTitles.projectDetails" }],
+  ["/pages/project-details.html", { page: "project-details", file: "pages/project-details.html", titleKey: "pageTitles.projectDetails" }],
+  ["/pages/game-details.html", { page: "project-details", file: "pages/project-details.html", titleKey: "pageTitles.projectDetails" }]
 ]);
 
 export function createRouter({ root, onRoute }) {

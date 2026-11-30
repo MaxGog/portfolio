@@ -4,9 +4,10 @@ import { initSharedComponents, loadSharedComponents } from "./components.js";
 import { initContentPages } from "./content-renderer.js";
 import { initCommandBar, updateCommandBar } from "./command-bar.js";
 import { initPivotControls } from "./pivot.js";
-import { initLiveTiles } from "./live-tiles.js";
+import { initPhotos } from "./photos.js";
 import { initImageViewer } from "./image-viewer.js";
 import { initArtworkPage } from "./artworks.js";
+import { initFursonaPage, initCollaborationsPage, initOrdersPage } from "./extra-pages.js";
 import { createRouter } from "./router.js";
 
 const root = new URL(document.documentElement.dataset.root || "./", location.href).pathname.replace(/\/?$/, "/");
@@ -14,7 +15,11 @@ const root = new URL(document.documentElement.dataset.root || "./", location.hre
 document.documentElement.dataset.root = root;
 let localization;
 let pageController;
-const languageState = () => ({ language: localization.language, dictionary: localization.dictionary });
+const languageState = () => ({
+  language: localization.language,
+  dictionary: localization.dictionary,
+  fallbackLocales: localization.fallbackLocales
+});
 
 async function renderPage(route) {
   pageController?.abort();
@@ -28,9 +33,12 @@ async function renderPage(route) {
   localization.refresh();
   initPivotControls({ signal });
   await Promise.all([
-    initLiveTiles(root, { signal }),
+    initPhotos(root, { signal }),
     initContentPages(root, languageState, { signal }),
-    initArtworkPage(root, { signal })
+    initArtworkPage(root, { signal }),
+    initFursonaPage(root, { signal }),
+    initCollaborationsPage(root, { signal }),
+    initOrdersPage(root, { signal })
   ]);
 }
 
