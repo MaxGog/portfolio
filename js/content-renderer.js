@@ -1,6 +1,9 @@
 import { escapeHTML, localized, assetUrl } from "./components.js";
 import { fetchJSON } from "./data.js";
-import { renderMetaChips, renderProjectFallbackIcon, renderScreenshotGallery } from "./ui-components.js";
+import {
+  renderMetaChips, renderProjectFallbackIcon, renderScreenshotGallery,
+  renderStoreAction, renderProjectHero, renderProjectOverview
+} from "./ui-components.js";
 
 const statusKeys = {
   "in-development": "status.inDevelopment",
@@ -14,9 +17,9 @@ function statusLabel(status, dictionary) {
   return key ? key.split(".").reduce((value, part) => value?.[part], dictionary) || status : status || "";
 }
 
-export function renderProjectCard(item, catalogType, language, dictionary, root) {
-  const name = localized(item.name, language, item.id);
-  const summary = localized(item.summary, language, "");
+export function renderProjectCard(item, catalogType, language, dictionary, root, fallbackLocales = ["en"]) {
+  const name = localized(item.name, language, item.id, fallbackLocales);
+  const summary = localized(item.summary, language, "", fallbackLocales);
   const imagePath = item.icon || item.cover;
   const image = imagePath
     ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="" loading="lazy">`
@@ -53,14 +56,14 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const query = document.querySelector(`[data-catalog-search="${catalogType}"]`)?.value.trim().toLowerCase() || "";
       const pivotFilter = element.dataset.pivotFilter || "all";
       const filtered = items.filter((item) => {
-        const name = localized(item.name, state.language, item.id).toLowerCase();
-        const summary = localized(item.summary, state.language, "").toLowerCase();
+        const name = localized(item.name, state.language, item.id, state.fallbackLocales).toLowerCase();
+        const summary = localized(item.summary, state.language, "", state.fallbackLocales).toLowerCase();
         const matchesQuery = `${name} ${summary} ${(item.platforms || []).join(" ")}`.toLowerCase().includes(query);
         const matchesStatus = pivotFilter === "all" || (item.status || "unknown") === pivotFilter;
         return matchesQuery && matchesStatus;
       });
       element.innerHTML = filtered.length
-        ? filtered.map((item) => renderProjectCard(item, catalogType, state.language, state.dictionary, root)).join("")
+        ? filtered.map((item) => renderProjectCard(item, catalogType, state.language, state.dictionary, root, state.fallbackLocales)).join("")
         : `<div class="empty-state">${escapeHTML(state.dictionary.common?.noProjects || "No projects found.")}</div>`;
     } catch (error) {
       if (signal?.aborted) return;
@@ -80,7 +83,7 @@ export async function initContentPages(root, languageState, { signal } = {}) {
         if (!groupItems.length) return "";
         const title = state.dictionary.socialCategories?.[category] || category;
         const cards = groupItems.map((item) => {
-          const description = localized(item.description, state.language, "");
+          const description = localized(item.description, state.language, "", state.fallbackLocales);
           const initial = escapeHTML(item.short || item.name.slice(0, 1));
           const icon = String(item.icon || item.id).replace(/[^a-z0-9-]/gi, "");
           const color = /^#[0-9a-f]{6}$/i.test(item.color || "") ? item.color : "#0078d7";
@@ -105,133 +108,71 @@ export async function initContentPages(root, languageState, { signal } = {}) {
     const dataFile = isApp ? "apps.json" : "games.json";
     const backFile = isApp ? "apps.html" : "games.html";
     const state = languageState();
+    const common = state.dictionary.common || {};
     const id = new URLSearchParams(location.search).get("id");
+
     try {
       if (!id) throw new Error("Missing project ID");
       const data = await fetchJSON(`${root}data/${dataFile}`, { signal });
       const item = (data.items || []).find((entry) => entry.id === id);
       if (!item) throw new Error("Project not found");
 
-      const name = localized(item.name, state.language, item.id);
-      const summary = localized(item.summary, state.language, "");
-      const description = localized(item.description, state.language, summary);
-      const category = localized(item.category, state.language, isApp ? "Application" : "Game project");
+      const name = localized(item.name, state.language, item.id, state.fallbackLocales);
+      const summary = localized(item.summary, state.language, "", state.fallbackLocales);
+      const description = localized(item.description, state.language, summary, state.fallbackLocales);
+      const category = localized(item.category, state.language, isApp ? "Application" : "Game project", state.fallbackLocales);
       const imagePath = item.icon || item.cover;
       const image = imagePath
-        ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="${escapeHTML(name)} ${isApp ? "app icon" : "game cover"}">`
-        : renderProjectFallbackIcon(isApp ? "app" : "game");
+        ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="${escapeHTML(name)}" loading="eager">`
+        : `<span class="project-fallback-icon">${renderProjectFallbackIcon(isApp ? "app" : "game")}</span>`;
 
       const links = item.links || {};
-      const storeLabels = {
-        android: state.dictionary.common?.googlePlay || "Google Play",
-        rustore: "RuStore",
-        windows: state.dictionary.common?.microsoftStore || "Microsoft Store",
-        macos: state.dictionary.common?.macOSDownload || "Download for macOS",
-        ios: "App Store",
-        source: state.dictionary.common?.sourceCode || "Source code",
-        website: state.dictionary.common?.officialWebsite || "Official website",
-        download: state.dictionary.common?.download || "Download",
-        store: state.dictionary.common?.storePage || "Store page"
-      };
-      const storeKeys = isApp
+      const orderedKeys = isApp
         ? (item.storeOrder || ["android", "rustore", "windows", "macos", "ios"])
-        : ["download", "store"];
-      const storeActions = storeKeys.filter((key) => links[key]).map((key) =>
-        `<a class="store-button store-button-primary" href="${escapeHTML(links[key])}" target="_blank" rel="noopener noreferrer">
-          <span class="store-button-mark store-button-mark-${key}" aria-hidden="true">${({
-            android: '<svg viewBox="0 0 24 24"><path d="M4.2 2.8 15.1 12 4.2 21.2c-.5-.3-.8-.8-.8-1.5V4.3c0-.7.3-1.2.8-1.5Z" fill="currentColor"/><path d="m16.2 13 3.2 2.7-12.1 6.1L16.2 13Z" fill="currentColor" opacity=".78"/><path d="m7.3 2.2 12.1 6.1L16.2 11 7.3 2.2Z" fill="currentColor" opacity=".88"/></svg>',
-            windows: '<svg viewBox="0 0 24 24"><path d="M2 4.8 10.5 3.6v7.8H2V4.8Zm10-1.4L22 2v9.4H12V3.4ZM2 12.8h8.5v7.8L2 19.4v-6.6Zm10 0h10V22l-10-1.4v-7.8Z" fill="currentColor"/></svg>',
-            rustore: '<svg viewBox="0 0 24 24"><path d="M5 3h8.2c4.1 0 6.7 2.2 6.7 5.8 0 2.5-1.3 4.3-3.6 5.2L20 21h-5l-3.2-6.1H9.4V21H5V3Zm4.4 3.8v4.4h3.5c1.7 0 2.6-.8 2.6-2.2s-.9-2.2-2.6-2.2H9.4Z" fill="currentColor"/></svg>',
-            ios: '<svg viewBox="0 0 24 24"><path d="M12.1 7.3 7.3 16h2.5l2.3-4.2 2.3 4.2h2.5l-4.8-8.7ZM9.7 4.2l1.2-2.1M14.3 4.2l-1.2-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-            macos: '<svg viewBox="0 0 24 24"><path d="M12.2 6.1c1.1 0 2.1-.6 2.8-1.4.7-.8 1.1-1.8 1-2.7-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.7-1 2.6Zm6.3 10.1c-.4 1-1 2-1.7 2.9-.9 1.1-1.8 2.2-3.1 2.2-1.1 0-1.5-.7-2.9-.7s-1.8.7-2.9.7c-1.2 0-2.2-1.2-3-2.2-2.3-3.1-2.6-6.8-1.1-8.9 1.1-1.5 2.8-2.3 4.4-2.3 1.2 0 2.2.8 2.9.8s1.8-.8 3.2-.8c1.3 0 2.8.7 3.8 1.9-3.3 1.8-2.8 6.2.4 7.4Z" fill="currentColor"/></svg>'
-          })[key] || '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'}</span>
-          <span><small>${escapeHTML(state.dictionary.common?.getItFrom || "GET IT FROM")}</small><strong>${escapeHTML(storeLabels[key] || key)}</strong></span>
-          <span class="store-button-arrow" aria-hidden="true">↗</span>
-        </a>`
-      ).join("");
-      const secondaryKeys = ["source", "website"].filter((key) => links[key]);
-      const secondaryActions = secondaryKeys.map((key) =>
-        `<a class="button button-secondary" href="${escapeHTML(links[key])}" target="_blank" rel="noopener noreferrer">${escapeHTML(storeLabels[key])} ↗</a>`
-      ).join("");
+        : ["download", "store", "googlePlay", "rustore", "windowsStore", "gamejolt", "itch", "website", "source"];
+      const actions = orderedKeys.filter((key) => links[key])
+        .map((key) => renderStoreAction(key, links[key], state.dictionary, root))
+        .join("");
+      const actionMarkup = actions || `<span class="app-store-unavailable">${escapeHTML(
+        localized(item.availabilityNote, state.language, common.noStoreLinks || "Links are not available yet.", state.fallbackLocales)
+      )}</span>`;
 
       const facts = [
-        [state.dictionary.common?.platforms || "Platforms", (item.platforms || []).join(", ")],
-        [state.dictionary.common?.technologies || "Technologies", (item.technologies || []).join(", ")],
-        [state.dictionary.common?.category || "Category", category],
-        [state.dictionary.common?.status || "Status", statusLabel(item.status, state.dictionary)]
+        [common.platforms || "Platforms", (item.platforms || []).join(", ")],
+        ...(isApp ? [[common.technologies || "Technologies", (item.technologies || []).join(", ")]] : []),
+        [common.category || "Category", category],
+        [common.status || "Status", statusLabel(item.status, state.dictionary)]
       ].filter(([, value]) => value);
 
-      if (!isApp) {
-        const gameActions = ["source", "download", "store", "website"].filter((key) => links[key]).map((key) =>
-          `<a class="button ${key === "source" ? "button-primary" : "button-secondary"}" href="${escapeHTML(links[key])}" target="_blank" rel="noopener noreferrer">${escapeHTML(storeLabels[key] || key)} ↗</a>`
-        ).join("");
-        const gameScreenshots = renderScreenshotGallery(item.screenshots || [], name, root);
-        element.innerHTML = `
-          <a class="detail-back" href="${backFile}">← ${escapeHTML(state.dictionary.common?.backToCatalog || "Back to catalogue")}</a>
-          <section class="detail-hero"><div class="detail-icon">${image}</div>
-            <div><p class="eyebrow">GAME PROJECT</p><h1 class="detail-title">${escapeHTML(name)}</h1>
-              <p class="detail-summary">${escapeHTML(summary)}</p><div class="detail-actions">${gameActions || `<span class="meta-chip">Links coming soon</span>`}</div>
-            </div>
-          </section>
-          <section class="detail-content-grid">
-            <article class="detail-description"><h2>${escapeHTML(state.dictionary.common?.aboutProject || "About this project")}</h2><p>${escapeHTML(description)}</p></article>
-            <aside class="detail-facts"><h2>${escapeHTML(state.dictionary.common?.details || "Details")}</h2><dl>${facts.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}</dl></aside>
-          </section>
-          ${gameScreenshots ? `<section class="section-block"><h2>${escapeHTML(state.dictionary.common?.screenshots || "Screenshots")}</h2><div class="screenshot-grid">${gameScreenshots}</div></section>` : ""}
-        `;
-        return;
-      }
-
-      const features = (item.features || []).map((feature) => {
-        const value = localized(feature, state.language, "");
-        return value ? `<li><span class="app-feature-check" aria-hidden="true">✓</span><span>${escapeHTML(value)}</span></li>` : "";
-      }).join("");
-
-      const paragraphs = String(description).split(/\n{2,}/).map((paragraph) =>
-        `<p>${escapeHTML(paragraph).replace(/\n/g, "<br>")}</p>`
-      ).join("");
+      const features = (item.features || []).map((feature) => localized(
+        feature, state.language, "", state.fallbackLocales
+      )).filter(Boolean);
+      const featureSection = features.length ? `
+        <section class="app-store-section app-features-section">
+          <div class="app-store-section-heading"><p class="eyebrow">${escapeHTML(common.highlightsKicker || "HIGHLIGHTS")}</p>
+            <h2>${escapeHTML(common.keyFeatures || "Key features")}</h2></div>
+          <ul class="app-feature-list">${features.map((feature) =>
+            `<li><span class="app-feature-check" aria-hidden="true">✓</span><span>${escapeHTML(feature)}</span></li>`
+          ).join("")}</ul>
+        </section>` : "";
 
       const screenshots = renderScreenshotGallery(item.screenshots || [], name, root);
-
       element.innerHTML = `
-        <a class="detail-back" href="${backFile}">← ${escapeHTML(state.dictionary.common?.backToCatalog || "Back to catalogue")}</a>
-        <section class="app-store-hero">
-          <div class="app-store-identity">
-            <div class="detail-icon">${image}</div>
-            <div class="app-store-heading">
-              <p class="eyebrow">${escapeHTML(category)}</p>
-              <h1 class="detail-title">${escapeHTML(name)}</h1>
-              <p class="app-store-publisher">${escapeHTML(state.dictionary.common?.byDeveloper || "Developed by")} <strong>Max Upshur</strong></p>
-              <p class="detail-summary">${escapeHTML(summary)}</p>
-              <div class="app-store-platforms">${(item.platforms || []).map((platform) => `<span class="meta-chip">${escapeHTML(platform)}</span>`).join("")}</div>
-            </div>
-          </div>
-          <div class="app-store-actions">
-            ${storeActions || `<span class="app-store-unavailable">${escapeHTML(localized(item.availabilityNote, state.language, state.dictionary.common?.noStoreLinks || "Store links are not available yet."))}</span>`}
-            ${secondaryActions ? `<div class="app-store-secondary">${secondaryActions}</div>` : ""}
-          </div>
-        </section>
-
-        ${features ? `<section class="app-store-section app-features-section">
-          <div class="app-store-section-heading"><p class="eyebrow">${escapeHTML(state.dictionary.common?.highlightsKicker || "WHAT YOU CAN DO")}</p><h2>${escapeHTML(state.dictionary.common?.keyFeatures || "Key features")}</h2></div>
-          <ul class="app-feature-list">${features}</ul>
+        <a class="detail-back" href="${backFile}">← ${escapeHTML(common.backToCatalog || "Back to catalogue")}</a>
+        ${renderProjectHero({ name, category, summary, image, platforms: item.platforms, actions: actionMarkup, dictionary: state.dictionary, isApp })}
+        ${featureSection}
+        ${renderProjectOverview({ description, facts, dictionary: state.dictionary })}
+        ${screenshots ? `<section class="app-store-section app-screenshots">
+          <div class="app-store-section-heading"><p class="eyebrow">${escapeHTML(common.visualTour || "TAKE A CLOSER LOOK")}</p>
+            <h2>${escapeHTML(common.screenshots || "Screenshots")}</h2></div>
+          <div class="screenshot-grid">${screenshots}</div>
         </section>` : ""}
-
-        <section class="app-store-body-grid">
-          <article class="app-store-section app-description">
-            <div class="app-store-section-heading"><p class="eyebrow">${escapeHTML(state.dictionary.common?.overviewKicker || "OVERVIEW")}</p><h2>${escapeHTML(state.dictionary.common?.aboutProject || "About this app")}</h2></div>
-            ${paragraphs}
-          </article>
-          <aside class="app-store-section app-facts">
-            <h2>${escapeHTML(state.dictionary.common?.details || "Details")}</h2>
-            <dl>${facts.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}</dl>
-          </aside>
-        </section>
-        ${screenshots ? `<section class="app-store-section app-screenshots"><div class="app-store-section-heading"><p class="eyebrow">${escapeHTML(state.dictionary.common?.visualTour || "TAKE A CLOSER LOOK")}</p><h2>${escapeHTML(state.dictionary.common?.screenshots || "Screenshots")}</h2></div><div class="screenshot-grid">${screenshots}</div></section>` : ""}
       `;
     } catch (error) {
       if (signal?.aborted) return;
-      element.innerHTML = `<div class="error-state"><h2>${escapeHTML(state.dictionary.common?.projectNotFound || "Project not found")}</h2><p>${escapeHTML(error.message)}</p><a class="button button-primary" href="${backFile}">${escapeHTML(state.dictionary.common?.backToCatalog || "Back to catalogue")}</a></div>`;
+      element.innerHTML = `<div class="error-state"><h2>${escapeHTML(common.projectNotFound || "Project not found")}</h2>
+        <p>${escapeHTML(error.message)}</p>
+        <a class="button button-primary" href="${backFile}">${escapeHTML(common.backToCatalog || "Back to catalogue")}</a></div>`;
     }
   }
 

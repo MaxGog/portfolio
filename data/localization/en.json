@@ -52,7 +52,11 @@
     "notFoundTitle": "Lost in the creative space?",
     "notFoundText": "The page you're looking for doesn't exist or may have moved.",
     "returnHome": "Return to home",
-    "pageNotFound": "Page not found"
+    "pageNotFound": "Page not found",
+    "ruStore": "RuStore",
+    "appStore": "App Store",
+    "itchIo": "itch.io",
+    "gameJolt": "Game Jolt"
   },
   "home": {
     "kicker": "PERSONAL CREATIVE SPACE",

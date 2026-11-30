@@ -140,3 +140,20 @@
   .collaboration-toolbar { align-items: stretch; flex-direction: column; }
   .collaboration-toolbar .search-field { width: 100%; }
 }
+
+
+/* Shared application/game detail system */
+[data-page="game-details"] .page-content,
+[data-page="app-details"] .page-content { max-width: 1320px; }
+[data-page$="-details"] .detail-root { display: grid; gap: 4px; }
+[data-page$="-details"] .detail-back { margin: 0 0 12px; }
+[data-page$="-details"] .project-detail-hero { grid-template-columns: minmax(0, 1fr) minmax(250px, 330px); }
+[data-page$="-details"] .store-button-mark img { display: block; width: 30px; height: 30px; object-fit: contain; }
+[data-page$="-details"] .store-button-generic { display: grid; width: 30px; height: 30px; place-items: center; font-size: 22px; }
+[data-page$="-details"] .app-store-actions { display: grid; align-content: center; gap: 8px; }
+[data-page$="-details"] .app-store-unavailable { color: var(--uwp-text-muted); font-size: 13px; }
+[data-page$="-details"] .app-store-section { margin-top: 24px; }
+@media (max-width: 900px) {
+  [data-page$="-details"] .project-detail-hero { grid-template-columns: 1fr; }
+  [data-page$="-details"] .app-store-actions { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+}

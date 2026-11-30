@@ -66,3 +66,30 @@ All route stylesheets required by SPA-rendered content are loaded by every HTML 
 ## Localization
 
 `data/localization/en.json` and `data/localization/ru.json` are kept structurally identical. Static HTML uses `data-i18n` for text and `data-i18n-placeholder`, `data-i18n-aria-label` or `data-i18n-title` for attributes. The localization layer updates an element’s own text node instead of replacing its children, so inline icons and decorative markup remain intact. Each HTML entry point declares its localized document title with `data-title-key`; the SPA router updates that key during navigation. Keep both dictionaries in sync and run `npm run check` after changing user-facing text.
+
+
+## Shared project-detail components
+
+Applications and games use the same detail-page composition. `content-renderer.js` supplies
+project data; `ui-components.js` owns the reusable project hero, overview/facts layout,
+screenshot gallery, metadata chips and store-link action. The project type only controls
+optional data (for example, application features and technologies), not a separate visual
+template. Store marks are static SVG resources under `assets/icons/stores/` and are referenced
+through the site's base-path helper, so they work on nested GitHub Pages routes.
+
+The legacy `js/catalog.js` duplicated catalogue rendering and was not imported by the application.
+The active implementation is `js/content-renderer.js`.
+
+## Locale and content model
+
+`data/localization/locales.json` is the locale registry. Add a locale tag (prefer canonical
+BCP-47, such as `de`, `pt-BR` or `zh-Hans`) to `supportedLocales`, set the default/fallback
+policy, and add the matching `data/localization/<locale>.json` dictionary. The language
+selector and browser-language negotiation use this registry rather than a hard-coded
+English/Russian allowlist.
+
+Localized content fields accept either a plain string (language-neutral content) or an object
+whose keys are BCP-47 locale tags, for example `{ "en": "...", "ru": "...", "pt-BR": "..." }`.
+Resolution tries the exact locale, its base language, configured fallback locales, then the
+field-level/default fallback. This keeps catalog data independent of the currently available
+languages and supports regional variants without changing the rendering code.

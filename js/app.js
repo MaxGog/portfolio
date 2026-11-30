@@ -15,7 +15,11 @@ const root = new URL(document.documentElement.dataset.root || "./", location.hre
 document.documentElement.dataset.root = root;
 let localization;
 let pageController;
-const languageState = () => ({ language: localization.language, dictionary: localization.dictionary });
+const languageState = () => ({
+  language: localization.language,
+  dictionary: localization.dictionary,
+  fallbackLocales: localization.fallbackLocales
+});
 
 async function renderPage(route) {
   pageController?.abort();

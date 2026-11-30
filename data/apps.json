@@ -211,6 +211,74 @@
         "en": "SeekFS is distributed as an open-source command-line project. Visit GitHub for the source code and build instructions.",
         "ru": "SeekFS распространяется как проект с открытым исходным кодом и консольная утилита. Исходный код и инструкции по сборке доступны на GitHub."
       }
+    },
+    {
+      "id": "choosing-gadgets",
+      "name": {
+        "en": "Choosing Gadgets",
+        "ru": "Выбор гаджетов"
+      },
+      "summary": {
+        "en": "A project for comparing and choosing gadgets.",
+        "ru": "Проект для сравнения и выбора гаджетов."
+      },
+      "description": {
+        "en": "Choosing Gadgets is a project for helping users compare devices and make an informed choice. Explore the source code and project details on GitHub.",
+        "ru": "«Выбор гаджетов» — проект, помогающий сравнивать устройства и принимать обоснованное решение о покупке. Исходный код и подробности проекта доступны на GitHub."
+      },
+      "features": [],
+      "icon": "assets/images/apps/choosing-gadgets/icon.webp",
+      "screenshots": [],
+      "platforms": [
+        "Web"
+      ],
+      "technologies": [],
+      "status": "archived",
+      "links": {
+        "source": "https://github.com/MaxGog/ChoosingGadgets"
+      },
+      "featured": false,
+      "order": 40,
+      "storeOrder": [],
+      "category": {
+        "en": "Gadget selection",
+        "ru": "Подбор гаджетов"
+      }
+    },
+    {
+      "id": "deal",
+      "name": {
+        "en": "Deal",
+        "ru": "Deal"
+      },
+      "summary": {
+        "en": "Deal — an application published on RuStore.",
+        "ru": "Deal — приложение, опубликованное в RuStore."
+      },
+      "description": {
+        "en": "Deal is available through RuStore. Visit its store page for the current description, screenshots and installation.",
+        "ru": "Deal доступно в RuStore. На странице приложения можно посмотреть актуальное описание, скриншоты и установить его."
+      },
+      "features": [],
+      "icon": "assets/images/apps/deal/icon.webp",
+      "screenshots": [],
+      "platforms": [
+        "Android"
+      ],
+      "technologies": [],
+      "status": "archived",
+      "links": {
+        "rustore": "https://www.rustore.ru/catalog/app/ru.maxgog.projectportal"
+      },
+      "featured": false,
+      "order": 50,
+      "storeOrder": [
+        "rustore"
+      ],
+      "category": {
+        "en": "Application",
+        "ru": "Приложение"
+      }
     }
   ]
 }

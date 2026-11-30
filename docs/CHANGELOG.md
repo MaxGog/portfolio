@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-30 — Unified project details and locale architecture
+
+- Unified application and game detail pages around shared hero, overview, facts, screenshot and action renderers.
+- Moved store brand marks into local SVG resources under `assets/icons/stores/`; store buttons now resolve assets through the site base path.
+- Added a BCP-47 locale registry and registry-driven language negotiation with regional/base-language and configured fallback resolution.
+- Extended validation to check every registered locale, shared detail renderers and required local store assets.
+- Removed the unused duplicate `js/catalog.js` implementation; `js/content-renderer.js` remains the single active catalogue/detail renderer.
+
 ## 2026-11-29 — CommandBar assets and artwork styling
 
 - Replaced inline/generated CommandBar SVG glyphs with the repository's existing SVG icon files in `assets/icons/`.

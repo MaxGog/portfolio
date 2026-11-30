@@ -1,65 +1,99 @@
-const STORAGE_KEY = "maxupshur-language";
+import { fetchJSON } from "./data.js";
 
-function getValue(object, path) {
-  return path.split(".").reduce((value, key) => value?.[key], object);
+const STORAGE_KEY = "maxupshur-language";
+const getValue = (object, path) => String(path || "").split(".").filter(Boolean)
+  .reduce((value, key) => value?.[key], object);
+
+function normalizeLocale(locale) {
+  try { return Intl.getCanonicalLocales(String(locale || "").replaceAll("_", "-"))[0] || ""; }
+  catch { return ""; }
+}
+
+function localeCandidates(locale) {
+  const canonical = normalizeLocale(locale);
+  if (!canonical) return [];
+  const parts = canonical.split("-");
+  return parts.map((_, index) => parts.slice(0, parts.length - index).join("-"));
 }
 
 export async function initLocalization(root) {
-  const supported = ["en", "ru"];
+  const registry = await fetchJSON(`${root}data/localization/locales.json`);
+  const supported = (registry.supportedLocales || [registry.defaultLocale || "en"])
+    .map(normalizeLocale).filter(Boolean);
+  const defaultLocale = normalizeLocale(registry.defaultLocale) || supported[0] || "en";
+  const supportedSet = new Set(supported);
+  const resolveSupported = (requested) => localeCandidates(requested).find((tag) => supportedSet.has(tag));
+
   let saved = null;
-  try { saved = localStorage.getItem(STORAGE_KEY); } catch { /* Storage can be disabled. */ }
-  const browserLanguage = navigator.language?.slice(0, 2);
-  let language = supported.includes(saved) ? saved : (supported.includes(browserLanguage) ? browserLanguage : "en");
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch { /* Storage may be unavailable. */ }
+  const browserPreferences = [
+    ...(navigator.languages || []),
+    navigator.language
+  ].filter(Boolean);
+  let language = resolveSupported(saved)
+    || browserPreferences.map(resolveSupported).find(Boolean)
+    || defaultLocale;
 
   async function loadDictionary(locale) {
-    const response = await fetch(`${root}data/localization/${locale}.json`);
-    if (!response.ok) throw new Error(`Could not load ${locale} translations`);
-    return response.json();
+    return fetchJSON(`${root}data/localization/${locale}.json`);
   }
 
   let dictionary;
-  try {
-    dictionary = await loadDictionary(language);
-  } catch (error) {
-    console.error(error);
-    language = "en";
-    dictionary = await loadDictionary("en");
+  try { dictionary = await loadDictionary(language); }
+  catch (error) {
+    console.error(`Could not load ${language}; falling back to ${defaultLocale}.`, error);
+    language = defaultLocale;
+    dictionary = await loadDictionary(defaultLocale);
   }
+
+  let fallbackLocales = (registry.fallbackLocales?.[language] || [])
+    .map(normalizeLocale).filter(Boolean);
 
   function applyTranslations() {
     document.documentElement.lang = language;
-    const title = getValue(dictionary, document.documentElement.dataset.titleKey || "");
+    const title = getValue(dictionary, document.documentElement.dataset.titleKey);
     if (typeof title === "string") document.title = title;
+
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const value = getValue(dictionary, element.dataset.i18n);
-      if (typeof value === "string") {
-        // Update only the element's own text node so nested icons/arrows survive.
-        const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
-        if (textNode) textNode.nodeValue = value;
-        else element.insertBefore(document.createTextNode(value), element.firstChild);
-      }
+      if (typeof value !== "string") return;
+      const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+      if (textNode) textNode.nodeValue = value;
+      else element.insertBefore(document.createTextNode(value), element.firstChild);
     });
-    for (const [attribute, selector] of [["placeholder", "data-i18n-placeholder"], ["aria-label", "data-i18n-aria-label"], ["title", "data-i18n-title"]]) {
+
+    for (const [attribute, selector] of [
+      ["placeholder", "data-i18n-placeholder"],
+      ["aria-label", "data-i18n-aria-label"],
+      ["title", "data-i18n-title"]
+    ]) {
       document.querySelectorAll(`[${selector}]`).forEach((element) => {
         const value = getValue(dictionary, element.getAttribute(selector));
         if (typeof value === "string") element.setAttribute(attribute, value);
       });
     }
+
     document.querySelectorAll("[data-language]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      button.setAttribute("aria-pressed", String(normalizeLocale(button.dataset.language) === language));
     });
-    document.dispatchEvent(new CustomEvent("languagechange", { detail: { language, dictionary } }));
+    document.dispatchEvent(new CustomEvent("languagechange", {
+      detail: { language, dictionary, fallbackLocales }
+    }));
   }
 
-  async function setLanguage(nextLanguage) {
-    if (!supported.includes(nextLanguage) || nextLanguage === language) return;
+  async function setLanguage(requestedLocale) {
+    const nextLocale = resolveSupported(requestedLocale);
+    if (!nextLocale || nextLocale === language) return;
     try {
-      dictionary = await loadDictionary(nextLanguage);
-      language = nextLanguage;
-      try { localStorage.setItem(STORAGE_KEY, language); } catch { /* Language remains active for this session. */ }
+      const nextDictionary = await loadDictionary(nextLocale);
+      language = nextLocale;
+      dictionary = nextDictionary;
+      fallbackLocales = (registry.fallbackLocales?.[language] || [])
+        .map(normalizeLocale).filter(Boolean);
+      try { localStorage.setItem(STORAGE_KEY, language); } catch { /* Keep selection for this session. */ }
       applyTranslations();
     } catch (error) {
-      console.error("Language switch failed:", error);
+      console.error(`Could not switch language to ${nextLocale}.`, error);
     }
   }
 
@@ -68,5 +102,11 @@ export async function initLocalization(root) {
   });
 
   applyTranslations();
-  return { get language() { return language; }, get dictionary() { return dictionary; }, refresh: applyTranslations };
+  return {
+    get language() { return language; },
+    get dictionary() { return dictionary; },
+    get fallbackLocales() { return fallbackLocales; },
+    get supportedLocales() { return [...supported]; },
+    refresh: applyTranslations
+  };
 }

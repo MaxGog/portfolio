@@ -1,0 +1,13 @@
+{
+  "defaultLocale": "en",
+  "supportedLocales": [
+    "en",
+    "ru"
+  ],
+  "fallbackLocales": {
+    "ru": [
+      "en"
+    ],
+    "en": []
+  }
+}
