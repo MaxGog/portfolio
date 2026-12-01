@@ -10,10 +10,12 @@ npm run check
 
 The dependency-free validator checks:
 
-- JSON syntax for every data file;
+- JSON syntax, unique item IDs, required fields and allowed project types/statuses;
+- external URL format and referenced local media paths;
+- locale dictionary structure and HTML translation-key references;
 - document structure and local `src`/`href` references in full HTML documents;
 - JavaScript syntax with the installed Node.js runtime;
-- presence of the SPA router, shared shell components and architecture documentation.
+- presence of shared application components and the expected SPA CommandBar/catalogue integration.
 
 ## Manual browser smoke test
 

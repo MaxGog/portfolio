@@ -21,20 +21,22 @@ async function walk(directory) {
 
 const files = await walk(root);
 const jsonFiles = files.filter((file) => extname(file) === '.json');
+const parsedJson = new Map();
 for (const file of jsonFiles) {
-  try { JSON.parse(await readFile(file, 'utf8')); }
+  try { parsedJson.set(file, JSON.parse(await readFile(file, 'utf8'))); }
   catch (error) { fail(`Invalid JSON ${relative(root, file)}: ${error.message}`); }
 }
 if (!errors.length) ok(`Parsed ${jsonFiles.length} JSON files`);
 
 // Validate every locale declared in the extensible locale registry.
-const localeRegistry = JSON.parse(await readFile(join(root, 'data/localization/locales.json'), 'utf8'));
-const supportedLocales = localeRegistry.supportedLocales || [];
+const localeRegistry = parsedJson.get(join(root, 'data/localization/locales.json')) || {};
+const supportedLocales = Array.isArray(localeRegistry.supportedLocales) ? localeRegistry.supportedLocales : [];
 const dictionaries = {};
 for (const locale of supportedLocales) {
   const localeFile = `data/localization/${locale}.json`;
-  try { dictionaries[locale] = JSON.parse(await readFile(join(root, localeFile), 'utf8')); }
-  catch (error) { fail(`Could not load locale dictionary ${localeFile}: ${error.message}`); }
+  const dictionary = parsedJson.get(join(root, localeFile));
+  if (dictionary) dictionaries[locale] = dictionary;
+  else fail(`Could not load locale dictionary ${localeFile}`);
 }
 function flattenKeys(value, prefix = '') {
   return Object.entries(value).flatMap(([key, child]) => {
@@ -65,7 +67,10 @@ if (referenceLocale) {
   if (!errors.length) ok(`Checked ${supportedLocales.length} locale dictionaries and translation references in ${translationFiles.length} HTML fragments/documents`);
 }
 
-const assetKeys = new Set(['image', 'icon', 'cover', 'coverImage', 'screenshots', 'images']);
+const assetKeys = new Set([
+  'image', 'icon', 'cover', 'coverImage', 'screenshots', 'images',
+  'avatar', 'referenceImage', 'portraitImage'
+]);
 function collectAssets(value, key = '') {
   const found = [];
   if (Array.isArray(value)) {
@@ -78,7 +83,8 @@ function collectAssets(value, key = '') {
   return found;
 }
 for (const file of jsonFiles) {
-  const parsed = JSON.parse(await readFile(file, 'utf8'));
+  const parsed = parsedJson.get(file);
+  if (!parsed) continue;
   for (const asset of collectAssets(parsed)) {
     if (!/^(?:\.\/)?assets\//.test(asset)) continue;
     try { await access(join(root, asset.replace(/^\.\//, ''))); }
@@ -86,6 +92,89 @@ for (const file of jsonFiles) {
   }
 }
 if (!errors.length) ok('Checked local image and media paths referenced by JSON data');
+
+function validText(value, allowEmpty = false) {
+  if (typeof value === 'string') return allowEmpty || Boolean(value.trim());
+  return Boolean(value && typeof value === 'object' && !Array.isArray(value)
+    && Object.values(value).some((text) => typeof text === 'string' && (allowEmpty || text.trim())));
+}
+
+function validateCollection(fileName, validateItem) {
+  const file = join(root, `data/${fileName}.json`);
+  const collection = parsedJson.get(file);
+  if (!collection || !Array.isArray(collection.items)) {
+    fail(`data/${fileName}.json must contain an items array`);
+    return;
+  }
+  const ids = new Set();
+  collection.items.forEach((item, index) => {
+    const label = `data/${fileName}.json items[${index}]`;
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      fail(`${label} must be an object`);
+      return;
+    }
+    if (typeof item.id !== 'string' || !/^[\p{Ll}\p{N}]+(?:-[\p{Ll}\p{N}]+)*$/u.test(item.id)) {
+      fail(`${label} must have a lowercase kebab-case id`);
+    } else if (ids.has(item.id)) {
+      fail(`Duplicate id "${item.id}" in data/${fileName}.json`);
+    } else {
+      ids.add(item.id);
+    }
+    validateItem(item, label);
+  });
+}
+
+const projectTypes = new Set(['mobile-app', 'game', 'utility']);
+const projectStatuses = new Set(['in-development', 'released', 'archived', 'prototype']);
+validateCollection('projects', (item, label) => {
+  if (!projectTypes.has(item.type)) fail(`${label} has unsupported project type: ${item.type}`);
+  if (!projectStatuses.has(item.status)) fail(`${label} has unsupported project status: ${item.status}`);
+  if (!validText(item.name) || !validText(item.summary)) {
+    fail(`${label} must have non-empty name and summary content`);
+  }
+});
+validateCollection('artworks', (item, label) => {
+  if (typeof item.title !== 'string' || typeof item.image !== 'string' || !item.image) {
+    fail(`${label} must have a title and image path`);
+  }
+});
+validateCollection('socials', (item, label) => {
+  if (!validText(item.name) || typeof item.url !== 'string' || !item.url) {
+    fail(`${label} must have a name and URL`);
+  }
+});
+validateCollection('collaborations', (item, label) => {
+  if (!validText(item.name) || !Array.isArray(item.collaborations)) {
+    fail(`${label} must have a name and collaborations array`);
+  }
+});
+
+function validateUrls(value, label, insideLinks = false) {
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => validateUrls(item, `${label}[${index}]`, insideLinks));
+  } else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      const isLinkMetadata = key === 'label' || key === 'platform';
+      validateUrls(child, `${label}.${key}`, key === 'links' || (insideLinks && !isLinkMetadata));
+    }
+  } else if (typeof value === 'string' && value.trim()
+    && (insideLinks || ['url', 'contactUrl', 'hipolinkUrl'].includes(label.split('.').at(-1)))) {
+    try {
+      const url = new URL(value);
+      const field = label.split('.').at(-1);
+      if (!['http:', 'https:'].includes(url.protocol) && !(field === 'contactUrl' && url.protocol === 'mailto:')) {
+        throw new Error('unsupported protocol');
+      }
+    } catch {
+      fail(`Invalid external URL "${value}" at ${label}`);
+    }
+  }
+}
+for (const file of jsonFiles) {
+  const parsed = parsedJson.get(file);
+  if (parsed) validateUrls(parsed, relative(root, file));
+}
+if (!errors.length) ok('Checked content collections, IDs, project types/statuses and external URLs');
 
 const htmlFiles = files.filter((file) => extname(file) === '.html' && !relative(root, file).startsWith('components/'));
 for (const file of htmlFiles) {
@@ -159,7 +248,7 @@ if (!detailRenderer.includes('renderProjectHero') || !detailRenderer.includes('r
 }
 
 
-for (const required of ['js/router.js', 'js/app.js', 'js/data.js', 'js/ui-components.js', 'data/localization/locales.json', 'js/content-renderer.js', 'components/header.html', 'components/navigation.html', 'components/footer.html', 'docs/ARCHITECTURE.md']) {
+for (const required of ['js/router.js', 'js/app.js', 'js/data.js', 'js/ui-components.js', 'data/localization/locales.json', 'js/content-renderer.js', 'components/header.html', 'components/navigation.html', 'components/footer.html', 'docs/ARCHITECTURE.md', '.github/workflows/pages.yml']) {
   try { await access(join(root, required)); }
   catch { fail(`Required architecture file missing: ${required}`); }
 }

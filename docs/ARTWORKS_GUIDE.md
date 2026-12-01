@@ -8,15 +8,14 @@ The Artworks page is split into three tabs:
 
 ## Add an artwork
 
-1. Copy the image into `assets/images/artworks/`.
+1. Copy the image into `assets/artworks/`.
 2. Open `data/artworks.json`.
-3. Find one of the ten starter entries and set its `title`, `image`, optional `description` and optional `url`.
-4. Set `enabled` to `true`.
+3. Add an item with a unique lowercase ID, `title`, `image`, optional `description` and `links` array.
 
-The gallery displays six items at once and rotates through the enabled entries. Change `rotationInterval` to adjust the rotation delay in milliseconds. Use `visibleTiles` to choose five or six visible tiles.
+The images remain on this site, while each `links` entry points to the original post on its gallery platform. The current artwork records use plain text titles and descriptions.
 
 ## Update commissions
 
-Open `data/commissions.json` and update `coverImage`, `intro`, `services`, `extras` or `notes`. The cover image path is relative to the repository root, just like artwork image paths. Prices and options are not calculated by the website; keep them synchronized with the live Hipolink pages.
+Open `data/commissions.json` and update `coverImage`, `services`, `softwareServices` or `notes`. The cover image path is relative to the repository root, just like artwork image paths. Prices and options are not calculated by the website; keep them synchronized with the live Hipolink pages.
 
-All user-facing descriptions support both `en` and `ru`. The platform links are intentionally kept in HTML so the first tab's destinations remain explicit and easy to audit.
+Fields stored as localized objects should include both `en` and `ru`. Artwork titles and descriptions are currently plain strings. The platform links are intentionally kept in HTML so the first tab's destinations remain explicit and easy to audit.

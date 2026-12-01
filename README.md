@@ -28,7 +28,7 @@ The About content is part of the home page; there is no separate `about.html` ro
 - JSON-driven application, game, social and live-tile content.
 - Shared HTML fragments for the header, Navigation View and footer.
 - English and Russian localization.
-- GitHub Pages project-site hosting.
+- GitHub Pages project-site hosting through GitHub Actions.
 
 ## Repository structure
 
@@ -74,7 +74,9 @@ The About content is part of the home page; there is no separate `about.html` ro
 │   ├── photos.json
 │   └── localization/
 ├── docs/                    # Architecture, design, content and setup guides
-├── .github/ISSUE_TEMPLATE/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/pages.yml   # Validate and deploy to GitHub Pages
 ├── .nojekyll
 ├── .editorconfig
 ├── .gitattributes
@@ -97,7 +99,7 @@ Open <http://localhost:8000/>.
 
 - **Applications and games:** edit `data/projects.json`; the shared `pages/projects.html` catalogue filters project types. Put icons and screenshots under `assets/images/apps/<project-id>/` or `assets/images/games/<project-id>/`.
 - **Social links:** edit `data/socials.json`.
-- **Home and fursona photo tiles:** the home page reads `data/photos.json`; the fursona page reads the photo collection in `data/fursona.json`. Both use `js/live-tile.js` for the shared tile behavior.
+- **Home and fursona photo tiles:** both pages read their image collection from `data/photos.json`; fursona copy and portrait/reference images live in `data/fursona.json`. Both use `js/live-tile.js` for shared tile behavior.
 - **Fursona:** edit `data/fursona.json` for the character name, description, portrait and reference-sheet image.
 - **Orders:** edit `data/commissions.json` for art commission details and the `softwareServices` array for website and mobile-app services.
 - **Collaborations:** edit `data/collaborations.json`; each person can have an `avatar` path and one or more collaboration entries with platform links.
@@ -118,6 +120,7 @@ See [`docs/CONTENT_MODEL.md`](docs/CONTENT_MODEL.md) for the JSON contracts and 
 - [GitHub repository and Pages setup](docs/GITHUB_SETUP.md)
 - [AI project context](docs/AI_CONTEXT.md)
 - [Contributing](CONTRIBUTING.md)
+- [License](LICENSE)
 
 ## License and content rights
 
@@ -135,4 +138,4 @@ Requires Node.js 18 or newer (no npm dependencies):
 npm run check
 ```
 
-This validates JSON data, local HTML asset references and JavaScript syntax.
+This validates JSON data contracts and local asset references, localization keys, HTML references, JavaScript syntax and key SPA component assumptions. GitHub Actions runs this check before deploying to Pages.

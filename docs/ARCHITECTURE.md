@@ -77,8 +77,8 @@ optional data (for example, application features and technologies), not a separa
 template. Store marks are static SVG resources under `assets/icons/stores/` and are referenced
 through the site's base-path helper, so they work on nested GitHub Pages routes.
 
-The legacy `js/catalog.js` duplicated catalogue rendering and was not imported by the application.
-The active implementation is `js/content-renderer.js`.
+Catalogue filtering, social-link rendering and project-detail composition have a single owner:
+`js/content-renderer.js`. Reusable project markup is kept in `js/ui-components.js`.
 
 ## Locale and content model
 
