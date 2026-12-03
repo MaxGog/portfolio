@@ -22,7 +22,7 @@
   .section-note { margin-top: 8px; }
   .feature-grid, .external-gallery-grid, .catalog-grid, .social-grid { grid-template-columns: 1fr; }
    .live-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(112px, 30vw, 156px); }
-  .live-tile-large { grid-column: span 2; grid-row: span 2; }
+  .live-tile-large { grid-column: span 2; grid-row: span 1; }
   .live-tile-wide { grid-column: span 2; grid-row: span 1; }
   .live-tile-square { grid-column: span 1; grid-row: span 1; }
   .feature-tile { min-height: 160px; }

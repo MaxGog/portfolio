@@ -8,6 +8,8 @@ export function initImageViewer() {
   const details = dialog.querySelector(".image-viewer-details");
   const detailTitle = dialog.querySelector(".image-viewer-title");
   const detailDescription = dialog.querySelector(".image-viewer-description");
+  const detailKicker = dialog.querySelector(".image-viewer-details > .eyebrow");
+  const detailLinksSection = dialog.querySelector(".image-viewer-links");
   const detailLinks = dialog.querySelector(".image-viewer-links ul");
   const close = () => dialog.close();
 
@@ -42,10 +44,19 @@ export function initImageViewer() {
       const source = artwork.querySelector(".artwork-tile-image");
       if (!source) return;
       event.preventDefault();
+      const authorOnly = artwork.hasAttribute("data-artwork-author-only");
+      const author = artwork.dataset.artworkAuthor || "";
       image.src = source.currentSrc || source.src;
-      image.alt = artwork.dataset.artworkTitle || "Artwork";
-      detailTitle.textContent = artwork.dataset.artworkTitle || "";
-      detailDescription.textContent = artwork.dataset.artworkDescription || "";
+      image.alt = authorOnly && author
+        ? `Artwork by ${author}`
+        : artwork.dataset.artworkTitle || "Artwork";
+      detailKicker.textContent = authorOnly
+        ? (document.documentElement.lang === "ru" ? "АВТОР ИЛЛЮСТРАЦИИ" : "ARTIST")
+        : "ARTWORK";
+      detailTitle.textContent = authorOnly ? author : artwork.dataset.artworkTitle || "";
+      detailDescription.textContent = authorOnly ? "" : artwork.dataset.artworkDescription || "";
+      detailDescription.hidden = authorOnly;
+      detailLinksSection.hidden = authorOnly;
       let links = [];
       try { links = JSON.parse(artwork.dataset.artworkLinks || "[]"); } catch { links = []; }
       detailLinks.replaceChildren();
@@ -61,8 +72,8 @@ export function initImageViewer() {
         li.append(a);
         detailLinks.append(li);
       });
-      details.hidden = false;
-      dialog.classList.add("has-artwork-details");
+      details.hidden = authorOnly && !author;
+      dialog.classList.toggle("has-artwork-details", !details.hidden);
       if (!dialog.open) dialog.showModal();
       return;
     }
@@ -101,6 +112,9 @@ export function initImageViewer() {
     details.hidden = true;
     detailTitle.textContent = "";
     detailDescription.textContent = "";
+    detailKicker.textContent = "ARTWORK";
+    detailDescription.hidden = false;
+    detailLinksSection.hidden = false;
     detailLinks.replaceChildren();
   });
 }

@@ -138,6 +138,14 @@ validateCollection('artworks', (item, label) => {
     fail(`${label} must have a title and image path`);
   }
 });
+validateCollection('fursona-artworks', (item, label) => {
+  if (typeof item.image !== 'string' || !item.image) {
+    fail(`${label} must have an image path`);
+  }
+  if (typeof item.author !== 'string' || !item.author.trim()) {
+    fail(`${label} must have an author`);
+  }
+});
 validateCollection('socials', (item, label) => {
   if (!validText(item.name) || typeof item.url !== 'string' || !item.url) {
     fail(`${label} must have a name and URL`);
@@ -218,10 +226,14 @@ if (!commandBarSource.includes('projects: \"apps.svg\"') || !commandBarSource.in
   fail('CommandBar local icon paths or catalogue search integration are incomplete');
 }
 const artworkStylesheet = 'css/artworks.css';
+const viewerStylesheet = 'css/media-viewer.css';
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   if (!html.includes(artworkStylesheet)) {
     fail(`SPA entry point does not load shared artwork styles: ${relative(root, file)}`);
+  }
+  if (!html.includes(viewerStylesheet)) {
+    fail(`SPA entry point does not load shared media viewer styles: ${relative(root, file)}`);
   }
 }
 const catalogSource = await readFile(join(root, 'js/content-renderer.js'), 'utf8');

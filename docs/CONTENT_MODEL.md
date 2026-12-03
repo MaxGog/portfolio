@@ -235,7 +235,25 @@ Stores the character page copy and image references. Text values use `en` and `r
 }
 ```
 
-The fursuit photo gallery reuses `data/photos.json`, so the homepage and fursona page share the same image collection. `data/fursona.json` holds the character copy and image references only.
+The fursuit photo gallery reuses `data/photos.json`, so the homepage and fursona page share the same image collection. `data/fursona.json` holds the character copy and image references only. The fursona artwork gallery is separate from the main Illustrations gallery: add image files to `assets/artworks/fursona/` and add an object for each one to `data/fursona-artworks.json`. Each object requires a unique `id` and an `image` path; unlike the fursuit photo list above, `items` is not a list of path strings. Title, description, size and links are optional.
+
+```json
+{
+  "items": [
+    {
+      "id": "fursona-art-01",
+      "author": "Artist name",
+      "title": "Artwork title",
+      "description": "Optional description.",
+      "image": "assets/artworks/fursona/artwork-01.webp",
+      "size": "square",
+      "links": []
+    }
+  ]
+}
+```
+
+`author` is required. In this gallery, opening an image shows the author name instead of publication links.
 
 ## 12. Orders and software services: `data/commissions.json`
 

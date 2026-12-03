@@ -313,7 +313,7 @@
   transition: transform 900ms cubic-bezier(.2, .75, .25, 1);
   will-change: transform;
 }
-.live-tile-flipper.is-flipped { transform: rotateX(180deg); }
+.live-tile-flipper.is-flipped { transform: rotateY(180deg); }
 .live-tile-face {
   position: absolute;
   inset: 0;
@@ -325,7 +325,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.live-tile-face-back { transform: rotateX(180deg); }
+.live-tile-face-back { transform: rotateY(180deg); }
 .live-tile-face img {
   position: absolute;
   inset: 0;

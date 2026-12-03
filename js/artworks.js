@@ -5,20 +5,25 @@ function currentLanguage() {
   return document.documentElement.lang === "ru" ? "ru" : "en";
 }
 
-export function renderArtworkTile(item, root, language) {
+export function renderArtworkTile(item, root, language, { authorOnly = false, size: sizeOverride } = {}) {
   // Artwork titles and descriptions are intentionally language-independent.
   const title = typeof item.title === "string" ? item.title : "";
   const description = typeof item.description === "string" ? item.description : "";
+  const author = typeof item.author === "string" ? item.author : "";
   const image = item.image ? assetUrl(root, item.image) : "";
-  const size = ["large", "wide", "tall", "square"].includes(item.size) ? item.size : "square";
+  const size = ["large", "wide", "tall", "square"].includes(sizeOverride)
+    ? sizeOverride
+    : ["large", "wide", "tall", "square"].includes(item.size) ? item.size : "square";
   const links = Array.isArray(item.links) ? item.links : [];
-  const viewerAttributes = `data-artwork-viewer data-artwork-title="${escapeHTML(title)}" data-artwork-description="${escapeHTML(description)}" data-artwork-links="${escapeHTML(JSON.stringify(links))}"`;
-  const content = `${image ? `<img class="artwork-tile-image" src="${escapeHTML(image)}" alt="${escapeHTML(title || "Artwork")}" loading="lazy">` : ""}
+  const imageAlt = title || (authorOnly && author ? `Artwork by ${author}` : "Artwork");
+  const viewerAttributes = `data-artwork-viewer data-artwork-title="${escapeHTML(title)}" data-artwork-description="${escapeHTML(description)}" data-artwork-links="${escapeHTML(JSON.stringify(links))}"${authorOnly ? ` data-artwork-author-only data-artwork-author="${escapeHTML(author)}"` : ""}`;
+  const content = `${image ? `<img class="artwork-tile-image" src="${escapeHTML(image)}" alt="${escapeHTML(imageAlt)}" loading="lazy">` : ""}
     <span class="artwork-tile-shade"></span>
     ${title || description ? `<span class="artwork-tile-copy">${title ? `<strong>${escapeHTML(title)}</strong>` : ""}${description ? `<small>${escapeHTML(description)}</small>` : ""}</span>` : ""}
     <span class="artwork-tile-open" aria-hidden="true">↗</span>`;
   // The whole tile opens the detailed viewer; publication links live in its side panel.
-  return `<button class="artwork-live-tile tile-${size}" type="button" data-artwork-id="${escapeHTML(item.id)}" ${viewerAttributes}>${content}</button>`;
+  const classes = `artwork-live-tile tile-${size}${authorOnly ? " fursona-artwork-tile" : ""}`;
+  return `<button class="${classes}" type="button" data-artwork-id="${escapeHTML(item.id)}" ${viewerAttributes}>${content}</button>`;
 }
 
 function renderCommissions(data, root, language) {
@@ -68,13 +73,26 @@ export async function initArtworkPage(root, { signal } = {}) {
     const language = currentLanguage();
     visibleItems = (artworkData.items || [])
       .filter((item) => item.image);
-    const count = Math.max(1, Math.min(6, Number(artworkData.visibleTiles) || 6));
     if (!visibleItems.length) {
+      grid.removeAttribute("data-tile-count");
       grid.innerHTML = "";
       return;
     }
+    const requestedCount = Math.floor(Number(artworkData.visibleTiles) || 6);
+    const count = Math.min(6, Math.max(1, requestedCount), visibleItems.length);
+    const tileSizes = {
+      1: ["large"],
+      2: ["large", "large"],
+      3: ["large", "tall", "tall"],
+      4: ["wide", "wide", "wide", "wide"],
+      5: ["large", "square", "square", "square", "square"],
+      6: ["large", "large", "square", "square", "square", "square"]
+    }[count];
     const selected = visibleItems.slice(0, count);
-    grid.innerHTML = selected.map((item) => renderArtworkTile(item, root, language)).join("");
+    grid.dataset.tileCount = String(count);
+    grid.innerHTML = selected.map((item, index) =>
+      renderArtworkTile(item, root, language, { size: tileSizes[index] })
+    ).join("");
   };
 
   const rotateOneTile = () => {
@@ -87,7 +105,11 @@ export async function initArtworkPage(root, { signal } = {}) {
     if (!next) return;
     const old = tiles[tileIndex];
     const replacement = document.createElement("div");
-    replacement.innerHTML = renderArtworkTile(next, root, currentLanguage());
+    const size = ["large", "wide", "tall", "square"]
+      .find((tileSize) => old.classList.contains(`tile-${tileSize}`)) || "square";
+    replacement.innerHTML = renderArtworkTile(next, root, currentLanguage(), {
+      size
+    });
     const node = replacement.firstElementChild;
     node.classList.add("is-refreshing");
     old.replaceWith(node);
