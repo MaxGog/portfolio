@@ -98,10 +98,10 @@ function initArtworkPivot(container, signal) {
 function initProjectPivot(container, signal) {
   const catalog = document.querySelector('[data-catalog="projects"]');
   let selectedValue = "all";
-  const labels = { en: { all: "All projects", "mobile-app": "Mobile apps", utility: "Utilities", game: "Games" }, ru: { all: "Все проекты", "mobile-app": "Мобильные приложения", utility: "Утилиты", game: "Игры" } };
+  const labels = { en: { all: "All projects", "mobile-app": "Mobile apps", utility: "Utilities", university: "University projects", game: "Games" }, ru: { all: "Все проекты", "mobile-app": "Мобильные приложения", utility: "Утилиты", university: "Учебные проекты", game: "Игры" } };
   const render = () => {
     const t = labels[language()];
-    container.replaceChildren(...["all", "mobile-app", "utility", "game"].map((type) => createTab(t[type], type, selectedValue === type)));
+    container.replaceChildren(...["all", "mobile-app", "utility", "university", "game"].map((type) => createTab(t[type], type, selectedValue === type)));
   };
   const apply = (value) => {
     selectedValue = value;

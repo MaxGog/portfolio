@@ -124,7 +124,7 @@ function validateCollection(fileName, validateItem) {
   });
 }
 
-const projectTypes = new Set(['mobile-app', 'game', 'utility']);
+const projectTypes = new Set(['mobile-app', 'game', 'utility', 'university']);
 const projectStatuses = new Set(['in-development', 'released', 'archived', 'prototype']);
 validateCollection('projects', (item, label) => {
   if (!projectTypes.has(item.type)) fail(`${label} has unsupported project type: ${item.type}`);

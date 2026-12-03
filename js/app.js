@@ -49,6 +49,17 @@ try {
   initNavigation();
   initCommandBar(root);
   initImageViewer();
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const trigger = target?.closest("[data-character-easter-egg]");
+    if (!trigger) return;
+    const sprite = document.getElementById(trigger.getAttribute("aria-controls"));
+    if (!sprite) return;
+    const expanded = trigger.getAttribute("aria-expanded") === "true";
+    trigger.setAttribute("aria-expanded", String(!expanded));
+    sprite.classList.toggle("is-visible", !expanded);
+    sprite.setAttribute("aria-hidden", String(expanded));
+  });
   localization = await initLocalization(root);
 
   const router = createRouter({ root, onRoute: renderPage });

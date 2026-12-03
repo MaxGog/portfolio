@@ -70,6 +70,9 @@ export function renderStoreAction(key, url, dictionary, root, { compact = false 
     ? `<img src="${escapeHTML(assetUrl(root, `assets/icons/stores/${asset}.svg`))}" alt="" loading="lazy">`
     : `<span class="store-button-generic" aria-hidden="true">↗</span>`;
   const safeUrl = escapeHTML(url);
+  if (!asset) {
+    return `<a class="button button-secondary" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} <span aria-hidden="true">↗</span></a>`;
+  }
   if (compact) {
     return `<a class="button button-secondary" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${mark}${escapeHTML(label)} ↗</a>`;
   }

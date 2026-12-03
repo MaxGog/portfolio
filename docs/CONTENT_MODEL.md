@@ -8,12 +8,12 @@ This document describes the JSON structures currently used by the website. Catal
 - Use valid JSON (double quotes, no comments, no trailing commas).
 - Use relative asset paths, not machine-specific filesystem paths.
 - Do not put HTML markup inside descriptions.
-- Keep descriptions concise; detail pages can show longer localized text. Project records share one `items` array in `data/projects.json` and are distinguished by `type`: `mobile-app`, `game` or `utility`. Application/utility records commonly use `icon`, `category`, `technologies` and `storeOrder`; game records use `cover`, `genre` and `engine`. The shared catalogue and detail templates render the relevant fields based on project type.
+- Keep descriptions concise; detail pages can show longer localized text. Project records share one `items` array in `data/projects.json` and are distinguished by `type`: `mobile-app`, `game`, `utility` or `university`. Application/utility records commonly use `icon`, `category`, `technologies` and `storeOrder`; game records use `cover`, `genre` and `engine`; university records can use `platforms` and `technologies` with a GitHub `source` link. The shared catalogue and detail templates render the relevant fields based on project type.
 - A missing optional link should be omitted or set to an empty string consistently. External links must use `https://` or `http://`; software-service `contactUrl` may use `mailto:`.
 
 ## 2. Applications and utilities: `data/projects.json`
 
-The file contains all application, game and utility records. The following is a representative application/utility shape (optional fields vary by project):
+The file contains application, game, utility and university records. The following is a representative application/utility shape (optional fields vary by project):
 
 ```json
 {

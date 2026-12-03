@@ -87,6 +87,40 @@
       "relationship": "friend"
     },
     {
+      "id": "zix",
+      "name": "Zix",
+      "avatar": "assets/photos/avatars/zix.webp",
+      "type": {
+        "ru": "Совместное видео",
+        "en": "Collaborative video"
+      },
+      "collaborations": [
+        {
+          "title": "Пародия на Phasmophobia",
+          "date": "2026-10-04",
+          "links": [
+            {
+              "platform": "TikTok",
+              "url": "https://vt.tiktok.com/ZSbHPQUur"
+            },
+            {
+              "platform": "YouTube",
+              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
+            },
+            {
+              "platform": "Instagram",
+              "url": "https://instagram.com/reel/DeD0lCctlyc"
+            },
+            {
+              "platform": "VK",
+              "url": "https://vk.ru/clip-209012487_456239308"
+            }
+          ]
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
       "id": "makoto",
       "name": "Makoto",
       "avatar": "assets/photos/avatars/makoto.webp",
@@ -204,40 +238,6 @@
             {
               "platform": "YouTube",
               "url": "https://youtube.com/shorts/2--_rpZfEOk"
-            }
-          ]
-        }
-      ],
-      "relationship": "friend"
-    },
-    {
-      "id": "zix",
-      "name": "Zix",
-      "avatar": "assets/photos/avatars/zix.webp",
-      "type": {
-        "ru": "Совместное видео",
-        "en": "Collaborative video"
-      },
-      "collaborations": [
-        {
-          "title": "Пародия на Phasmophobia",
-          "date": "2026-10-04",
-          "links": [
-            {
-              "platform": "TikTok",
-              "url": "https://vt.tiktok.com/ZSbHPQUur"
-            },
-            {
-              "platform": "YouTube",
-              "url": "https://youtube.com/shorts/yPz0Lmt02qI"
-            },
-            {
-              "platform": "Instagram",
-              "url": "https://instagram.com/reel/DeD0lCctlyc"
-            },
-            {
-              "platform": "VK",
-              "url": "https://vk.ru/clip-209012487_456239308"
             }
           ]
         }
