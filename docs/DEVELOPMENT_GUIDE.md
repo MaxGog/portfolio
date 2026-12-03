@@ -108,7 +108,7 @@ Shared fragments are fetched at runtime, so run the site through a local HTTP se
 import { createLiveTile } from "./live-tile.js";
 
 const tile = createLiveTile({
-  images: ["assets/photos/photo-01.png", "assets/photos/photo-02.png"],
+  images: ["assets/photos/photo-01.webp", "assets/photos/photo-02.webp"],
   alt: "Two illustrations from the gallery",
   size: "square", // "large", "wide" or "square"
   interval: 6500,  // milliseconds between flips
@@ -133,7 +133,7 @@ The component pauses while hovered or focused, stops its timer when the document
 
 Pass the current page `AbortSignal` to `createLiveTile()` when creating tiles inside a page lifecycle. This ensures timers and document-level listeners are removed when navigating away.
 
-The home page uses `js/photos.js` to load image paths from `data/photos.json` and create four instances of this component. Add or remove image paths there; paths are relative to the repository root, for example `assets/photos/photo-01.png`. An optional `interval` value in the JSON controls the home-page flip interval.
+The home page uses `js/photos.js` to load image paths from `data/photos.json` and create four instances of this component. Add or remove image paths there; paths are relative to the repository root, for example `assets/photos/photo-01.webp`. An optional `interval` value in the JSON controls the home-page flip interval.
 
 ## Lightweight pre-commit checks
 
@@ -154,4 +154,4 @@ git diff --stat
 git diff
 ```
 
-Then serve the site locally with `python3 -m http.server 8000` and check all routes, shared fragments, catalogue detail links, language switching, live tiles and browser-console errors. GitHub Pages deployment is automatic after pushing to the configured `main` branch.
+Then serve the site locally with `python3 -m http.server 8000` and check all routes, shared fragments, catalogue detail links, language switching, live tiles and browser-console errors. The GitHub Actions Pages workflow runs `npm run check` before publishing pushes to `main`.

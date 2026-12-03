@@ -1,16 +1,19 @@
 import { assetUrl, escapeHTML, localized } from "./components.js";
 import { fetchJSON } from "./data.js";
 import { createLiveTile } from "./live-tile.js";
+import { renderArtworkTile } from "./artworks.js";
 
 const currentLanguage = () => document.documentElement.lang === "ru" ? "ru" : "en";
 
 export async function initFursonaPage(root = "./", { signal } = {}) {
   const grid = document.querySelector("[data-fursona-tiles]");
-  if (!grid) return;
+  const artworkGrid = document.querySelector("[data-fursona-artwork-tiles]");
+  if (!grid && !artworkGrid) return;
   try {
-    const [fursona, liveTiles] = await Promise.all([
+    const [fursona, liveTiles, artworkData] = await Promise.all([
       fetchJSON(`${root}data/fursona.json`, { signal }),
-      fetchJSON(`${root}data/photos.json`, { signal })
+      grid ? fetchJSON(`${root}data/photos.json`, { signal }) : Promise.resolve({ images: [] }),
+      artworkGrid ? fetchJSON(`${root}data/fursona-artworks.json`, { signal }) : Promise.resolve({ items: [] })
     ]);
     if (signal?.aborted) return;
     const renderCopy = () => {
@@ -32,18 +35,21 @@ export async function initFursonaPage(root = "./", { signal } = {}) {
     };
     const images = [...new Set((liveTiles.images || []).filter((item) => typeof item === "string" && item.trim()))];
     const renderTiles = () => {
+      if (!grid) return;
       const language = currentLanguage();
       const alt = language === "ru" ? "Фотография фурсьюта Макса Апшера" : "Photo of Max Upsher's fursuit";
       if (!images.length) {
         grid.innerHTML = `<p class="empty-state">${language === "ru" ? "Фотографии пока не добавлены." : "No photos have been added yet."}</p>`;
         return;
       }
-      const tiles = images.map((path, index) => {
+      const sizes = ["large", "large", "square", "square", "square", "square"];
+      const tiles = sizes.map((size, index) => {
+        const path = images[index % images.length];
         const next = images[(index + 1) % images.length];
         return createLiveTile({
           images: [assetUrl(root, path), assetUrl(root, next)],
           alt: `${alt} ${index + 1}`,
-          size: index === 0 ? "large" : (index === 1 ? "wide" : "square"),
+          size,
           interval: liveTiles.interval || 6500,
           root: "",
           signal
@@ -51,14 +57,41 @@ export async function initFursonaPage(root = "./", { signal } = {}) {
       });
       grid.replaceChildren(...tiles);
     };
+    const renderArtworkTiles = () => {
+      if (!artworkGrid) return;
+      const items = (artworkData.items || []).filter((item) => item.image);
+      if (!items.length) {
+        artworkGrid.innerHTML = `<p class="empty-state">${currentLanguage() === "ru" ? "Арты для этой галереи ещё не добавлены." : "No artwork has been added to this gallery yet."}</p>`;
+        return;
+      }
+      artworkGrid.classList.add("fursona-artwork-grid");
+      artworkGrid.innerHTML = items.map((item) => renderArtworkTile(item, root, currentLanguage(), { authorOnly: true })).join("");
+      artworkGrid.querySelectorAll(".fursona-artwork-tile").forEach((tile) => {
+        const image = tile.querySelector(".artwork-tile-image");
+        if (!image) return;
+        const updateFormat = () => {
+          if (!image.naturalWidth || !image.naturalHeight) return;
+          const ratio = image.naturalWidth / image.naturalHeight;
+          tile.dataset.artworkFormat = ratio > 1.15 ? "landscape" : ratio < 0.85 ? "portrait" : "square";
+          tile.style.setProperty("--artwork-ratio", `${image.naturalWidth} / ${image.naturalHeight}`);
+        };
+        tile.dataset.artworkFormat = "square";
+        image.addEventListener("load", updateFormat, { once: true });
+        if (image.complete) updateFormat();
+      });
+    };
     renderCopy();
     renderTiles();
+    renderArtworkTiles();
     document.addEventListener("languagechange", renderCopy, signal ? { signal } : undefined);
     document.addEventListener("languagechange", renderTiles, signal ? { signal } : undefined);
+    document.addEventListener("languagechange", renderArtworkTiles, signal ? { signal } : undefined);
   } catch (error) {
     if (signal?.aborted) return;
     console.error("Fursona page content could not be loaded:", error);
-    grid.innerHTML = `<div class="error-state">${currentLanguage() === "ru" ? "Не удалось загрузить фотографии." : "Unable to load photos."}</div>`;
+    const errorMessage = currentLanguage() === "ru" ? "Не удалось загрузить материалы страницы фурсоны." : "Unable to load fursona page content.";
+    if (grid) grid.innerHTML = `<div class="error-state">${errorMessage}</div>`;
+    if (artworkGrid) artworkGrid.innerHTML = `<div class="error-state">${errorMessage}</div>`;
   }
 }
 

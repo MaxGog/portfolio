@@ -4,16 +4,16 @@ This document describes the JSON structures currently used by the website. Catal
 
 ## 1. General rules
 
-- IDs are stable, unique, lowercase slugs.
+- IDs are stable, unique, lowercase slugs; Unicode letters are allowed.
 - Use valid JSON (double quotes, no comments, no trailing commas).
 - Use relative asset paths, not machine-specific filesystem paths.
 - Do not put HTML markup inside descriptions.
-- Keep descriptions concise; detail pages can show longer localized text. Project records share one `items` array in `data/projects.json` and are distinguished by `type`: `mobile-app`, `game` or `utility`. Application/utility records commonly use `icon`, `category`, `technologies` and `storeOrder`; game records use `cover`, `genre` and `engine`. The shared catalogue and detail templates render the relevant fields based on project type.
-- A missing optional link should be omitted or set to an empty string consistently.
+- Keep descriptions concise; detail pages can show longer localized text. Project records share one `items` array in `data/projects.json` and are distinguished by `type`: `mobile-app`, `game`, `utility` or `university`. Application/utility records commonly use `icon`, `category`, `technologies` and `storeOrder`; game records use `cover`, `genre` and `engine`; university records can use `platforms` and `technologies` with a GitHub `source` link. The shared catalogue and detail templates render the relevant fields based on project type.
+- A missing optional link should be omitted or set to an empty string consistently. External links must use `https://` or `http://`; software-service `contactUrl` may use `mailto:`.
 
 ## 2. Applications and utilities: `data/projects.json`
 
-The file contains all application, game and utility records. The following is a representative application/utility shape (optional fields vary by project):
+The file contains application, game, utility and university records. The following is a representative application/utility shape (optional fields vary by project):
 
 ```json
 {
@@ -181,17 +181,9 @@ Use stable keys:
 
 The Russian file must have the same key structure with Russian values.
 
-## 7. Validation expectations
+## 7. Validation
 
-A future validation script or browser-side validation should check:
-
-- unique IDs;
-- required fields;
-- allowed status values;
-- valid URL format for external links;
-- existence of referenced local images;
-- both `en` and `ru` values for localized fields;
-- valid JSON syntax.
+Run `npm run check` after changing data. The validator checks JSON syntax, unique IDs in item collections, required project/social/artwork/collaborator fields, allowed project types and statuses, external URL formats, referenced local assets, and localization references. Localized content may be a plain string or an object containing one or more locale-tagged strings; use both `en` and `ru` for user-facing content.
 
 ## 8. Content ownership
 
@@ -200,32 +192,30 @@ Only publish material that Max owns or has permission to use. Third-party logos,
 
 ## 9. Artworks: `data/artworks.json`
 
-The Artworks page has three tabs. The first tab contains the platform links in `pages/artworks.html`; the second tab reads its live-tile collection from this file.
+The Artworks page's examples view loads the `items` array from this file. Each item contains plain text metadata and links to the original gallery posts. The separate platform links are part of `pages/artworks.html`.
 
 ```json
 {
-  "visibleTiles": 6,
-  "rotationInterval": 6500,
   "items": [
     {
       "id": "artwork-01",
-      "title": { "en": "Artwork title", "ru": "Название арта" },
-      "description": { "en": "", "ru": "" },
-      "image": "assets/images/artworks/artwork-01.webp",
-      "url": "https://example.com/artwork",
+      "title": "Artwork title",
+      "description": "Short description.",
+      "image": "assets/artworks/artwork-01.webp",
       "size": "square",
-      "enabled": true,
-      "order": 10
+      "links": [
+        { "label": "Gallery", "url": "https://example.com/artwork" }
+      ]
     }
   ]
 }
 ```
 
-Ten starter slots are included. Replace their titles and image paths, optionally add a destination URL, and set `enabled` to `true`. The page shows up to six enabled artworks at once and rotates through the rest. The images must be added to the repository; the JSON file only references them. `visibleTiles` can be set to 5 or 6. `rotationInterval` is in milliseconds.
+The current file contains ten entries. Add images to the repository and use paths relative to its root. Keep each external gallery destination in the corresponding item's `links` array; artwork itself remains hosted on the original platforms.
 
 ## 10. Commissions: `data/commissions.json`
 
-All commission text, service prices, optional extras, links and the cover image are stored in this file. `coverImage` is an optional path relative to the repository root. Add the commission banner image to `assets/images/` and set this field to its path. Service `title` and `priceNote` support both `en` and `ru` values. Each service can have its own `url` and `extras` array.
+All commission text, service prices, optional extras, links and the cover image are stored in this file. `coverImage` is an optional path relative to the repository root. The current commission banner is `assets/artworks/commissions.webp`. Service `title` and `priceNote` support both `en` and `ru` values. Each service can have its own `url` and `extras` array.
 
 Keep prices synchronized with the corresponding Hipolink service pages. The commission page does not calculate totals: it displays the published starting/base prices and links to the live order form.
 
@@ -245,7 +235,25 @@ Stores the character page copy and image references. Text values use `en` and `r
 }
 ```
 
-The fursuit photo gallery reuses `data/photos.json`, so the homepage and fursona page always share the same photo collection.
+The fursuit photo gallery reuses `data/photos.json`, so the homepage and fursona page share the same image collection. `data/fursona.json` holds the character copy and image references only. The fursona artwork gallery is separate from the main Illustrations gallery: add image files to `assets/artworks/fursona/` and add an object for each one to `data/fursona-artworks.json`. Each object requires a unique `id` and an `image` path; unlike the fursuit photo list above, `items` is not a list of path strings. Title, description, size and links are optional.
+
+```json
+{
+  "items": [
+    {
+      "id": "fursona-art-01",
+      "author": "Artist name",
+      "title": "Artwork title",
+      "description": "Optional description.",
+      "image": "assets/artworks/fursona/artwork-01.webp",
+      "size": "square",
+      "links": []
+    }
+  ]
+}
+```
+
+`author` is required. In this gallery, opening an image shows the author name instead of publication links.
 
 ## 12. Orders and software services: `data/commissions.json`
 

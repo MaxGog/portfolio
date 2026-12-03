@@ -11,10 +11,6 @@ assets/
 │   │   ├── maxupshur-avatar.webp
 │   │   ├── maxupshur-hero.webp
 │   │   └── maxupshur-og.webp
-│   ├── artworks/
-│   │   ├── featured-01.webp
-│   │   ├── featured-02.webp
-│   │   └── featured-03.webp
 │   ├── apps/
 │   │   └── <project-id>/
 │   │       ├── icon.webp
@@ -25,10 +21,13 @@ assets/
 │           ├── cover.webp
 │           ├── screen-01.webp
 │           └── screen-02.webp
+├── artworks/
+│   ├── artwork-01.webp
+│   └── commissions.webp
 ├── icons/
 │   ├── favicon.webp
-│   ├── icon.png
-│   ├── fursona-kotocup.png
+│   ├── icon.webp
+│   ├── fursona-kotocup.webp
 │   ├── home.svg
 │   ├── album.svg
 │   ├── apps.svg
@@ -40,17 +39,18 @@ assets/
 │   ├── line_horizontal.svg
 │   └── arrow_up.svg
 └── photos/
-    └── photo-01.png
+    ├── photo-01.webp
+    └── tatu.webp
 ```
 
 ## 2. Images to prepare first
 
 | Priority | Image | Suggested dimensions | Placement / purpose |
 |---|---|---:|---|
-| 1 | Fursona avatar (blue fluffy shark) | 800 × 800 px, square | `assets/icons/fursona-kotocup.png` (current); optional future branding asset |
+| 1 | Fursona avatar (blue fluffy shark) | 800 × 800 px, square | `assets/photos/tatu.webp` (fursona portrait); `assets/icons/fursona-kotocup.webp` (home-page mark) |
 | 1 | Main hero artwork | 1600 × 1000 px, landscape 16:10 | `assets/images/branding/maxupshur-hero.webp` (optional future asset); replace or complement the geometric hero composition on the home page |
 | 1 | Open Graph preview | 1200 × 630 px | `assets/images/branding/maxupshur-og.webp` (optional future asset); link previews in Discord, Telegram and other social apps |
-| 2 | Three featured artworks | 1200 × 900 px or larger | `assets/images/artworks/featured-01.webp` etc.; visual previews linking to the original gallery posts |
+| 2 | Artwork examples | 1200 × 900 px or larger | `assets/artworks/artwork-01.webp` etc.; local previews linking to the original gallery posts |
 | 2 | App icons | 512 × 512 px | `assets/images/apps/<project-id>/icon.webp`; application cards and project detail header |
 | 2 | App screenshots | 1290 × 2796 px or native device ratio | `assets/images/apps/<project-id>/screen-01.webp`; detail-page screenshot gallery |
 | 2 | Game covers | 1200 × 1600 px (3:4) or 1600 × 900 px (16:9) | `assets/images/games/<project-id>/cover.webp`; game catalogue card and detail page |

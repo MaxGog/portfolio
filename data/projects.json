@@ -422,6 +422,227 @@
         "ru": "Приложение"
       },
       "type": "mobile-app"
+    },
+    {
+      "id": "uds-monitoring-madi",
+      "name": {
+        "en": "MADI UDS Monitoring",
+        "ru": "Мониторинг объектов УДС МАДИ"
+      },
+      "summary": {
+        "en": "A MADI coursework web app for tracking road-network assets and work.",
+        "ru": "Учебный веб-сервис МАДИ для учёта объектов УДС и контроля работ."
+      },
+      "description": {
+        "en": "A MADI coursework web app for monitoring road-network assets and coordinating tasks, work certificates and roadmaps. Its backend uses FastAPI, Pydantic and SQLAlchemy; the Nuxt 5 frontend is built with Vue 3, TypeScript and Pinia. The project also uses PostgreSQL, Redis, MinIO and Alembic migrations.",
+        "ru": "Учебный веб-сервис МАДИ для мониторинга объектов улично-дорожной сети и координации задач, актов и дорожных карт. Backend написан на FastAPI с Pydantic и SQLAlchemy, frontend — на Nuxt 5, Vue 3, TypeScript и Pinia. В проекте также используются PostgreSQL, Redis, MinIO и миграции Alembic."
+      },
+      "platforms": [
+        "Web"
+      ],
+      "technologies": [
+        "Python 3.12",
+        "FastAPI",
+        "Pydantic",
+        "SQLAlchemy",
+        "Nuxt 5",
+        "Vue 3",
+        "TypeScript",
+        "Pinia",
+        "PostgreSQL",
+        "Redis",
+        "MinIO",
+        "Alembic"
+      ],
+      "status": "archived",
+      "links": {
+        "source": "https://github.com/MaxGog/uds-monitoring-madi"
+      },
+      "featured": false,
+      "order": 60,
+      "category": {
+        "en": "University project",
+        "ru": "Учебный проект"
+      },
+      "type": "university"
+    },
+    {
+      "id": "parametric-function-app",
+      "name": {
+        "en": "Parametric Function App",
+        "ru": "Приложение для параметрических функций"
+      },
+      "summary": {
+        "en": "A cross-platform app for calculating and plotting a piecewise parametric function.",
+        "ru": "Кроссплатформенное приложение для расчёта и построения графика кусочной параметрической функции."
+      },
+      "description": {
+        "en": "This MADI coursework app tabulates a piecewise parametric function, plots its branches and validates calculation inputs. It is built with C# 12 and .NET MAUI 9, using XAML, MVVM, data binding and a custom graph control. The repository documents Windows and macOS builds.",
+        "ru": "Учебное приложение МАДИ рассчитывает таблицу значений кусочной параметрической функции, строит её график и проверяет входные параметры. Проект написан на C# 12 и .NET MAUI 9; интерфейс сделан на XAML, логика организована по MVVM, график рисуется отдельным пользовательским элементом. В репозитории описана сборка для Windows и macOS."
+      },
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "technologies": [
+        "C# 12",
+        ".NET 9",
+        ".NET MAUI 9",
+        "XAML",
+        "MVVM",
+        "Dependency Injection"
+      ],
+      "status": "archived",
+      "links": {
+        "source": "https://github.com/MaxGog/ParametricFunctionApp"
+      },
+      "featured": false,
+      "order": 70,
+      "category": {
+        "en": "Mathematics tool",
+        "ru": "Математическая программа"
+      },
+      "type": "university"
+    },
+    {
+      "id": "labon-mobile-dev",
+      "name": {
+        "en": "LabonMobileDev",
+        "ru": "LabonMobileDev"
+      },
+      "summary": {
+        "en": "MADI lab projects exploring cross-platform mobile development.",
+        "ru": "Лабораторные работы МАДИ по кроссплатформенной мобильной разработке."
+      },
+      "description": {
+        "en": "A collection of separate mobile-development labs covering interface layouts, navigation between screens, API requests, local storage and device features. The repository uses C#, .NET MAUI and XAML, with examples of MVVM, dependency injection, HTTP/JSON and SQLite.",
+        "ru": "Сборник отдельных лабораторных по мобильной разработке: интерфейсы, переходы между экранами, запросы к API, локальное хранение и функции устройства. В репозитории используются C#, .NET MAUI и XAML; среди тем — MVVM, внедрение зависимостей, HTTP/JSON и SQLite."
+      },
+      "platforms": [
+        "Android",
+        "iOS",
+        "Windows"
+      ],
+      "technologies": [
+        "C#",
+        ".NET MAUI",
+        "XAML",
+        "MVVM",
+        "SQLite",
+        "HTTP/JSON"
+      ],
+      "status": "archived",
+      "links": {
+        "source": "https://github.com/MaxGog/LabonMobileDev"
+      },
+      "featured": false,
+      "order": 80,
+      "category": {
+        "en": "Mobile development coursework",
+        "ru": "Лабораторные по мобильной разработке"
+      },
+      "type": "university"
+    },
+    {
+      "id": "algorithms-and-data-structures",
+      "name": {
+        "en": "Algorithms and Data Structures",
+        "ru": "Алгоритмы и структуры данных"
+      },
+      "summary": {
+        "en": "University exercises in sorting algorithms and core data structures.",
+        "ru": "Университетские задания по алгоритмам сортировки и основным структурам данных."
+      },
+      "description": {
+        "en": "Coursework implementations include sorting methods, a circular linked list, binary trees and a hash table. The repository contains examples in C++, Python and C#.",
+        "ru": "В учебных работах реализованы алгоритмы сортировки, кольцевой связный список, бинарные деревья и хеш-таблица. В репозитории есть примеры на C++, Python и C#."
+      },
+      "technologies": [
+        "C++",
+        "Python",
+        "C#"
+      ],
+      "status": "archived",
+      "links": {
+        "source": "https://github.com/MaxGog/AlgorithmsAndDataStructures"
+      },
+      "featured": false,
+      "order": 90,
+      "category": {
+        "en": "Coursework",
+        "ru": "Учебные задания"
+      },
+      "type": "university"
+    },
+    {
+      "id": "introductory-practice",
+      "name": {
+        "en": "Introductory Practice",
+        "ru": "Ознакомительная практика"
+      },
+      "summary": {
+        "en": "A Windows desktop project from MADI introductory practice.",
+        "ru": "Настольный проект для ознакомительной практики в МАДИ."
+      },
+      "description": {
+        "en": "A Windows GUI that brings together practice exercises in C++: menus, text and tables, drawing shapes, sorting, encryption and a parametric-function plot. The repository describes a Visual Studio project using the CLR and .NET Framework.",
+        "ru": "Оконное приложение для практических заданий на C++: меню, текст и таблицы, рисование фигур, сортировка, шифрование и график параметрической функции. В репозитории описан проект Visual Studio с использованием CLR и .NET Framework."
+      },
+      "platforms": [
+        "Windows"
+      ],
+      "technologies": [
+        "C++",
+        "C",
+        "CLR",
+        ".NET Framework",
+        "Visual Studio"
+      ],
+      "status": "archived",
+      "links": {
+        "source": "https://github.com/MaxGog/IntroductoryPractice"
+      },
+      "featured": false,
+      "order": 100,
+      "category": {
+        "en": "University practice",
+        "ru": "Ознакомительная практика"
+      },
+      "type": "university"
+    },
+    {
+      "id": "webapp-ai",
+      "name": {
+        "en": "AI Website",
+        "ru": "Сайт об искусственном интеллекте"
+      },
+      "summary": {
+        "en": "A group Flutter coursework project introducing artificial intelligence.",
+        "ru": "Групповой учебный проект на Flutter о технологиях искусственного интеллекта."
+      },
+      "description": {
+        "en": "A second-year MADI group project from 2024. The README describes an educational information site about AI topics; the repository is a Flutter application written in Dart.",
+        "ru": "Групповой проект студентов второго курса МАДИ (2024). По README, цель — создать информационный сайт о темах искусственного интеллекта; сам репозиторий содержит приложение на Flutter и Dart."
+      },
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart"
+      ],
+      "status": "archived",
+      "links": {
+        "source": "https://github.com/MaxGog/webapp_ai"
+      },
+      "featured": false,
+      "order": 110,
+      "category": {
+        "en": "Group coursework",
+        "ru": "Групповая учебная работа"
+      },
+      "type": "university"
     }
   ]
 }

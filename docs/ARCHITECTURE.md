@@ -61,6 +61,7 @@ On Applications and Games routes, the page's existing `.search-field` is moved i
 ### Shared stylesheet policy
 
 All route stylesheets required by SPA-rendered content are loaded by every HTML entry point. Since the router swaps only `#main-content`, route navigation does not execute a new document head; a stylesheet linked only from `pages/artworks.html` would be absent when Artworks is reached from another route. `css/artworks.css` is therefore part of the shared stylesheet set.
+The same applies to `css/media-viewer.css`: the viewer dialog lives in the persistent document shell and is used by artwork, fursona and project galleries, so its styles must be present on every entry point, including `index.html` and `404.html`.
 
 
 ## Localization
@@ -77,8 +78,8 @@ optional data (for example, application features and technologies), not a separa
 template. Store marks are static SVG resources under `assets/icons/stores/` and are referenced
 through the site's base-path helper, so they work on nested GitHub Pages routes.
 
-The legacy `js/catalog.js` duplicated catalogue rendering and was not imported by the application.
-The active implementation is `js/content-renderer.js`.
+Catalogue filtering, social-link rendering and project-detail composition have a single owner:
+`js/content-renderer.js`. Reusable project markup is kept in `js/ui-components.js`.
 
 ## Locale and content model
 

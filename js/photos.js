@@ -24,7 +24,7 @@ export async function initPhotos(root = "./", { signal } = {}) {
     ))].map((path) => assetUrl(root, path));
     if (!images.length) throw new Error("No live tile images configured");
 
-    const sizes = ["large", "wide", "square", "square"];
+    const sizes = ["large", "large", "square", "square", "square", "square"];
     const pool = [];
     while (pool.length < sizes.length * 2) pool.push(...shuffle(images));
 

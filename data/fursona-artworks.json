@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": "fursona-art-01",
+      "image": "assets/artworks/fursona/artwork-01.webp",
+      "author": "Max Upshur"
+    },
+    {
+      "id": "fursona-art-02",
+      "image": "assets/artworks/fursona/artwork-02.webp",
+      "author": "Max Upshur"
+    },
+    {
+      "id": "fursona-art-03",
+      "image": "assets/artworks/fursona/artwork-03.webp",
+      "author": "MAFIK-MAKEN"
+    },
+    {
+      "id": "fursona-art-04",
+      "image": "assets/artworks/fursona/artwork-04.webp",
+      "author": "Max Upshur"
+    },
+    {
+      "id": "fursona-art-05",
+      "image": "assets/artworks/fursona/artwork-05.webp",
+      "author": "Max Upshur"
+    },
+    {
+      "id": "fursona-art-06",
+      "image": "assets/artworks/fursona/artwork-06.webp",
+      "author": "Max Upshur"
+    },
+    {
+      "id": "fursona-art-07",
+      "image": "assets/artworks/fursona/artwork-07.webp",
+      "author": "KotoCup"
+    },
+    {
+      "id": "fursona-art-08",
+      "image": "assets/artworks/fursona/artwork-08.webp",
+      "author": "MAFIK-MAKEN"
+    },
+    {
+      "id": "fursona-art-09",
+      "image": "assets/artworks/fursona/artwork-09.webp",
+      "author": "KotoCup"
+    }
+  ]
+}

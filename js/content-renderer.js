@@ -24,7 +24,13 @@ export function renderProjectCard(item, catalogType, language, dictionary, root,
   const image = imagePath
     ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="" loading="lazy">`
     : `<span class="project-fallback-icon">${renderProjectFallbackIcon(item.type === "game" ? "game" : "app")}</span>`;
-  const typeLabel = item.type === "game" ? (language === "ru" ? "Игра" : "Game") : item.type === "utility" ? (language === "ru" ? "Утилита" : "Utility") : (language === "ru" ? "Мобильное приложение" : "Mobile app");
+  const typeLabel = item.type === "game"
+    ? (language === "ru" ? "Игра" : "Game")
+    : item.type === "university"
+      ? (language === "ru" ? "Учебный проект" : "University project")
+      : item.type === "utility"
+        ? (language === "ru" ? "Утилита" : "Utility")
+        : (language === "ru" ? "Мобильное приложение" : "Mobile app");
   const tags = renderMetaChips([typeLabel, ...(item.platforms || item.genre || [])]);
   const detailPage = "project-details.html";
   const action = dictionary.common?.viewDetails || "View details";
@@ -124,7 +130,7 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const name = localized(item.name, state.language, item.id, state.fallbackLocales);
       const summary = localized(item.summary, state.language, "", state.fallbackLocales);
       const description = localized(item.description, state.language, summary, state.fallbackLocales);
-      const category = localized(item.category, state.language, item.type === "game" ? "Game" : item.type === "utility" ? "Utility" : "Mobile application", state.fallbackLocales);
+      const category = localized(item.category, state.language, item.type === "game" ? "Game" : item.type === "university" ? "University project" : item.type === "utility" ? "Utility" : "Mobile application", state.fallbackLocales);
       const imagePath = item.logo || item.icon || item.cover;
       const image = imagePath
         ? `<img src="${escapeHTML(assetUrl(root, imagePath))}" alt="${escapeHTML(name)}" loading="eager">`
@@ -163,7 +169,7 @@ export async function initContentPages(root, languageState, { signal } = {}) {
       const screenshots = renderScreenshotGallery(item.screenshots || [], name, root);
       element.innerHTML = `
         <a class="detail-back" href="${backFile}">← ${escapeHTML(common.backToCatalog || "Back to catalogue")}</a>
-        ${renderProjectHero({ name, category, summary, image, platforms: item.platforms, actions: actionMarkup, dictionary: state.dictionary, isApp: item.type !== "game", role: item.role ? localized(item.role, state.language, "", state.fallbackLocales) : "", collaboration: item.collaboration ? localized(item.collaboration, state.language, "", state.fallbackLocales) : "", featuredLogo: item.id === "psychopunk", backdropScreenshots: item.id === "psychopunk" ? (item.screenshots || []) : [], root })}
+        ${renderProjectHero({ name, category, summary, image, platforms: item.platforms, actions: actionMarkup, dictionary: state.dictionary, isApp: item.type === "mobile-app" || item.type === "utility", role: item.role ? localized(item.role, state.language, "", state.fallbackLocales) : "", collaboration: item.collaboration ? localized(item.collaboration, state.language, "", state.fallbackLocales) : "", featuredLogo: item.id === "psychopunk", backdropScreenshots: item.id === "psychopunk" ? (item.screenshots || []) : [], root })}
         ${featureSection}
         ${renderProjectOverview({ description, facts, dictionary: state.dictionary })}
         ${screenshots ? `<section class="app-store-section app-screenshots">
