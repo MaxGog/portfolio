@@ -121,6 +121,28 @@
       "relationship": "friend"
     },
     {
+      "id": "scratch-sprite",
+      "name": "Scratch_sprite",
+      "avatar": "assets/photos/avatars/scratch.webp",
+      "type": {
+        "ru": "Совместная разработка приложения и видео",
+        "en": "Collaborative app development & video creation"
+      },
+      "role": {
+        "ru": "Совместная разработка Android-клиента FurryTOK.",
+        "en": "Collaborative development of the FurryTOK Android client."
+      },
+      "collaborations": [
+        {
+          "title": {
+            "ru": "FurryTOK — совместная разработка Android-клиента",
+            "en": "FurryTOK — collaborative Android client development"
+          }
+        }
+      ],
+      "relationship": "friend"
+    },
+    {
       "id": "makoto",
       "name": "Makoto",
       "avatar": "assets/photos/avatars/makoto.webp",
