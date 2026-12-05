@@ -245,7 +245,8 @@
       ],
       "platforms": [
         "macOS",
-        "Windows"
+        "Windows",
+        "Xbox Series X/S"
       ],
       "engine": "Godot 4.6 / C#",
       "status": "in-development",
@@ -278,6 +279,80 @@
         "ru": "Разрабатывается в сотрудничестве с игровой студией LumionSoft.",
         "en": "Developed in collaboration with the game studio LumionSoft."
       }
+    },
+    {
+      "id": "furrytok",
+      "name": {
+        "en": "FurryTOK",
+        "ru": "FurryTOK"
+      },
+      "summary": {
+        "en": "An Android client for watching cute videos from TikTok and Bluesky in one place.",
+        "ru": "Android-клиент для просмотра милых видео из TikTok и Bluesky в одном уютном месте."
+      },
+      "description": {
+        "en": "FurryTOK is an Android client for watching videos from TikTok and Bluesky. The app is written in Kotlin, uses Jetpack Compose for its interface and Media3 ExoPlayer for playback. It includes a feed with region filters and a Furry Radar, Telegram sign-in, likes, comments, reposts and user profiles, an Online tab with visibility settings, video playback and photo-post viewing, plus link-based downloading and saving videos to the gallery. The project is organised by features inside a single :app Gradle module; network operations go through repositories and ViewModels, and dependencies are created manually in MainActivity via ViewModelProvider.Factory.",
+        "ru": "FurryTOK — Android-клиент для просмотра видео из TikTok и Bluesky. Исходники написаны на Kotlin, интерфейс построен на Jetpack Compose, воспроизведение — на Media3 ExoPlayer. В приложении есть лента с фильтрами по региону и «Фурри-радаром», вход через Telegram, лайки, комментарии, репосты и профили пользователей, вкладка «Онлайн» с настройками видимости, воспроизведение видео и просмотр фото-постов, а также скачивание по ссылке и сохранение видео в галерею. Проект организован по функциям в одном Gradle-модуле :app; сетевые операции проходят через repository и ViewModel, зависимости создаются вручную в MainActivity через ViewModelProvider.Factory."
+      },
+      "features": [
+        {
+          "en": "A feed with region filters and a Furry Radar",
+          "ru": "Лента с фильтрами по региону и «Фурри-радаром»"
+        },
+        {
+          "en": "Sign-in through Telegram",
+          "ru": "Вход через Telegram"
+        },
+        {
+          "en": "Likes, comments, reposts and user profiles",
+          "ru": "Лайки, комментарии, репосты и профили пользователей"
+        },
+        {
+          "en": "An Online tab with visibility settings",
+          "ru": "Вкладка «Онлайн» с настройками видимости"
+        },
+        {
+          "en": "Video playback and photo-post viewing",
+          "ru": "Воспроизведение видео и просмотр фото-постов"
+        },
+        {
+          "en": "Link-based downloading and saving videos to the gallery",
+          "ru": "Скачивание по ссылке и сохранение видео в галерею"
+        }
+      ],
+      "icon": "assets/images/apps/furrytok/icon.webp",
+      "screenshots": [],
+      "platforms": [
+        "Android"
+      ],
+      "technologies": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Media3 ExoPlayer",
+        "Gradle",
+        "Android Gradle Plugin",
+        "Android SDK API 35"
+      ],
+      "status": "in-development",
+      "links": {
+        "website": "https://furrytok.duckdns.org"
+      },
+      "featured": true,
+      "order": 5,
+      "storeOrder": [],
+      "category": {
+        "en": "Social video client",
+        "ru": "Клиент для социальных видео"
+      },
+      "role": {
+        "ru": "Совместная разработка",
+        "en": "Collaborative development"
+      },
+      "collaboration": {
+        "ru": "Разрабатывается совместно со Scratch_sprite.",
+        "en": "Developed in collaboration with Scratch_sprite."
+      },
+      "type": "mobile-app"
     },
     {
       "id": "seekfs",
@@ -507,8 +582,8 @@
     {
       "id": "labon-mobile-dev",
       "name": {
-        "en": "LabonMobileDev",
-        "ru": "LabonMobileDev"
+        "en": "MADI Mobile Development Labs",
+        "ru": "Лабораторные работы МАДИ по кроссплатформенной мобильной разработке"
       },
       "summary": {
         "en": "MADI lab projects exploring cross-platform mobile development.",
@@ -520,8 +595,7 @@
       },
       "platforms": [
         "Android",
-        "iOS",
-        "Windows"
+        "iOS"
       ],
       "technologies": [
         "C#",
@@ -550,8 +624,8 @@
         "ru": "Алгоритмы и структуры данных"
       },
       "summary": {
-        "en": "University exercises in sorting algorithms and core data structures.",
-        "ru": "Университетские задания по алгоритмам сортировки и основным структурам данных."
+        "en": "University exercises in sorting algorithms and core data structures",
+        "ru": "Университетские задания по алгоритмам сортировки и основным структурам данных"
       },
       "description": {
         "en": "Coursework implementations include sorting methods, a circular linked list, binary trees and a hash table. The repository contains examples in C++, Python and C#.",
@@ -581,8 +655,8 @@
         "ru": "Ознакомительная практика"
       },
       "summary": {
-        "en": "A Windows desktop project from MADI introductory practice.",
-        "ru": "Настольный проект для ознакомительной практики в МАДИ."
+        "en": "A Windows desktop project from MADI introductory practice",
+        "ru": "Настольный проект для ознакомительной практики в МАДИ"
       },
       "description": {
         "en": "A Windows GUI that brings together practice exercises in C++: menus, text and tables, drawing shapes, sorting, encryption and a parametric-function plot. The repository describes a Visual Studio project using the CLR and .NET Framework.",
@@ -625,8 +699,7 @@
         "ru": "Групповой проект студентов второго курса МАДИ (2024). По README, цель — создать информационный сайт о темах искусственного интеллекта; сам репозиторий содержит приложение на Flutter и Dart."
       },
       "platforms": [
-        "Android",
-        "iOS"
+        "Web"
       ],
       "technologies": [
         "Flutter",

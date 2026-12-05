@@ -90,7 +90,7 @@ export function renderProjectHero({ name, category, summary, image, platforms, a
     <h1 class="detail-title">${escapeHTML(name)}</h1>
     ${isApp ? `<p class="app-store-publisher">${escapeHTML(common.byDeveloper || "Developed by")} <strong>Max Upshur</strong></p>` : ""}
     <p class="detail-summary">${escapeHTML(summary)}</p>
-    ${role ? `<p class="project-role"><strong>${escapeHTML(role)}</strong> · LumionSoft</p>` : ""}
+    ${role ? `<p class="project-role"><strong>${escapeHTML(role)}</strong></p>` : ""}
     ${collaboration ? `<p class="project-collaboration">${escapeHTML(collaboration)}</p>` : ""}
     <div class="app-store-platforms">${(platforms || []).map((platform) => `<span class="meta-chip">${escapeHTML(platform)}</span>`).join("")}</div>`;
   if (featuredLogo) {
